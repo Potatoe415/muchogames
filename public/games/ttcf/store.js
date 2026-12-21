@@ -25,6 +25,9 @@ function validCard(card, cards, last) {
     typeof card.opening === 'boolean' &&
     isInt(card.timeLeft, 0, 30) &&
     isInt(card.move, -last, last) &&
+    // A typed answer and its verdict.
+    (card.typed == null || (typeof card.typed === 'string' && card.typed.length <= 120)) &&
+    (card.right == null || typeof card.right === 'boolean') &&
     // A card played under a Superbe card's rule: that card's index.
     (card.bonus == null || (isInt(card.bonus, 0, cards ? cards.length - 1 : Infinity) && (!cards || cards[card.bonus].theme === 'Superbe')))
   );
@@ -34,10 +37,11 @@ function isValidMatch(match, cards, last) {
   const teams = match?.teams;
   return (
     Array.isArray(teams) &&
-    teams.length >= 2 &&
+    teams.length >= 1 &&
     teams.length <= MAX_TEAMS &&
     MODES.includes(match.mode) &&
     (match.hideFr == null || typeof match.hideFr === 'boolean') &&
+    (match.typing == null || typeof match.typing === 'boolean') &&
     (match.packs == null || (Array.isArray(match.packs) && match.packs.every((id) => typeof id === 'string'))) &&
     teams.every((team, i) => validTeam(team, i, last)) &&
     isInt(match.cur, 0, teams.length - 1) &&

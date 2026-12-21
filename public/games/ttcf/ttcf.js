@@ -1,6 +1,7 @@
 // Game logic for TTCF: Game Dashboard (teams, resume), board, card dialog,
 // win screen. The whole match lives in page.match and is saved after every
 // step (store.js), so leaving by any route brings it back from the dashboard.
+import { isRightAnswer } from './answer.js';
 import { LAST, THEMES, TOKEN_ART, medallionArt, picture, renderBoard, spaceTheme, themeClass, walkToken } from './board.js';
 import { COPY, LANGS, THEME_LABELS, translate } from './i18n.js';
 import { clearMatch, hasMatch, loadMatch, readMode, storeMatch, storeMode } from './store.js';
@@ -29,6 +30,8 @@ const page = {
   packs: [],
   // Hide the base cards flagged `frOnly` (very French-specific). Like the packs, unticked at every visit.
   hideFr: false,
+  // Dashboard option: the answers are typed and checked (a match keeps its own).
+  typing: false,
   names: [],
   count: 2,
   match: null,
@@ -83,6 +86,9 @@ function applyLanguage() {
   document.querySelectorAll('[data-i18n-aria]').forEach((node) => {
     node.setAttribute('aria-label', copy[node.dataset.i18nAria]);
   });
+  document.querySelectorAll('[data-i18n-placeholder]').forEach((node) => {
+    node.placeholder = copy[node.dataset.i18nPlaceholder];
+  });
   document.querySelectorAll('[data-i18n-html]').forEach((node) => {
     node.innerHTML = copy[node.dataset.i18nHtml];
   });
@@ -121,14 +127,15 @@ function renderTeamInputs() {
   // Past 4 teams the list goes to two columns (1-4, then 5-8).
   list.classList.toggle('is-two-columns', page.count > 4);
   $('ttcf-add-team-btn').hidden = page.count >= MAX_TEAMS;
+  $('ttcf-remove-team-btn').hidden = page.count <= 1;
 }
 
 // A text field keeps the arrows for itself (tv-remote.js too): Up / Down
-// still move to the previous / next control of the dashboard.
+// still move to the previous / next control of the dashboard or the card.
 function leaveInputWithArrows(event) {
   const step = { ArrowUp: -1, ArrowDown: 1 }[event.key];
   if (!step) return;
-  const controls = [...$('ttcf-setup-screen').querySelectorAll('button, input')].filter(
+  const controls = [...event.target.closest('[data-tv-screen]').querySelectorAll('button, input')].filter(
     (el) => !el.disabled && !el.closest('[hidden]')
   );
   const next = controls[controls.indexOf(event.target) + step];
@@ -192,6 +199,7 @@ function setMode(mode) {
 function renderDashboard() {
   renderModes();
   renderPacks();
+  $('ttcf-typing-check').checked = page.typing;
   const ready = page.cards.length > 0;
   $('ttcf-start-btn').disabled = !ready;
   $('ttcf-load-status').hidden = ready;
@@ -231,11 +239,13 @@ async function startMatch(names) {
   page.starting = false;
   if (!started) return;
   // Every team starts on D; the Débuter card says which team plays first.
-  page.match = { mode: page.mode, packs: packsOn(), hideFr: page.hideFr, teams: names.map((name, id) => ({ id, name, pos: 0 })), cur: 0, card: null };
+  page.match = { mode: page.mode, packs: packsOn(), hideFr: page.hideFr, typing: page.typing, teams: names.map((name, id) => ({ id, name, pos: 0 })), cur: 0, card: null };
   showScreen('board');
   // The new match's board, not the last one's tokens, under the Débuter card.
   renderMatch();
-  drawCard('Débuter', true);
+  // Alone, there is no first team to pick.
+  if (names.length > 1) drawCard('Débuter', true);
+  else save();
 }
 
 function resumeMatch() {
@@ -246,6 +256,7 @@ function resumeMatch() {
   page.match = saved;
   page.mode = saved.mode;
   page.peek = false;
+  $('ttcf-answer-input').value = '';
   showScreen('board');
   renderMatch();
   if (timed(saved.card)) startTimer();
@@ -346,8 +357,9 @@ function drawCard(theme = spaceTheme(page.match.teams[page.match.cur].pos), open
   const superbe = page.cards[index].theme === 'Superbe';
   const direct = opening || (SPECIAL_THEMES.includes(theme) && !superbe) || !page.cards[index].questions[0].level;
   const step = superbe ? 'bonus' : direct ? 'question' : 'eval';
-  page.match.card = { index, theme, step, note: null, opening, timeLeft: TIMER_SECONDS, move: 0, bonus };
+  page.match.card = { index, theme, step, note: null, opening, timeLeft: TIMER_SECONDS, move: 0, bonus, typed: null, right: null };
   page.peek = false;
+  $('ttcf-answer-input').value = '';
   save();
   renderCard();
   // The Débuter card has no 30 s timer.
@@ -444,7 +456,8 @@ function renderCard() {
   const face = flippable && page.peek ? 'question' : step;
   // A long question is scrolled down to reach its button: the other side
   // (the answer) must start at its top, or its first lines stay out of sight.
-  if (face !== page.face) $('ttcf-card-modal').querySelector('.modal-content').scrollTop = 0;
+  const turned = face !== page.face;
+  if (turned) $('ttcf-card-modal').querySelector('.modal-content').scrollTop = 0;
   page.face = face;
   $('ttcf-card-modal').classList.toggle('is-opening', card.opening);
   $('ttcf-bonus-step').hidden = face !== 'bonus';
@@ -453,6 +466,10 @@ function renderCard() {
   $('ttcf-eval-step').hidden = face !== 'eval';
   $('ttcf-question-step').hidden = face !== 'question' && !card.opening;
   $('ttcf-answer-step').hidden = face !== 'answer';
+  const typing = canType(card);
+  $('ttcf-answer-form').hidden = !typing;
+  // Not on a touch screen: its keyboard would cover the question.
+  if (typing && turned && window.matchMedia('(pointer: fine)').matches) $('ttcf-answer-input').focus({ preventScroll: true });
   $('ttcf-card-flip').hidden = !flippable;
   $('ttcf-timer').hidden = !timed(card);
   paintTimer(card);
@@ -504,15 +521,49 @@ function renderAnswerButtons(card) {
   $('ttcf-move-value').textContent = String(card.move);
   const fail = $('ttcf-fail-btn');
   const success = $('ttcf-success-btn');
-  fail.hidden = card.opening;
+  renderVerdict(card);
+  fail.hidden = card.opening || card.right === true;
+  // The remote lands on the button that agrees with the verdict.
+  fail.toggleAttribute('data-tv-focus', card.right === false);
   if (card.opening) success.textContent = t(page.match.mode === 'wheel' ? 'toWheel' : 'toBoard');
   else if (card.theme === 'Gagner') {
     fail.textContent = t('failStay');
     success.textContent = t('successWin');
   } else {
     fail.textContent = t('fail');
-    success.textContent = t('success', { n: card.note ?? 1 });
+    // A refused answer can be overruled: the cards' texts are free-form.
+    success.textContent = t(card.right === false ? 'successAnyway' : 'success', { n: card.note ?? 1 });
   }
+}
+
+// --- Typed answer ---
+
+// Not on a Challenge: its answers are counted by the team, one by one.
+function canType(card) {
+  return Boolean(page.match.typing && !card.opening && card.step === 'question' && page.cards[card.index].theme !== 'Challenge');
+}
+
+function submitAnswer(event) {
+  event.preventDefault();
+  const card = page.match?.card;
+  const input = $('ttcf-answer-input');
+  const typed = input.value.trim().slice(0, input.maxLength);
+  if (!card || !canType(card) || !typed) return;
+  const q = cardQuestion(card);
+  card.typed = typed;
+  card.right = Boolean(q) && isRightAnswer(typed, q.a, q.q);
+  // Under a Superbe rule the move starts at the rating: nothing on a miss.
+  if (card.bonus != null && !card.right) card.move = 0;
+  input.blur();
+  showAnswer();
+}
+
+function renderVerdict(card) {
+  const verdict = $('ttcf-verdict');
+  verdict.hidden = card.right == null;
+  if (card.right == null) return;
+  verdict.classList.toggle('is-right', card.right);
+  verdict.textContent = t(card.right ? 'verdictRight' : 'verdictWrong', { typed: card.typed });
 }
 
 function selectNote(note) {
@@ -601,6 +652,8 @@ function turnCard(paint) {
     .catch(paint)
     .finally(() => {
       page.turning = false;
+      // Edge-on, the card's buttons have no width: the remote's focus missed them.
+      window.MuchogamesTv?.focusScreen();
     });
 }
 
@@ -685,6 +738,10 @@ function bindControls() {
       renderTeamInputs();
       $(`ttcf-team-name-${page.count}`)?.focus();
     },
+    'ttcf-remove-team-btn': () => {
+      page.count = Math.max(1, page.count - 1);
+      renderTeamInputs();
+    },
     'ttcf-start-btn': () => startMatch(teamNames()),
     'ttcf-resume-button': resumeMatch,
     'ttcf-quit-button': quitMatch,
@@ -707,6 +764,11 @@ function bindControls() {
   $('ttcf-hide-fr-check').addEventListener('change', (event) => {
     page.hideFr = event.target.checked;
   });
+  $('ttcf-typing-check').addEventListener('change', (event) => {
+    page.typing = event.target.checked;
+  });
+  $('ttcf-answer-form').addEventListener('submit', submitAnswer);
+  $('ttcf-answer-input').addEventListener('keydown', leaveInputWithArrows);
   Object.entries(actions).forEach(([id, fn]) => $(id).addEventListener('click', fn));
 }
 

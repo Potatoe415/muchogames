@@ -432,7 +432,7 @@
     "launch": "/games/ttcf/index.html",
     "thumbnail": "/games/ttcf/assets/thumbnail.jpg",
     "resumable": true,
-    "players": [2, 16],
+    "players": [1, 16],
     "duration": 45
   },
   {

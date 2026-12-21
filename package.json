@@ -14,7 +14,7 @@
     "lint": "eslint .",
     "format": "prettier . --write",
     "format:check": "prettier . --check",
-    "check:games": "node scripts/check-games.mjs",
+    "check:games": "node scripts/check-games.mjs && node scripts/check-ttcf-answer.mjs",
     "check": "npm run lint && npm run format:check && npm run check:games && npm run build",
     "build:all": "turbo run build",
     "lint:all": "turbo run lint"

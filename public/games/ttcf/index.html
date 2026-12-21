@@ -76,6 +76,7 @@
           <button type="button" class="chip mode-chip" data-mode="board" data-id="ttcf-mode-board" data-i18n="modeBoard">Plateau</button>
           <button type="button" class="chip mode-chip" data-mode="wheel" data-id="ttcf-mode-wheel" data-i18n="modeWheel">Roue de la fortune</button>
         </div>
+        <label class="pack-row typing-row" data-id="ttcf-typing-row"><input type="checkbox" data-id="ttcf-typing-check" /><span data-i18n="typing">Taper la réponse au clavier</span></label>
         <!-- Collapsed by default; every box starts unticked. Hidden when there is nothing to tick. -->
         <details class="ext-box" data-id="ttcf-extensions" hidden>
           <summary data-i18n="extensions">Extensions</summary>
@@ -84,7 +85,10 @@
         </details>
         <p class="setup-label" data-i18n="teams">Équipes</p>
         <div id="teamsList" class="teams-list" data-id="ttcf-teams-list"></div>
-        <button type="button" id="addTeamBtn" class="btn secondary" data-id="ttcf-add-team-btn" data-i18n="addTeam">+ Ajouter équipe</button>
+        <div class="team-count-row">
+          <button type="button" class="btn secondary" data-id="ttcf-remove-team-btn" data-i18n="removeTeam">− Retirer équipe</button>
+          <button type="button" id="addTeamBtn" class="btn secondary" data-id="ttcf-add-team-btn" data-i18n="addTeam">+ Ajouter équipe</button>
+        </div>
         <p class="setup-status" data-id="ttcf-load-status" role="status" data-i18n="loading"></p>
         <button type="button" id="startBtn" class="btn primary" data-id="ttcf-start-btn" data-tv-focus data-i18n="start" disabled>Hésite pas à débuter !</button>
       </div>
@@ -148,11 +152,15 @@
           <div id="questionStep" hidden data-id="ttcf-question-step">
             <div class="selected-note" id="selectedNote" data-id="ttcf-selected-note"></div>
             <p id="cardQuestion" class="card-text" data-id="ttcf-card-question"></p>
-
+            <form class="answer-form" data-id="ttcf-answer-form" hidden>
+              <input type="text" data-id="ttcf-answer-input" data-tv-focus maxlength="120" required autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Ta réponse" data-i18n-placeholder="yourAnswer" aria-label="Ta réponse" data-i18n-aria="yourAnswer" />
+              <button type="submit" class="btn primary" data-id="ttcf-answer-submit" data-i18n="checkAnswer">Valider</button>
+            </form>
             <button type="button" id="showAnswerBtn" class="btn secondary" data-id="ttcf-show-answer-btn" data-tv-focus data-i18n="showAnswer">Voir la réponse</button>
           </div>
 
           <div id="answerStep" hidden data-id="ttcf-answer-step">
+            <p class="verdict" data-id="ttcf-verdict" role="status" hidden></p>
             <p class="answer-label" data-i18n="answer">Réponse :</p>
             <p id="cardAnswer" class="card-text" data-id="ttcf-card-answer"></p>
             <!-- Débuter card only: pick the team that starts. -->
