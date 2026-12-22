@@ -2,8 +2,7 @@
 // accents, punctuation, articles, plurals and word order do not matter, and
 // each word may be a little misspelt (typoLimit). The card's text is free-form
 // (« Le macis. », « 1939 (propositions entre 1937 et 1941 acceptées) »), so
-// some right answers are still refused: the game lets the team overrule a
-// refusal.
+// a right answer worded otherwise can still be refused.
 
 // Articles, prepositions and possessives (FR / EN / ES): never required.
 const FILLERS = new Set(
@@ -109,6 +108,34 @@ function surname(text) {
   return rest.at(-1);
 }
 
+// True / false and yes / no cards: { yesNo, value } for the two buttons shown
+// instead of the field (value null: both are right), or null. A question that
+// also asks « lequel ? » keeps the field.
+const TRUE_FALSE_QUESTION = /vrai ou (?:bien )?faux|faux ou vrai|true or false|verdadero o falso/i;
+const ASKS_MORE = /^\W*(?:comment|how|cómo)\b|si oui|if so|if you think so|si es así|si piensas que sí|penses que oui|(?:dire|tell me|decirme) les? |tell me the|decirme los/i;
+const NO_LEAD = /^\W*(?:faux|false|falso|non|no|certainement pas|certainly not|desde luego que no)(?![\p{L}\p{N}-])/iu;
+const YES_LEAD = /^\W*(?:vrai|true|verdadero|oui|yes|sí)(?![\p{L}\p{N}-])/iu;
+// After the lead: nothing, punctuation, or « mais … », « pas … ».
+const LEAD_END = /^\s*(?:$|[.,;:!(]|(?:mais|but|pero|et|and|y|certainement|indeed|selon|according|según|mucho|really|vraiment|pas)\b)/i;
+const BOTH = /(?:mais|but|pero) (?:non|no) si|(?:mais|but|pero) no if|cualquier respuesta|any answer|toute réponse|toutes les réponses/i;
+
+export function yesNoCard(answer, question) {
+  const lead = answer.match(NO_LEAD) ?? answer.match(YES_LEAD);
+  if (!lead) return null;
+  const trueFalse = TRUE_FALSE_QUESTION.test(question) || /^\W*(?:vrai|faux|true|false|verdadero|falso)/i.test(answer);
+  if (!trueFalse && (ASKS_MORE.test(question) || !LEAD_END.test(answer.slice(lead[0].length)))) return null;
+  return { yesNo: !trueFalse, value: BOTH.test(answer) ? null : !NO_LEAD.test(answer) };
+}
+
+// A card answered by a sentence (not a list) takes half of its words.
+function gistOfSentence(typed, answer, questionWords) {
+  const main = answer.replace(/\([^)]*\)?/g, ' ');
+  const words = toWords(main);
+  if (words.length < 5 || main.includes(',')) return false;
+  const found = words.filter((word) => typed.some((other) => sameWord(other, word, questionWords)));
+  return found.length * 2 >= words.length && typed.length <= words.length * 2;
+}
+
 // Everything the card's answer accepts, as texts.
 function acceptedTexts(answer) {
   const main = answer.replace(/\([^)]*\)?/g, ' ').trim();
@@ -140,6 +167,7 @@ export function isRightAnswer(typed, answer, question = '') {
   if (!words.length) return false;
   if (inAcceptedRange(words, answer)) return true;
   const questionWords = new Set(toWords(question));
+  if (gistOfSentence(words, answer, questionWords)) return true;
   return acceptedTexts(answer).some((text) => {
     const accepted = toWords(text);
     return accepted.length > 0 && sameWords(words, accepted, questionWords);

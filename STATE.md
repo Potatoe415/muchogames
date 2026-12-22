@@ -36,5 +36,5 @@ Blockers:
 - Tranquil step: production still runs the old Vercel project.
 
 Recent_Changes:
-- 2026-12-21 TTCF: `answer.js` + `scripts/check-ttcf-answer.mjs` (24,618 card answers), typed-answer form and verdict, 1 to 8 teams. Checked in the browser (phone, landscape, 960x540 TV): solo start to win, typo, miss, resume. lint (0 errors) + `check:games` + build OK; Prettier fails only on `ttcf_french_only.json` (unchanged).
+- 2026-12-22 TTCF typed answers: a miss shows the answer 6 s then passes the turn (no overrule); Vrai / Faux and Oui / Non buttons. Checked in the browser (phone). 2026-12-21: `answer.js` + `scripts/check-ttcf-answer.mjs` (24,618 card answers), typed-answer form and verdict, 1 to 8 teams. Checked in the browser (phone, landscape, 960x540 TV): solo start to win, typo, miss, resume. lint (0 errors) + `check:games` + build OK; Prettier fails only on `ttcf_french_only.json` (unchanged).
 - 2026-11-21 Mascots (0067): `player-profile.js` MASCOTS + getMascot/setMascot, `profile-mascot.js` picker (crop files removed), `api/profile` accepts only `/mascots/<id>.webp`, `hub.js` sends `?mascot=`. lint (0 errors) + `check:games` + build OK; Prettier fails only on `ttcf_french_only.json` (unchanged). Profile picker and hub icon checked in the browser.

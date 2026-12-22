@@ -3,7 +3,7 @@
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 
-import { isRightAnswer } from "../public/games/ttcf/answer.js";
+import { isRightAnswer, yesNoCard } from "../public/games/ttcf/answer.js";
 
 const RIGHT = [
   ["ATHENES", "Athènes"],
@@ -33,7 +33,11 @@ const RIGHT = [
   ["réponse c", "Réponse C (avec 48.000)"],
   ["it's the lion", "A lion"],
   ["es el leon", "Un león"],
-  ["buena cerveza", "Una buena cerveza"]
+  ["buena cerveza", "Una buena cerveza"],
+  [
+    "amplifier ou attenuer les frequences graves",
+    "Il permet d'atténuer ou amplifier une gamme de fréquence (grave, medium, aigu)"
+  ]
 ];
 const WRONG = [
   ["", "Athènes"],
@@ -47,6 +51,10 @@ const WRONG = [
   ["louis XIII", "Louis XII"],
   ["faux", "Vrai"],
   ["vrai faux", "Vrai"],
+  [
+    "autriche, croatie, serbie, ukraine",
+    "Autriche, Croatie, Roumanie, Serbie, Slovaquie, Slovénie et Ukraine"
+  ],
   ["sydney", "Canberra (et non Sydney)"],
   ["28 ans", "27 ans"],
   ["27 mois", "27 ans"],
@@ -59,6 +67,28 @@ for (const [typed, answer, question] of RIGHT)
   assert.ok(isRightAnswer(typed, answer, question), `${typed} -> ${answer}`);
 for (const [typed, answer, question] of WRONG)
   assert.ok(!isRightAnswer(typed, answer, question), `${typed} -x ${answer}`);
+
+const YES_NO = [
+  ["Faux (il est mou).", "Vrai ou faux : Le Brie est dur.", "tf", false],
+  ["Certainement pas", "Des javelots. Vrai ou faux ?", "tf", false],
+  ["Oui", "Est-ce loin ?", "yn", true],
+  ["Non mais pour Christian", "Par amour ?", "yn", false],
+  [
+    "Oui selon le règlement mais non si tu ne veux pas",
+    "Conseillé ?",
+    "yn",
+    null
+  ],
+  ["Oui, le verbe aller", "Existe-t-il un verbe ? Si oui, lequel ?", null],
+  ["No Country for Old Men", "Which film?", null],
+  ["Non-violence", "Quel principe ?", null]
+];
+for (const [answer, question, kind, value] of YES_NO)
+  assert.deepEqual(
+    yesNoCard(answer, question),
+    kind && { yesNo: kind === "yn", value },
+    answer
+  );
 
 const decks = new URL("../public/data/ttcf/", import.meta.url);
 let count = 0;

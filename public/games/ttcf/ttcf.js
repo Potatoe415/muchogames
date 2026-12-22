@@ -1,7 +1,7 @@
 // Game logic for TTCF: Game Dashboard (teams, resume), board, card dialog,
 // win screen. The whole match lives in page.match and is saved after every
 // step (store.js), so leaving by any route brings it back from the dashboard.
-import { isRightAnswer } from './answer.js';
+import { isRightAnswer, yesNoCard } from './answer.js';
 import { LAST, THEMES, TOKEN_ART, medallionArt, picture, renderBoard, spaceTheme, themeClass, walkToken } from './board.js';
 import { COPY, LANGS, THEME_LABELS, translate } from './i18n.js';
 import { clearMatch, hasMatch, loadMatch, readMode, storeMatch, storeMode } from './store.js';
@@ -11,6 +11,8 @@ const GAME_ID = 'ttcf';
 const LANG_KEY = 'bergamots-lang';
 const MAX_TEAMS = 8;
 const TIMER_SECONDS = 30;
+// Typed answers: a miss shows the right answer this long, then the turn passes.
+const PASS_SECONDS = 6;
 // Extension packs: deck file ids, the globe on the card header, the label key.
 const PACKS = [
   { id: 'latino', icon: '🌎', label: 'packLatino' },
@@ -467,9 +469,16 @@ function renderCard() {
   $('ttcf-question-step').hidden = face !== 'question' && !card.opening;
   $('ttcf-answer-step').hidden = face !== 'answer';
   const typing = canType(card);
-  $('ttcf-answer-form').hidden = !typing;
+  const choice = typing && q ? yesNoCard(q.a, q.q) : null;
+  $('ttcf-answer-form').hidden = !typing || Boolean(choice);
+  $('ttcf-answer-choice').hidden = !choice;
+  if (choice) {
+    $('ttcf-answer-true').textContent = t(choice.yesNo ? 'yes' : 'true');
+    $('ttcf-answer-false').textContent = t(choice.yesNo ? 'no' : 'false');
+  }
+  $('ttcf-show-answer-btn').textContent = t(typing ? 'giveUp' : 'showAnswer');
   // Not on a touch screen: its keyboard would cover the question.
-  if (typing && turned && window.matchMedia('(pointer: fine)').matches) $('ttcf-answer-input').focus({ preventScroll: true });
+  if (typing && !choice && turned && window.matchMedia('(pointer: fine)').matches) $('ttcf-answer-input').focus({ preventScroll: true });
   $('ttcf-card-flip').hidden = !flippable;
   $('ttcf-timer').hidden = !timed(card);
   paintTimer(card);
@@ -515,7 +524,9 @@ function renderStarterPicker(card) {
 function renderAnswerButtons(card) {
   renderStarterPicker(card);
   // Challenge and Superbe rules move by their own count: set with + and −.
-  const manual = (card.bonus != null || SPECIAL_THEMES.includes(card.theme)) && card.theme !== 'Gagner' && !card.opening;
+  // A checked miss moves nobody, whatever the rule.
+  const missed = card.right === false;
+  const manual = !missed && (card.bonus != null || SPECIAL_THEMES.includes(card.theme)) && card.theme !== 'Gagner' && !card.opening;
   $('ttcf-manual-move').hidden = !manual;
   document.getElementById('validationButtons').hidden = manual;
   $('ttcf-move-value').textContent = String(card.move);
@@ -523,16 +534,16 @@ function renderAnswerButtons(card) {
   const success = $('ttcf-success-btn');
   renderVerdict(card);
   fail.hidden = card.opening || card.right === true;
-  // The remote lands on the button that agrees with the verdict.
-  fail.toggleAttribute('data-tv-focus', card.right === false);
+  success.hidden = missed;
+  fail.toggleAttribute('data-tv-focus', missed);
   if (card.opening) success.textContent = t(page.match.mode === 'wheel' ? 'toWheel' : 'toBoard');
+  else if (missed) fail.textContent = t('nextTurn');
   else if (card.theme === 'Gagner') {
     fail.textContent = t('failStay');
     success.textContent = t('successWin');
   } else {
     fail.textContent = t('fail');
-    // A refused answer can be overruled: the cards' texts are free-form.
-    success.textContent = t(card.right === false ? 'successAnyway' : 'success', { n: card.note ?? 1 });
+    success.textContent = t('success', { n: card.note ?? 1 });
   }
 }
 
@@ -550,12 +561,32 @@ function submitAnswer(event) {
   const typed = input.value.trim().slice(0, input.maxLength);
   if (!card || !canType(card) || !typed) return;
   const q = cardQuestion(card);
-  card.typed = typed;
-  card.right = Boolean(q) && isRightAnswer(typed, q.a, q.q);
-  // Under a Superbe rule the move starts at the rating: nothing on a miss.
-  if (card.bonus != null && !card.right) card.move = 0;
   input.blur();
+  judge(card, typed, Boolean(q) && isRightAnswer(typed, q.a, q.q));
+}
+
+// The two buttons of a true / false (or yes / no) card.
+function submitChoice(value) {
+  const card = page.match?.card;
+  if (!card || !canType(card)) return;
+  const q = cardQuestion(card);
+  const choice = q && yesNoCard(q.a, q.q);
+  if (!choice) return;
+  judge(card, $(value ? 'ttcf-answer-true' : 'ttcf-answer-false').textContent, choice.value === null || choice.value === value);
+}
+
+// « Voir la réponse », or « Je ne sais pas » when the answers are checked: a miss.
+function askAnswer() {
+  const card = page.match?.card;
+  if (card && canType(card)) judge(card, null, false);
+  else showAnswer();
+}
+
+function judge(card, typed, right) {
+  Object.assign(card, { typed, right });
+  if (!right) card.timeLeft = PASS_SECONDS;
   showAnswer();
+  if (!right) startTimer();
 }
 
 function renderVerdict(card) {
@@ -563,7 +594,7 @@ function renderVerdict(card) {
   verdict.hidden = card.right == null;
   if (card.right == null) return;
   verdict.classList.toggle('is-right', card.right);
-  verdict.textContent = t(card.right ? 'verdictRight' : 'verdictWrong', { typed: card.typed });
+  verdict.textContent = t(card.right ? 'verdictRight' : card.typed ? 'verdictWrong' : 'verdictNone', { typed: card.typed });
 }
 
 function selectNote(note) {
@@ -577,7 +608,8 @@ function selectNote(note) {
 }
 
 function paintTimer(card) {
-  document.getElementById('timerFill').style.width = card.opening ? '100%' : `${(card.timeLeft / TIMER_SECONDS) * 100}%`;
+  const total = card.right === false ? PASS_SECONDS : TIMER_SECONDS;
+  document.getElementById('timerFill').style.width = card.opening ? '100%' : `${Math.min(1, card.timeLeft / total) * 100}%`;
 }
 
 // The 30 s run from the question on, through the answer and any turn of the
@@ -591,6 +623,7 @@ function startTimer() {
     if (!timed(card) || card.timeLeft <= 0) return stopTimer();
     card.timeLeft--;
     paintTimer(card);
+    if (card.right === false && card.timeLeft === 0) return endTurn(0);
     save();
   }, 1000);
 }
@@ -749,7 +782,9 @@ function bindControls() {
     'ttcf-spin-btn': spinWheel,
     'ttcf-mode-board': () => setMode('board'),
     'ttcf-mode-wheel': () => setMode('wheel'),
-    'ttcf-show-answer-btn': showAnswer,
+    'ttcf-show-answer-btn': askAnswer,
+    'ttcf-answer-true': () => submitChoice(true),
+    'ttcf-answer-false': () => submitChoice(false),
     'ttcf-card-close': cancelCard,
     'ttcf-card-flip': flipBack,
     'ttcf-skip-btn': skipCard,

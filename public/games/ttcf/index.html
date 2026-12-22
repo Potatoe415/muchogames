@@ -156,7 +156,12 @@
               <input type="text" data-id="ttcf-answer-input" data-tv-focus maxlength="120" required autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="Ta réponse" data-i18n-placeholder="yourAnswer" aria-label="Ta réponse" data-i18n-aria="yourAnswer" />
               <button type="submit" class="btn primary" data-id="ttcf-answer-submit" data-i18n="checkAnswer">Valider</button>
             </form>
-            <button type="button" id="showAnswerBtn" class="btn secondary" data-id="ttcf-show-answer-btn" data-tv-focus data-i18n="showAnswer">Voir la réponse</button>
+            <!-- True / false (or yes / no) cards: two buttons instead of the field. -->
+            <div class="answer-choice" data-id="ttcf-answer-choice" role="group" aria-label="Ta réponse" data-i18n-aria="yourAnswer" hidden>
+              <button type="button" class="btn primary" data-id="ttcf-answer-true" data-tv-focus></button>
+              <button type="button" class="btn primary" data-id="ttcf-answer-false"></button>
+            </div>
+            <button type="button" id="showAnswerBtn" class="btn secondary" data-id="ttcf-show-answer-btn" data-tv-focus>Voir la réponse</button>
           </div>
 
           <div id="answerStep" hidden data-id="ttcf-answer-step">
