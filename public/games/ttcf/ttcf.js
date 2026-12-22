@@ -1,8 +1,9 @@
 // Game logic for TTCF: Game Dashboard (teams, resume), board, card dialog,
 // win screen. The whole match lives in page.match and is saved after every
 // step (store.js), so leaving by any route brings it back from the dashboard.
-import { isRightAnswer, yesNoCard } from './answer.js';
+import { isRightAnswer } from './answer.js';
 import { LAST, THEMES, TOKEN_ART, medallionArt, picture, renderBoard, spaceTheme, themeClass, walkToken } from './board.js';
+import { cardChoices } from './choices.js';
 import { COPY, LANGS, THEME_LABELS, translate } from './i18n.js';
 import { clearMatch, hasMatch, loadMatch, readMode, storeMatch, storeMode } from './store.js';
 import { createWheel } from './wheel.js';
@@ -469,13 +470,11 @@ function renderCard() {
   $('ttcf-question-step').hidden = face !== 'question' && !card.opening;
   $('ttcf-answer-step').hidden = face !== 'answer';
   const typing = canType(card);
-  const choice = typing && q ? yesNoCard(q.a, q.q) : null;
+  const choice = typing && q ? cardChoices(q.a, q.q) : null;
   $('ttcf-answer-form').hidden = !typing || Boolean(choice);
-  $('ttcf-answer-choice').hidden = !choice;
-  if (choice) {
-    $('ttcf-answer-true').textContent = t(choice.yesNo ? 'yes' : 'true');
-    $('ttcf-answer-false').textContent = t(choice.yesNo ? 'no' : 'false');
-  }
+  renderChoices(choice);
+  // Lettered choices are on the buttons, not twice on the card.
+  if (choice?.stem) $('ttcf-card-question').textContent = choice.stem;
   $('ttcf-show-answer-btn').textContent = t(typing ? 'giveUp' : 'showAnswer');
   // Not on a touch screen: its keyboard would cover the question.
   if (typing && !choice && turned && window.matchMedia('(pointer: fine)').matches) $('ttcf-answer-input').focus({ preventScroll: true });
@@ -565,14 +564,28 @@ function submitAnswer(event) {
   judge(card, typed, Boolean(q) && isRightAnswer(typed, q.a, q.q));
 }
 
-// The two buttons of a true / false (or yes / no) card.
-function submitChoice(value) {
-  const card = page.match?.card;
-  if (!card || !canType(card)) return;
-  const q = cardQuestion(card);
-  const choice = q && yesNoCard(q.a, q.q);
-  if (!choice) return;
-  judge(card, $(value ? 'ttcf-answer-true' : 'ttcf-answer-false').textContent, choice.value === null || choice.value === value);
+// One button per choice: true / false, yes / no, or the choices of the question.
+function renderChoices(choice) {
+  const box = $('ttcf-answer-choice');
+  box.hidden = !choice;
+  const options = (choice?.options ?? []).map(({ key, label, right }) => ({ key, right, text: key ? t(key) : label }));
+  // Long choices take a line each.
+  box.classList.toggle('is-list', options.some(({ text }) => text.length > 18));
+  box.replaceChildren(
+    ...options.map(({ key, right, text }, i) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'btn primary';
+      button.dataset.id = key ? `ttcf-answer-${i === 0 ? 'true' : 'false'}` : `ttcf-answer-choice-${i + 1}`;
+      if (i === 0) button.dataset.tvFocus = '';
+      button.textContent = text;
+      button.addEventListener('click', () => {
+        const card = page.match?.card;
+        if (card && canType(card)) judge(card, text, right);
+      });
+      return button;
+    })
+  );
 }
 
 // « Voir la réponse », or « Je ne sais pas » when the answers are checked: a miss.
@@ -783,8 +796,6 @@ function bindControls() {
     'ttcf-mode-board': () => setMode('board'),
     'ttcf-mode-wheel': () => setMode('wheel'),
     'ttcf-show-answer-btn': askAnswer,
-    'ttcf-answer-true': () => submitChoice(true),
-    'ttcf-answer-false': () => submitChoice(false),
     'ttcf-card-close': cancelCard,
     'ttcf-card-flip': flipBack,
     'ttcf-skip-btn': skipCard,

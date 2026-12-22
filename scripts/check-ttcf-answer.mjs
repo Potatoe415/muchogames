@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync } from "node:fs";
 
 import { isRightAnswer, yesNoCard } from "../public/games/ttcf/answer.js";
+import { cardChoices } from "../public/games/ttcf/choices.js";
 
 const RIGHT = [
   ["ATHENES", "Athènes"],
@@ -89,6 +90,74 @@ for (const [answer, question, kind, value] of YES_NO)
     kind && { yesNo: kind === "yn", value },
     answer
   );
+
+// Question, answer, then the choices found (the right one starred), or null.
+const CHOICES = [
+  ["Vrai ou faux : Le Brie est dur.", "Faux", "true|*false"],
+  [
+    "Que voit-on sur le logo : un sanglier, un lapin ou un coq ?",
+    "Un coq",
+    "Un sanglier|Un lapin|*Un coq"
+  ],
+  [
+    "Olympique depuis ? 1896, 1936 ou 1976 ?",
+    "1896 (à Athènes)",
+    "*1896|1936|1976"
+  ],
+  ["A-t-elle duré 2, 4 ou 6 ans ?", "6 ans", "2|4|*6 ans"],
+  [
+    "Le ballon de rugby est-il cubique, rond ou ovale ?",
+    "Ovale",
+    "Cubique|Rond|*Ovale"
+  ],
+  [
+    "Se fait-il agresser par des vampires, des zombies ou des elfes ?",
+    "Des zombies",
+    "Des vampires|*Des zombies|Des elfes"
+  ],
+  [
+    "Dans le roman Ça, le méchant est-il un robot ou un clown ?",
+    "Un clown",
+    "Un robot|*Un clown"
+  ],
+  [
+    "De l'Algérie, de l'Espagne ou de la Russie, quel pays a un hymne sans paroles ?",
+    "L'Espagne",
+    "De l'Algérie|*De l'Espagne|De la Russie"
+  ],
+  [
+    "Est-ce la sirène ou le loup-garou qui possède une queue ?",
+    "La sirène",
+    "*La sirène|Le loup-garou"
+  ],
+  ["Was he Roman, Romanian or Gaulish?", "Gaulish", "Roman|Romanian|*Gaulish"],
+  [
+    "Quel taux ?\nA. 0,6 %\nB. 3,6 %",
+    "Réponse B\n(soit peu)",
+    "A. 0,6 %|*B. 3,6 %"
+  ],
+  ["Lesquelles ?\nA. Un\nB. Deux\nC. Trois", "Réponses A et C", null],
+  [
+    "Is it a dictionary of the French language or the nickname of Bob?",
+    "The nickname of Bob",
+    null
+  ],
+  [
+    "Quel groupe chante Californication ou Under the Bridge ?",
+    "Red Hot Chili Peppers",
+    null
+  ],
+  [
+    "Le lama à deux doigts ou à trois doigts : lequel existe ?",
+    "Les deux",
+    null
+  ]
+];
+for (const [question, answer, expected] of CHOICES) {
+  const found = cardChoices(answer, question)?.options;
+  const text = found?.map((o) => (o.right ? "*" : "") + (o.key ?? o.label));
+  assert.equal(text?.join("|") ?? null, expected, question);
+}
 
 const decks = new URL("../public/data/ttcf/", import.meta.url);
 let count = 0;

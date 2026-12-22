@@ -42,7 +42,7 @@ function plainNumbers(text) {
     .replace(/\d+\.\d+/g, (n) => String(Number(n)));
 }
 
-function toWords(text) {
+export function toWords(text) {
   const words =
     plainNumbers(text.replace(LEAD_IN, ''))
       .toLowerCase()

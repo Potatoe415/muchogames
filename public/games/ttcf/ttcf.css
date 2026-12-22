@@ -1568,13 +1568,26 @@ html.tv :focus {
 
 .answer-choice {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.75rem;
   width: 100%;
   margin-bottom: 0.75rem;
 }
 
 .answer-choice .btn {
-  flex: 1;
+  flex: 1 1 calc(50% - 0.75rem);
+  padding-inline: 0.75rem;
+}
+
+.answer-choice.is-list {
+  gap: 0.6rem;
+}
+
+.answer-choice.is-list .btn {
+  flex-basis: 100%;
+  border-radius: 1.2rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
 }
 
 .verdict {
