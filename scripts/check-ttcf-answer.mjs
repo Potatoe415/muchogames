@@ -1,7 +1,7 @@
 // Self-check of TTCF's typed answers (public/games/ttcf/answer.js): sample
 // cases, then every card of every deck must accept its own answer.
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 import { isRightAnswer, yesNoCard } from "../public/games/ttcf/answer.js";
 import { cardChoices } from "../public/games/ttcf/choices.js";
@@ -160,6 +160,7 @@ for (const [question, answer, expected] of CHOICES) {
 }
 
 const decks = new URL("../public/data/ttcf/", import.meta.url);
+const art = new URL("../public/games/ttcf/assets/", import.meta.url);
 let count = 0;
 for (const file of readdirSync(decks).filter((name) =>
   name.startsWith("ttcf_data_")
@@ -177,7 +178,8 @@ for (const file of readdirSync(decks).filter((name) =>
 }
 
 // Children's decks: the same cards in the 3 languages (a save's card index
-// works in all), every theme a space can ask for, 10 questions per rated card.
+// works in all), every theme a space can ask for, one question per card with no
+// level (no rating, a fixed count of spaces), never the same question twice.
 for (const id of ["enfants3", "enfants6"]) {
   const [fr, ...others] = ["fr", "en", "es"].map((lang) => {
     const file = new URL(`ttcf_data_${id}_${lang}.json`, decks);
@@ -185,19 +187,21 @@ for (const id of ["enfants3", "enfants6"]) {
     for (const { subject, questions } of cards)
       for (const { q, a } of questions)
         assert.ok(subject && q && a, `${id} ${lang}: ${subject}`);
-    return cards.map((card) => [
-      card.theme,
-      card.questions.map(({ level }) => level).join()
-    ]);
+    const texts = cards.map(({ questions }) => questions[0].q + questions[0].a);
+    const twice = texts.filter((q, i) => texts.indexOf(q) !== i);
+    assert.deepEqual(twice, [], `${id} ${lang}: asked twice`);
+    for (const { questions } of cards)
+      assert.ok(questions.length === 1 && questions[0].level === null, id);
+    // The badges that are right on a picture card: the same in every language.
+    return cards.map(({ theme, questions: [{ set, pic }] }) => {
+      for (const n of pic ?? [])
+        assert.ok(existsSync(new URL(`${set}/${n}.webp`, art)), `${set} ${n}`);
+      return theme + (set ?? "") + (pic ?? "");
+    });
   });
   for (const other of others) assert.deepEqual(other, fr, id);
-  const rated = ["Improbable", "Mature", "Plaisir", "Scolaire"];
-  for (const theme of [...rated, "Challenge", "Superbe", "Débuter", "Gagner"])
-    assert.ok(
-      fr.some(([name]) => name === theme),
-      `${id}: ${theme}`
-    );
-  for (const [theme, levels] of fr)
-    assert.equal(levels, rated.includes(theme) ? "1,2,3,4,5,6,7,8,9,10" : "");
+  const themes = "Improbable Mature Plaisir Scolaire Challenge Superbe Gagner";
+  for (const theme of [...themes.split(" "), "Débuter"])
+    assert.ok(fr.includes(theme), `${id}: ${theme}`);
 }
 console.log(`ttcf typed answers: ${count} card answers OK`);

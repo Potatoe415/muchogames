@@ -2,55 +2,1822 @@
   "cards": [
     {
       "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿De qué color solemos dibujar el sol?",
+          "a": "Amarillo (o naranja)"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Cuántas patas tiene un perro?",
+          "a": "4"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Cuál es el contrario de «grande»?",
+          "a": "Pequeño"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Cuántos dedos tienes en una sola mano?",
+          "a": "5"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué forma tiene una rueda de bicicleta?",
+          "a": "Redonda (o un círculo)"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿En qué estación hace más frío y puede nevar?",
+          "a": "El invierno"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿De qué color es la hierba de un prado?",
+          "a": "Verde"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué animal grande tiene un cuello muy largo para comer las hojas de lo alto de los árboles?",
+          "a": "La jirafa"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Cuánto es 2 más 2?",
+          "a": "4"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Cuál es el contrario de «caliente»?",
+          "a": "Frío"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué animal avanza muy despacio con su casa a cuestas?",
+          "a": "El caracol (o la tortuga)"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿De qué color se pone el cielo por la noche?",
+          "a": "Negro (o azul oscuro)"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Cuántas alas tiene un pájaro?",
+          "a": "2"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué color sale al mezclar rojo y amarillo?",
+          "a": "Naranja"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Dónde viven los peces?",
+          "a": "En el agua (o el mar, el río, el océano)"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Cuál es el contrario de «rápido»?",
+          "a": "Lento"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué animal grande y gris tiene una trompa larga y orejas grandes?",
+          "a": "El elefante"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Cuántos lados tiene un triángulo?",
+          "a": "3"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿En qué estación las hojas de los árboles se ponen amarillas y se caen?",
+          "a": "El otoño"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué insecto pequeño y rojo tiene puntos negros en la espalda?",
+          "a": "La mariquita"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué número viene justo después del 9?",
+          "a": "10"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Cuál es el contrario de «abierto»?",
+          "a": "Cerrado"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué insecto fabrica la miel?",
+          "a": "La abeja"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿De qué color es la nieve?",
+          "a": "Blanca"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Naturaleza, colores y números",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué animal salta sobre las patas traseras y lleva a su bebé en una bolsa en la barriga?",
+          "a": "El canguro"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿De qué color es la caperuza de la niña que va a ver a su abuelita en el cuento?",
+          "a": "Roja"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué animal malo quiere derribar soplando las casas de los tres cerditos?",
+          "a": "El lobo"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Cómo se llama el muñeco de nieve gracioso de Frozen?",
+          "a": "Olaf"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Cómo se llama el equipo de cachorros que sale de misión con Ryder?",
+          "a": "La Patrulla Canina"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "Completa la canción: «Cinco lobitos tiene la…»",
+          "a": "Loba"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué juego de ladrillos de plástico sirve para construir casas o torres?",
+          "a": "Lego (o Duplo)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué princesa pierde su zapato de cristal al irse del baile?",
+          "a": "Cenicienta"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Cómo se llama la cerdita rosa que adora saltar en los charcos de barro?",
+          "a": "Peppa Pig (o Peppa)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué hay que hacer cuando jugamos al escondite?",
+          "a": "Esconderse (o buscar a los demás, buscar)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "En Blancanieves, ¿cuántos enanitos hay?",
+          "a": "7"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿A qué muñeco de madera le crece la nariz cuando dice una mentira?",
+          "a": "Pinocho"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Cómo se llama el famoso ratón de Disney con grandes orejas redondas?",
+          "a": "Mickey (o Minnie)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "En la canción, ¿qué animal se balanceaba sobre la tela de una araña?",
+          "a": "Un elefante"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué superhéroe rojo y azul lanza telarañas?",
+          "a": "Spider-Man"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Quién trae los regalos la noche de Navidad?",
+          "a": "Papá Noel (o Santa Claus)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Cómo se llama el pequeño pez payaso naranja perdido en el océano?",
+          "a": "Nemo"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "En El rey león, ¿qué animal es Simba?",
+          "a": "Un león"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué hacemos girar por encima de la cabeza y por debajo de los pies para saltar?",
+          "a": "Una comba (o una cuerda, una cuerda de saltar)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué soplamos en la tarta el día de nuestro cumpleaños?",
+          "a": "Las velas"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué hadita acompaña a Peter Pan?",
+          "a": "Campanilla (o Tinker Bell)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Cómo se llama la perrita azul que siempre juega con su hermanita Bingo?",
+          "a": "Bluey"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "En Ricitos de Oro, ¿qué animales viven en la casa del bosque?",
+          "a": "Los tres osos (o los osos)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿De qué color son los Pitufos?",
+          "a": "Azules"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué animal es Winnie, al que le encanta la miel?",
+          "a": "Un oso"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos, dibujos y canciones",
+      "questions": [
+        {
+          "level": null,
+          "q": "Completa: «Un, dos, tres, al escondite…»",
+          "a": "Inglés"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Con qué parte del cuerpo hueles?",
+          "a": "La nariz"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué vehículo grande y rojo con sirena viene a apagar el fuego?",
+          "a": "El camión de bomberos"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué animal nos da la leche que bebemos por la mañana?",
+          "a": "La vaca (o la cabra, la oveja)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué usamos con la pasta de dientes para lavarnos los dientes?",
+          "a": "Un cepillo de dientes (o un cepillo)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Cómo se llama la persona que cura a los animales enfermos?",
+          "a": "Veterinario (o veterinaria)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué fruta amarilla y curvada hay que pelar antes de comerla?",
+          "a": "El plátano (o la banana)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿En qué habitación de la casa dormimos por la noche?",
+          "a": "El dormitorio (o la habitación, el cuarto)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Quién hace y vende el pan y los cruasanes?",
+          "a": "El panadero (o la panadera)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué medio de transporte vuela por el cielo con grandes alas?",
+          "a": "El avión"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué palabra mágica decimos cuando alguien nos da algo?",
+          "a": "Gracias"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué nos ponemos en los pies justo antes de los zapatos?",
+          "a": "Calcetines (o medias)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué abrimos encima de la cabeza cuando llueve?",
+          "a": "Un paraguas"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Con qué cubierto se come la sopa?",
+          "a": "Una cuchara"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Quién da clase a los niños en el colegio?",
+          "a": "La maestra o el maestro (o el profesor, la profesora)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué animal pone los huevos que comemos en tortilla?",
+          "a": "La gallina"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué aparato de la cocina mantiene fríos los yogures y la mantequilla?",
+          "a": "La nevera (o el frigorífico, el refrigerador)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿De qué color está el semáforo cuando los coches deben parar?",
+          "a": "Rojo"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Con qué parte del cuerpo escuchamos música?",
+          "a": "Las orejas (o los oídos)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué transporte va sobre raíles con varios vagones?",
+          "a": "El tren (o el metro, el tranvía)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Quién cura a las personas cuando están enfermas?",
+          "a": "El médico (o el doctor, la doctora)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué nos ponemos en la cabeza para protegernos cuando vamos en bici?",
+          "a": "Un casco"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué verdura naranja les encanta comer a los conejos?",
+          "a": "La zanahoria"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué hay que hacer con las manos antes de sentarse a la mesa?",
+          "a": "Lavarlas (o lavárselas, lavárnoslas)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué nos ponemos alrededor del cuello cuando hace mucho frío en invierno?",
+          "a": "Una bufanda"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La vida de cada día",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué medio de transporte flota en el agua para cruzar el mar?",
+          "a": "Un barco"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué ruido hace la vaca?",
+          "a": "¡Muu!"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "Busca el intruso: ¿una manzana, un plátano, un zapato o una fresa?",
+          "a": "El zapato (no se come)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "Si metes agua en el congelador, ¿en qué se convierte?",
+          "a": "En hielo (o en un cubito)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué ruido hace el gallo por la mañana para despertar a la granja?",
+          "a": "¡Quiquiriquí!"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué pesa más: una pluma o un elefante?",
+          "a": "Un elefante"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "Si un gato sube a lo más alto de un árbol, ¿puede volar para bajar?",
+          "a": "No"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "Busca el intruso: ¿un perro, un gato, un coche o un conejo?",
+          "a": "El coche (no es un animal)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué ruido hace la serpiente?",
+          "a": "¡Ssssss!"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Las gallinas tienen dientes?",
+          "a": "No (tienen pico)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy redondo, boto y me golpean con el pie o con la mano. ¿Qué soy?",
+          "a": "Un balón (o una pelota)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "Si tienes 3 caramelos y te comes 1, ¿cuántos te quedan?",
+          "a": "2"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué animal hace «cua cua»?",
+          "a": "El pato"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Se puede comer sopa con un tenedor?",
+          "a": "No (se cuela)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "Busca el intruso: ¿las estrellas, el sol, las nubes o un sofá?",
+          "a": "El sofá (no está en el cielo)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "Tengo cuatro patas y un respaldo, y te sientas encima. ¿Qué soy?",
+          "a": "Una silla"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué ruido hace el león para impresionar a los demás animales?",
+          "a": "¡Grrroaaar! (ruge)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Los peces duermen en una cama con edredón?",
+          "a": "No"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "Cuando te miras en él, ves tu cara. ¿Qué es?",
+          "a": "Un espejo"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "Busca el intruso: ¿un avión, un pájaro, una mariposa o un pez?",
+          "a": "El pez (no vuela)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué animal hace «iii-aaa»?",
+          "a": "El burro (o el asno)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Un elefante de verdad cabe en tu mochila?",
+          "a": "No"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "Caigo del cielo cuando hay nubes grises y lo mojo todo. ¿Qué soy?",
+          "a": "La lluvia"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "Si mezclas cacao en polvo con leche blanca, ¿de qué color se pone la leche?",
+          "a": "Marrón (o café)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué ruido hace la rana junto a la charca?",
+          "a": "¡Croac, croac! (o croac)"
+        }
+      ]
+    },
+    {
+      "theme": "Challenge",
+      "subject": "Desafío contrarreloj",
+      "questions": [
+        {
+          "level": null,
+          "q": "¡Di 3 animales diferentes en menos de 10 segundos!\nSi lo consigues, avanzas 5 casillas.",
+          "a": "Deciden los demás jugadores (por ejemplo: perro, gato, león)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy un cachorro dálmata blanco con manchas negras. Soy bombero, llevo un casco rojo y a veces soy un poco torpe y me caigo en el ascensor. ¿Cuál es mi número y mi nombre?",
+          "a": "Número 2: Marshall (o Marcus)",
+          "set": "patrol",
+          "pic": [2]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "¡Soy el jefe de toda la Patrulla Canina! Soy un niño de 10 años, conduzco un quad y llamo a los cachorros con mi tableta cuando hay una misión. ¿Cuál es mi número y mi nombre?",
+          "a": "Número 9: Ryder",
+          "set": "patrol",
+          "pic": [9]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy un pastor alemán policía. Llevo un uniforme azul y una gorra de policía, y siempre estoy «¡en el caso!». ¿Cuál es mi número y mi nombre?",
+          "a": "Número 1: Chase",
+          "set": "patrol",
+          "pic": [1]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "¡Soy la perrita que vuela por el cielo en un helicóptero rosa! Me encanta hacer piruetas en el aire. ¿Cuál es mi número y mi nombre?",
+          "a": "Número 3: Skye (o Stella)",
+          "set": "patrol",
+          "pic": [3]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy un bulldog grandote vestido de amarillo. Me encanta cavar y construir con mi excavadora y mi camión de obra. ¿Cuál es mi número y mi nombre?",
+          "a": "Número 4: Rubble (o Ruben)",
+          "set": "patrol",
+          "pic": [4]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "¡Soy un cachorro gris al que le encanta reciclar! Mi color favorito es el verde y siempre digo: «¡No lo tires, recíclalo!». ¿Cuál es mi número y mi nombre?",
+          "a": "Número 5: Rocky",
+          "set": "patrol",
+          "pic": [5]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy un labrador color chocolate, me encanta el agua y conduzco un aerodeslizador naranja para salvar a la gente en el mar. ¿Cuál es mi número y mi nombre?",
+          "a": "Número 6: Zuma",
+          "set": "patrol",
+          "pic": [6]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Vivo en la nieve y la montaña con Jake. Soy una perra husky blanca y violeta con un gorro turquesa. ¿Cuál es mi número y mi nombre?",
+          "a": "Número 7: Everest",
+          "set": "patrol",
+          "pic": [7]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Tengo unas orejas muy grandes, vivo en la selva con Carlos, llevo un sombrero de safari caqui y digo: «¡Soy todo oídos!». ¿Cuál es mi número y mi nombre?",
+          "a": "Número 8: Tracker",
+          "set": "patrol",
+          "pic": [8]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy la alcaldesa de Bahía Aventura, llevo una chaqueta azul y siempre tengo mi gallinita blanca en el bolso. ¿Cuál es mi número y mi nombre?",
+          "a": "Número 10: la alcaldesa Goodway (y su gallina Chickaletta)",
+          "set": "patrol",
+          "pic": [10]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "¡Soy una perrita teckel de pelo largo que se unió al equipo en la gran ciudad! Tengo un casco y una moto naranja coral. ¿Cuál es mi número y mi nombre?",
+          "a": "Número 11: Liberty",
+          "set": "patrol",
+          "pic": [11]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "No soy un perro de verdad: soy de metal, tengo los ojos en una pantalla azul y conduzco el camión de la Patrulla o el que vuela. ¿Cuál es mi número y mi nombre?",
+          "a": "Número 12: Robo-Perro (o Robo-Dog)",
+          "set": "patrol",
+          "pic": [12]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: vehículos y objetos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué número conduce un gran camión de bomberos rojo con una escalera larga?",
+          "a": "Número 2: Marshall (o Marcus)",
+          "set": "patrol",
+          "pic": [2]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: vehículos y objetos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué número conduce un coche de policía azul con luces?",
+          "a": "Número 1: Chase",
+          "set": "patrol",
+          "pic": [1]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: vehículos y objetos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué número vuela en un helicóptero rosa con alas que se despliegan?",
+          "a": "Número 3: Skye (o Stella)",
+          "set": "patrol",
+          "pic": [3]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: vehículos y objetos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué número conduce un gran camión amarillo con una pala para cavar la tierra?",
+          "a": "Número 4: Rubble (o Ruben)",
+          "set": "patrol",
+          "pic": [4]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: vehículos y objetos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué número tiene un camión verde lleno de herramientas y pinzas para arreglar cosas rotas?",
+          "a": "Número 5: Rocky",
+          "set": "patrol",
+          "pic": [5]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: vehículos y objetos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué número conduce un camión de nieve (una quitanieves) por el hielo?",
+          "a": "Número 7: Everest",
+          "set": "patrol",
+          "pic": [7]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: vehículos y objetos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué personaje tiene una gallinita llamada Chickaletta?",
+          "a": "Número 10: la alcaldesa Goodway",
+          "set": "patrol",
+          "pic": [10]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: vehículos y objetos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué cachorro tiene una placa con un ancla porque le encantan el agua y el surf?",
+          "a": "Número 6: Zuma",
+          "set": "patrol",
+          "pic": [6]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: vehículos y objetos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Quién reúne a todos los cachorros en la torre y dice: «¡No hay trabajo demasiado grande, no hay cachorro demasiado pequeño!»?",
+          "a": "Número 9: Ryder",
+          "set": "patrol",
+          "pic": [9]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: vehículos y objetos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué cachorro tiene una placa con una estrella de policía dorada?",
+          "a": "Número 1: Chase",
+          "set": "patrol",
+          "pic": [1]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: vehículos y objetos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Quién tiene miedo al agua y no quiere bañarse (aunque le encanta reciclar)?",
+          "a": "Número 5: Rocky",
+          "set": "patrol",
+          "pic": [5]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: vehículos y objetos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué cachorro va vestido de bombero pero también cura las heridas del equipo, como un médico?",
+          "a": "Número 2: Marshall (o Marcus)",
+          "set": "patrol",
+          "pic": [2]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: superdesafíos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué personaje conduce el jeep de la selva?",
+          "a": "Número 8: Tracker",
+          "set": "patrol",
+          "pic": [8]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: superdesafíos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿A qué número le encanta comer pienso y galletas para cachorros?",
+          "a": "Número 1: Chase (se acepta cualquier cachorro)",
+          "set": "patrol",
+          "pic": [1, 2, 3, 4, 5, 6, 7, 8, 11]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: superdesafíos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿A qué número le encanta hacer snowboard en la nieve?",
+          "a": "Número 7: Everest",
+          "set": "patrol",
+          "pic": [7]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: superdesafíos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué cachorro pequeño de orejas grandes habla a menudo dos idiomas y vive en la selva?",
+          "a": "Número 8: Tracker",
+          "set": "patrol",
+          "pic": [8]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La Patrulla Canina: superdesafíos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué número no tiene pelo porque es de metal y funciona con pilas?",
+          "a": "Número 12: Robo-Perro (o Robo-Dog)",
+          "set": "patrol",
+          "pic": [12]
+        }
+      ]
+    },
+    {
+      "theme": "Challenge",
+      "subject": "La Patrulla Canina: desafío de mímica",
+      "questions": [
+        {
+          "level": null,
+          "q": "¡Imita a Skye (número 3) despegando con el ruido del helicóptero, o a Marshall (número 2) resbalando y cayéndose!\nSi lo consigues, avanzas 5 casillas.",
+          "a": "¡Los demás jugadores deciden después de la imitación!"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehículos: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy rojo, tengo una escalera larga en el techo para subir muy alto, una manguera para apagar el fuego y una sirena que hace «¡nino, nino!». ¿Cuál es mi número y mi nombre?",
+          "a": "Número 1: el camión de bomberos",
+          "set": "vehicles",
+          "pic": [1]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehículos: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy azul y blanco con luces en el techo, vigilo la ciudad y detengo a los ladrones. ¿Cuál es mi número y mi nombre?",
+          "a": "Número 2: el coche de policía",
+          "set": "vehicles",
+          "pic": [2]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehículos: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy un vehículo blanco con una cruz roja. Voy muy rápido con mi sirena para llevar a los enfermos y heridos al hospital. ¿Cuál es mi número y mi nombre?",
+          "a": "Número 3: la ambulancia",
+          "set": "vehicles",
+          "pic": [3]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehículos: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Vuelo por el cielo con grandes aspas que giran encima de mí, soy rojo y blanco y puedo salvar a gente en la montaña o en el mar. ¿Cuál es mi número y mi nombre?",
+          "a": "Número 11: el helicóptero de rescate",
+          "set": "vehicles",
+          "pic": [11]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehículos: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy amarilla, tengo grandes orugas y un brazo muy largo con una pala para cavar grandes agujeros en la tierra. ¿Cuál es mi número y mi nombre?",
+          "a": "Número 4: la excavadora",
+          "set": "vehicles",
+          "pic": [4]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehículos: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Tengo una gran caja detrás que se levanta y se inclina para vaciar las piedras, la arena y la tierra en la obra. ¿Cuál es mi número y mi nombre?",
+          "a": "Número 5: el camión volquete",
+          "set": "vehicles",
+          "pic": [5]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehículos: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Tengo un enorme tambor redondo detrás que gira sin parar para mezclar el hormigón. ¿Cuál es mi número y mi nombre?",
+          "a": "Número 6: el camión hormigonera (o la hormigonera)",
+          "set": "vehicles",
+          "pic": [6]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehículos: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy una máquina amarilla muy fuerte con una enorme hoja de metal delante para empujar la tierra, las piedras y limpiarlo todo a mi paso. ¿Cuál es mi número y mi nombre?",
+          "a": "Número 7: el buldócer (o el bulldozer)",
+          "set": "vehicles",
+          "pic": [7]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehículos: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy inmensa, tengo un gran brazo de metal muy alto en el cielo y un cable con un gancho para levantar ladrillos y cargas muy pesadas. ¿Cuál es mi número y mi nombre?",
+          "a": "Número 8: la grúa",
+          "set": "vehicles",
+          "pic": [8]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehículos: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Tengo un rodillo de metal enorme y pesado delante para aplastar el asfalto caliente y hacer una carretera bien lisa. ¿Cuál es mi número y mi nombre?",
+          "a": "Número 9: la apisonadora",
+          "set": "vehicles",
+          "pic": [9]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehículos: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Paso por tu calle por la mañana, a menudo soy verde, y me trago y aplasto toda la basura de la ciudad para que esté limpia. ¿Cuál es mi número y mi nombre?",
+          "a": "Número 10: el camión de la basura",
+          "set": "vehicles",
+          "pic": [10]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehículos: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Tengo un gancho o una rampa detrás para recoger y remolcar los coches averiados o accidentados. ¿Cuál es mi número y mi nombre?",
+          "a": "Número 12: la grúa remolque (o la grúa)",
+          "set": "vehicles",
+          "pic": [12]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehículos: adivinanzas y ruidos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué vehículo hace «¡NINO, NINO!» cuando va a apagar un incendio?",
+          "a": "Número 1: el camión de bomberos",
+          "set": "vehicles",
+          "pic": [1]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehículos: adivinanzas y ruidos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué vehículo hace «CHU-CHU-CHU, BRUM» al girar su gran tambor redondo de detrás?",
+          "a": "Número 6: el camión hormigonera (o la hormigonera)",
+          "set": "vehicles",
+          "pic": [6]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehículos: adivinanzas y ruidos",
+      "questions": [
+        {
+          "level": null,
+          "q": "Si un coche está averiado al borde de la carretera y no puede avanzar, ¿qué vehículo viene a ayudarlo?",
+          "a": "Número 12: la grúa remolque (o la grúa)",
+          "set": "vehicles",
+          "pic": [12]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehículos: adivinanzas y ruidos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué vehículo hace «CHAC, CHAC, CHAC» en el cielo con sus hélices para volar?",
+          "a": "Número 11: el helicóptero de rescate",
+          "set": "vehicles",
+          "pic": [11]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehículos: adivinanzas y ruidos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué vehículo lleva de urgencia a un herido al médico o al hospital?",
+          "a": "Número 3: la ambulancia",
+          "set": "vehicles",
+          "pic": [3]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehículos: adivinanzas y ruidos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué vehículo necesitas para subir una carga muy pesada a lo alto de un edificio en construcción?",
+          "a": "Número 8: la grúa",
+          "set": "vehicles",
+          "pic": [8]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehículos: adivinanzas y ruidos",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué vehículo necesitas para cavar un gran agujero en el jardín y hacer una piscina?",
+          "a": "Número 4: la excavadora",
+          "set": "vehicles",
+          "pic": [4]
+        }
+      ]
+    },
+    {
+      "theme": "Challenge",
+      "subject": "Vehículos: desafío de mímica",
+      "questions": [
+        {
+          "level": null,
+          "q": "¡Haz como si llevaras el volante de un camión de bomberos y haz el ruido de la sirena durante 5 segundos!\nSi lo consigues, avanzas 5 casillas.",
+          "a": "¡Los demás jugadores deciden después de la imitación!"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
       "subject": "Los colores",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "¿De qué color es un plátano maduro?",
           "a": "Amarillo"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Los colores",
+      "questions": [
         {
-          "level": 2,
-          "q": "¿De qué color es la hierba?",
-          "a": "Verde"
-        },
-        {
-          "level": 3,
+          "level": null,
           "q": "¿De qué color es un tomate maduro?",
           "a": "Rojo"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Los colores",
+      "questions": [
         {
-          "level": 4,
-          "q": "¿De qué color es la nieve?",
-          "a": "Blanca"
-        },
-        {
-          "level": 5,
+          "level": null,
           "q": "¿De qué color es una zanahoria?",
           "a": "Naranja"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Los colores",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "¿De qué color es un elefante?",
           "a": "Gris"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Los colores",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "¿Qué color sale al mezclar amarillo y azul?",
           "a": "Verde"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Los colores",
+      "questions": [
         {
-          "level": 8,
-          "q": "¿Qué color sale al mezclar rojo y amarillo?",
-          "a": "Naranja"
-        },
-        {
-          "level": 9,
+          "level": null,
           "q": "¿Qué color sale al mezclar rojo y blanco?",
           "a": "Rosa"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Los colores",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "¿Qué color sale al mezclar rojo y azul?",
           "a": "Morado (o violeta)"
         }
@@ -61,52 +1828,62 @@
       "subject": "Sé contar",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "¿Cuántas narices tienes?",
           "a": "1"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Sé contar",
+      "questions": [
         {
-          "level": 2,
+          "level": null,
           "q": "¿Cuántos ojos tienes?",
           "a": "2"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Sé contar",
+      "questions": [
         {
-          "level": 3,
-          "q": "¿Cuántos dedos hay en una mano?",
-          "a": "5"
-        },
-        {
-          "level": 4,
+          "level": null,
           "q": "¿Qué número viene justo después del 3?",
           "a": "4"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Sé contar",
+      "questions": [
         {
-          "level": 5,
+          "level": null,
           "q": "¿Cuántas ruedas tiene un triciclo?",
           "a": "3"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Sé contar",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "¿Cuánto es 1 + 1?",
           "a": "2"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Sé contar",
+      "questions": [
         {
-          "level": 7,
-          "q": "¿Cuántas patas tiene un perro?",
-          "a": "4"
-        },
-        {
-          "level": 8,
-          "q": "¿Cuánto es 2 + 2?",
-          "a": "4"
-        },
-        {
-          "level": 9,
-          "q": "Tienes 3 caramelos y te comes 1. ¿Cuántos te quedan?",
-          "a": "2"
-        },
-        {
-          "level": 10,
+          "level": null,
           "q": "¿Cuántos dedos tienes en las dos manos?",
           "a": "10"
         }
@@ -117,52 +1894,84 @@
       "subject": "Las formas",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "¿Un balón de fútbol es redondo o cuadrado?",
           "a": "Redondo"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Las formas",
+      "questions": [
         {
-          "level": 2,
+          "level": null,
           "q": "¿Qué animal es más grande: un ratón o un elefante?",
           "a": "Un elefante"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Las formas",
+      "questions": [
         {
-          "level": 3,
-          "q": "¿Qué forma tiene una rueda?",
-          "a": "Redonda (o un círculo)"
-        },
-        {
-          "level": 4,
-          "q": "¿Cuántos lados tiene un triángulo?",
-          "a": "3"
-        },
-        {
-          "level": 5,
+          "level": null,
           "q": "¿Cuántos lados tiene un cuadrado?",
           "a": "4"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Las formas",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "¿Qué forma dibujamos para decir «te quiero»?",
           "a": "Un corazón"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Las formas",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "¿Qué forma tiene la cara de un dado?",
           "a": "Un cuadrado"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Las formas",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "¿Qué forma tiene una puerta?",
           "a": "Un rectángulo"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Las formas",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "¿Qué forma tiene un huevo?",
           "a": "Ovalada"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Las formas",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "¿Cuántos brazos suele tener una estrella de mar?",
           "a": "5"
         }
@@ -173,52 +1982,73 @@
       "subject": "Los días y las estaciones",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "¿Qué hacemos por la noche en la cama?",
           "a": "Dormir"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Los días y las estaciones",
+      "questions": [
         {
-          "level": 2,
+          "level": null,
           "q": "¿Qué brilla en el cielo de día y nos calienta?",
           "a": "El sol"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Los días y las estaciones",
+      "questions": [
         {
-          "level": 3,
-          "q": "¿En invierno hace frío o calor?",
-          "a": "Frío"
-        },
-        {
-          "level": 4,
-          "q": "Cuando llueve, ¿qué abrimos encima de la cabeza?",
-          "a": "Un paraguas"
-        },
-        {
-          "level": 5,
-          "q": "¿En qué estación caen las hojas de los árboles?",
-          "a": "El otoño"
-        },
-        {
-          "level": 6,
+          "level": null,
           "q": "¿Qué día viene justo después del lunes?",
           "a": "Martes"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Los días y las estaciones",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "Después del invierno, ¿qué estación trae las flores?",
           "a": "La primavera"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Los días y las estaciones",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "¿Cuántos días tiene una semana?",
           "a": "7"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Los días y las estaciones",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "¿Qué día viene justo antes del domingo?",
           "a": "Sábado"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Los días y las estaciones",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "¿Cuántas estaciones tiene un año?",
           "a": "4"
         }
@@ -229,52 +2059,62 @@
       "subject": "Los contrarios",
       "questions": [
         {
-          "level": 1,
-          "q": "¿Cuál es el contrario de «grande»?",
-          "a": "Pequeño"
-        },
-        {
-          "level": 2,
-          "q": "¿Cuál es el contrario de «caliente»?",
-          "a": "Frío"
-        },
-        {
-          "level": 3,
+          "level": null,
           "q": "¿Cuál es el contrario del día?",
           "a": "La noche"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Los contrarios",
+      "questions": [
         {
-          "level": 4,
-          "q": "¿Cuál es el contrario de «abierto»?",
-          "a": "Cerrado"
-        },
-        {
-          "level": 5,
+          "level": null,
           "q": "¿Cuál es el contrario de «limpio»?",
           "a": "Sucio"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Los contrarios",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "¿Cuál es el contrario de «subir»?",
           "a": "Bajar"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Los contrarios",
+      "questions": [
         {
-          "level": 7,
-          "q": "¿Cuál es el contrario de «rápido»?",
-          "a": "Lento"
-        },
-        {
-          "level": 8,
+          "level": null,
           "q": "¿Cuál es el contrario de «lleno»?",
           "a": "Vacío"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Los contrarios",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "¿Cuál es el contrario de «pesado»?",
           "a": "Ligero"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Los contrarios",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "¿Cuál es el contrario de «fácil»?",
           "a": "Difícil"
         }
@@ -285,52 +2125,84 @@
       "subject": "Mi cuerpo",
       "questions": [
         {
-          "level": 1,
-          "q": "¿Con qué hueles?",
-          "a": "La nariz"
-        },
-        {
-          "level": 2,
-          "q": "¿Con qué oyes?",
-          "a": "Las orejas (o los oídos)"
-        },
-        {
-          "level": 3,
+          "level": null,
           "q": "¿Dónde te pones los zapatos?",
           "a": "En los pies"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Mi cuerpo",
+      "questions": [
         {
-          "level": 4,
+          "level": null,
           "q": "¿Qué nos cepillamos por la mañana y por la noche con pasta?",
           "a": "Los dientes"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Mi cuerpo",
+      "questions": [
         {
-          "level": 5,
+          "level": null,
           "q": "¿Qué crece en la cabeza y corta el peluquero?",
           "a": "El pelo (o el cabello)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Mi cuerpo",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "¿De qué color es la sangre?",
           "a": "Roja"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Mi cuerpo",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "¿Cómo se llama la mitad de la pierna, donde se dobla?",
           "a": "La rodilla"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Mi cuerpo",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "¿Cómo se llama la mitad del brazo, donde se dobla?",
           "a": "El codo"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Mi cuerpo",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "¿Qué hace «pum pum» en tu pecho?",
           "a": "El corazón"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Mi cuerpo",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "¿Cómo se llaman los primeros dientes, los que se caen?",
           "a": "Los dientes de leche"
         }
@@ -341,52 +2213,62 @@
       "subject": "¡A la mesa!",
       "questions": [
         {
-          "level": 1,
-          "q": "¿Qué animal de la granja nos da leche y hace «muu»?",
-          "a": "La vaca"
-        },
-        {
-          "level": 2,
-          "q": "¿Con qué se come la sopa?",
-          "a": "Una cuchara"
-        },
-        {
-          "level": 3,
-          "q": "¿Qué animal pone los huevos que comemos?",
-          "a": "La gallina"
-        },
-        {
-          "level": 4,
+          "level": null,
           "q": "¿Qué fruta roja y pequeña está cubierta de semillitas?",
           "a": "La fresa"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "¡A la mesa!",
+      "questions": [
         {
-          "level": 5,
+          "level": null,
           "q": "¿Qué hortaliza sirve para hacer puré y también se come frita?",
           "a": "La patata (o la papa)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "¡A la mesa!",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "¿Qué fabrican las abejas que es muy dulce?",
           "a": "La miel"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "¡A la mesa!",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "¿Con qué se hace el queso?",
           "a": "La leche"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "¡A la mesa!",
+      "questions": [
         {
-          "level": 8,
-          "q": "¿En qué se convierte el agua en el congelador?",
-          "a": "En hielo"
-        },
-        {
-          "level": 9,
+          "level": null,
           "q": "¿Con qué polvo blanco hace el pan el panadero?",
           "a": "La harina"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "¡A la mesa!",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "¿Qué fruta pequeña y naranja se parece al melocotón y tiene hueso?",
           "a": "El albaricoque (o el damasco)"
         }
@@ -397,52 +2279,62 @@
       "subject": "Los oficios",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "¿Quién apaga los incendios?",
           "a": "Los bomberos"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Los oficios",
+      "questions": [
         {
-          "level": 2,
-          "q": "¿Quién te cura cuando estás malo?",
-          "a": "El médico (o el doctor)"
-        },
-        {
-          "level": 3,
-          "q": "¿Quién hace el pan?",
-          "a": "El panadero"
-        },
-        {
-          "level": 4,
-          "q": "¿Quién te enseña muchas cosas en el cole?",
-          "a": "La maestra o el maestro (o el profesor, la profesora)"
-        },
-        {
-          "level": 5,
+          "level": null,
           "q": "¿Quién corta el pelo?",
           "a": "El peluquero"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Los oficios",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "¿Quién lleva el avión?",
           "a": "El piloto"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Los oficios",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "¿Quién cuida tus dientes?",
           "a": "El dentista"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Los oficios",
+      "questions": [
         {
-          "level": 8,
-          "q": "¿Quién cura a los animales?",
-          "a": "El veterinario"
-        },
-        {
-          "level": 9,
+          "level": null,
           "q": "¿Quién trae las cartas a casa?",
           "a": "El cartero"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Los oficios",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "¿Quién viaja al espacio en un cohete?",
           "a": "El astronauta"
         }
@@ -453,52 +2345,84 @@
       "subject": "En casa",
       "questions": [
         {
-          "level": 1,
-          "q": "¿En qué habitación está tu cama?",
-          "a": "El dormitorio (o la habitación)"
-        },
-        {
-          "level": 2,
+          "level": null,
           "q": "¿En qué habitación se prepara la comida?",
           "a": "La cocina"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "En casa",
+      "questions": [
         {
-          "level": 3,
+          "level": null,
           "q": "¿En qué habitación nos bañamos?",
           "a": "El baño (o el cuarto de baño)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "En casa",
+      "questions": [
         {
-          "level": 4,
+          "level": null,
           "q": "¿Con qué abrimos una puerta cerrada?",
           "a": "Una llave"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "En casa",
+      "questions": [
         {
-          "level": 5,
-          "q": "¿Dónde guardamos la leche para que esté fría?",
-          "a": "La nevera (o el frigorífico)"
-        },
-        {
-          "level": 6,
+          "level": null,
           "q": "¿Qué subimos, peldaño a peldaño, para ir arriba?",
           "a": "La escalera (o las escaleras)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "En casa",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "En lo más alto de la casa, ¿qué la protege de la lluvia?",
           "a": "El tejado (o el techo)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "En casa",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "¿Qué máquina lava la ropa?",
           "a": "La lavadora"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "En casa",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "¿Qué aparato se traga el polvo?",
           "a": "La aspiradora (o el aspirador)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "En casa",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "¿Por dónde sale el humo en el tejado?",
           "a": "La chimenea"
         }
@@ -509,52 +2433,73 @@
       "subject": "En la calle",
       "questions": [
         {
-          "level": 1,
-          "q": "¿De qué color está el semáforo cuando paran los coches?",
-          "a": "Rojo"
-        },
-        {
-          "level": 2,
+          "level": null,
           "q": "¿De qué color está el semáforo cuando pasan los coches?",
           "a": "Verde"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "En la calle",
+      "questions": [
         {
-          "level": 3,
+          "level": null,
           "q": "¿Cuántas ruedas tiene una bicicleta?",
           "a": "2"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "En la calle",
+      "questions": [
         {
-          "level": 4,
+          "level": null,
           "q": "¿Qué le das a un mayor para cruzar la calle?",
           "a": "La mano"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "En la calle",
+      "questions": [
         {
-          "level": 5,
-          "q": "¿Qué te pones en la cabeza para ir en bici?",
-          "a": "Un casco"
-        },
-        {
-          "level": 6,
+          "level": null,
           "q": "¿Qué hay que abrocharse en el coche?",
           "a": "El cinturón"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "En la calle",
+      "questions": [
         {
-          "level": 7,
-          "q": "¿Qué va sobre raíles y hace «chu chu»?",
-          "a": "El tren"
-        },
-        {
-          "level": 8,
+          "level": null,
           "q": "¿Qué vuela con una hélice grande en el techo?",
           "a": "El helicóptero"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "En la calle",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "¿Qué barco va por debajo del agua?",
           "a": "El submarino"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "En la calle",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "¿Cómo se llaman las rayas blancas por donde cruzamos la calle?",
           "a": "El paso de cebra (o el paso de peatones)"
         }
@@ -565,52 +2510,40 @@
       "subject": "Los cuentos",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "¿Cuántos cerditos hay en el cuento del lobo?",
           "a": "3"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Los cuentos",
+      "questions": [
         {
-          "level": 2,
-          "q": "¿Qué animal sopla la casa de los cerditos?",
-          "a": "El lobo"
-        },
-        {
-          "level": 3,
-          "q": "Una niña con caperuza visita a su abuelita y se encuentra al lobo. ¿De qué color es la caperuza?",
-          "a": "Roja"
-        },
-        {
-          "level": 4,
+          "level": null,
           "q": "¿Qué fruta le da la reina mala a Blancanieves?",
           "a": "Una manzana"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Los cuentos",
+      "questions": [
         {
-          "level": 5,
-          "q": "¿En casa de qué animales entra Ricitos de Oro?",
-          "a": "Los osos"
-        },
-        {
-          "level": 6,
-          "q": "¿Qué princesa pierde su zapato al irse del baile?",
-          "a": "Cenicienta"
-        },
-        {
-          "level": 7,
-          "q": "¿Qué le crece a Pinocho cuando dice una mentira?",
-          "a": "La nariz"
-        },
-        {
-          "level": 8,
-          "q": "¿Cuántos enanitos viven con Blancanieves?",
-          "a": "7"
-        },
-        {
-          "level": 9,
+          "level": null,
           "q": "¿De qué está hecha la casa más fuerte de los cerditos?",
           "a": "De ladrillos"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Los cuentos",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "¿En qué convierte el hada la calabaza de Cenicienta?",
           "a": "En carroza (o en carruaje)"
         }
@@ -621,52 +2554,84 @@
       "subject": "Juguetes y juegos",
       "questions": [
         {
-          "level": 1,
-          "q": "¿Qué es redondo, bota y se lanza?",
-          "a": "Una pelota (o un balón)"
-        },
-        {
-          "level": 2,
+          "level": null,
           "q": "¿Qué apilamos para construir torres?",
           "a": "Bloques (o cubos)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Juguetes y juegos",
+      "questions": [
         {
-          "level": 3,
+          "level": null,
           "q": "En el parque, ¿por dónde te deslizas sentado?",
           "a": "El tobogán"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Juguetes y juegos",
+      "questions": [
         {
-          "level": 4,
+          "level": null,
           "q": "En el parque, ¿en qué vas hacia delante y hacia atrás?",
           "a": "El columpio"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Juguetes y juegos",
+      "questions": [
         {
-          "level": 5,
+          "level": null,
           "q": "¿Qué juguete suave parece un animal y duerme contigo?",
           "a": "Un peluche"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Juguetes y juegos",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "¿Con qué cortamos el papel?",
           "a": "Las tijeras"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Juguetes y juegos",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "¿Qué juego tiene piezas que se unen para formar una imagen?",
           "a": "Un puzle (o un rompecabezas)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Juguetes y juegos",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "¿Qué lanzamos para saber cuántas casillas avanzar?",
           "a": "Un dado"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Juguetes y juegos",
+      "questions": [
         {
-          "level": 9,
-          "q": "En el escondite, ¿qué hace el que cierra los ojos?",
-          "a": "Contar"
-        },
-        {
-          "level": 10,
+          "level": null,
           "q": "¿En qué juego saltas a la pata coja por casillas dibujadas en el suelo?",
           "a": "La rayuela"
         }
@@ -677,52 +2642,106 @@
       "subject": "La música",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "¿Qué hace «pom pom» cuando lo golpeas?",
           "a": "Un tambor"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La música",
+      "questions": [
         {
-          "level": 2,
+          "level": null,
           "q": "¿Qué hacemos con el cuerpo cuando nos gusta la música?",
           "a": "Bailar"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La música",
+      "questions": [
         {
-          "level": 3,
+          "level": null,
           "q": "¿Qué canción cantamos delante de una tarta con velas?",
           "a": "Cumpleaños feliz"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La música",
+      "questions": [
         {
-          "level": 4,
+          "level": null,
           "q": "¿Qué instrumento tiene teclas blancas y negras?",
           "a": "El piano"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La música",
+      "questions": [
         {
-          "level": 5,
+          "level": null,
           "q": "¿Qué hacemos con las manos al final de un espectáculo?",
           "a": "Aplaudir"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La música",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "¿Qué instrumento tiene cuerdas que se tocan con los dedos?",
           "a": "La guitarra"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La música",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "¿Qué sopla el árbitro para parar el partido?",
           "a": "Un silbato"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La música",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "¿Cómo se llama una persona que canta de profesión?",
           "a": "Un cantante"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La música",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "¿Qué instrumento se pone bajo la barbilla y se toca con un arco?",
           "a": "El violín"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La música",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "¿Cómo se llama una canción suave para dormir a un bebé?",
           "a": "Una nana (o una canción de cuna)"
         }
@@ -733,52 +2752,95 @@
       "subject": "Las fiestas",
       "questions": [
         {
-          "level": 1,
-          "q": "¿Qué soplamos en una tarta de cumpleaños?",
-          "a": "Las velas"
-        },
-        {
-          "level": 2,
+          "level": null,
           "q": "¿De qué color es el traje de Papá Noel?",
           "a": "Rojo"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Las fiestas",
+      "questions": [
         {
-          "level": 3,
+          "level": null,
           "q": "¿Qué árbol decoramos en Navidad?",
           "a": "El abeto (o el árbol de Navidad, el pino)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Las fiestas",
+      "questions": [
         {
-          "level": 4,
+          "level": null,
           "q": "¿Qué se busca en el jardín en Pascua?",
           "a": "Huevos"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Las fiestas",
+      "questions": [
         {
-          "level": 5,
+          "level": null,
           "q": "En Halloween, ¿qué piden los niños a los vecinos?",
           "a": "Caramelos (o golosinas)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Las fiestas",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "¿Qué verdura grande y naranja se vacía en Halloween?",
           "a": "La calabaza"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Las fiestas",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "¿Qué te pones en la cara para disfrazarte?",
           "a": "Una máscara (o una careta, un antifaz)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Las fiestas",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "¿Qué inflamos para decorar una fiesta?",
           "a": "Globos"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Las fiestas",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "¿Qué animales tiran del trineo de Papá Noel?",
           "a": "Los renos"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Las fiestas",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "¿Qué estalla de noche en el cielo con mil colores?",
           "a": "Los fuegos artificiales"
         }
@@ -789,52 +2851,106 @@
       "subject": "En la playa",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "¿Con qué hacemos castillos en la playa?",
           "a": "Con arena"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "En la playa",
+      "questions": [
         {
-          "level": 2,
+          "level": null,
           "q": "¿Qué animal tiene aletas y vive en un acuario?",
           "a": "El pez"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "En la playa",
+      "questions": [
         {
-          "level": 3,
+          "level": null,
           "q": "¿El agua del mar es salada o dulce?",
           "a": "Salada"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "En la playa",
+      "questions": [
         {
-          "level": 4,
+          "level": null,
           "q": "¿Qué nos ponemos para proteger los ojos del sol?",
           "a": "Las gafas de sol"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "En la playa",
+      "questions": [
         {
-          "level": 5,
+          "level": null,
           "q": "¿Qué nos ponemos en la piel para no quemarnos?",
           "a": "Crema solar (o protector solar)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "En la playa",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "¿Qué animal camina de lado y pellizca?",
           "a": "El cangrejo"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "En la playa",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "¿Qué recogemos en la arena para escuchar el mar?",
           "a": "Una concha (o una caracola)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "En la playa",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "¿Cómo se llaman los bultos que hace el mar y que hacen «splash»?",
           "a": "Las olas"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "En la playa",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "¿Qué animal del mar tiene 8 brazos?",
           "a": "El pulpo"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "En la playa",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "¿Qué torre alta ilumina el mar para guiar a los barcos?",
           "a": "El faro"
         }
@@ -845,52 +2961,40 @@
       "subject": "¿Quién hace ese ruido?",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "¿Qué animal hace «miau»?",
           "a": "El gato"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "¿Quién hace ese ruido?",
+      "questions": [
         {
-          "level": 2,
+          "level": null,
           "q": "¿Qué animal hace «guau guau»?",
           "a": "El perro"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "¿Quién hace ese ruido?",
+      "questions": [
         {
-          "level": 3,
-          "q": "¿Qué animal hace «muu»?",
-          "a": "La vaca"
-        },
-        {
-          "level": 4,
-          "q": "¿Qué animal hace «cua cua»?",
-          "a": "El pato"
-        },
-        {
-          "level": 5,
+          "level": null,
           "q": "¿Qué animal hace «bee»?",
           "a": "La oveja (o la cabra)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "¿Quién hace ese ruido?",
+      "questions": [
         {
-          "level": 6,
-          "q": "¿Qué animal hace «quiquiriquí»?",
-          "a": "El gallo"
-        },
-        {
-          "level": 7,
-          "q": "¿Qué animal verde hace «croac» en la charca?",
-          "a": "La rana"
-        },
-        {
-          "level": 8,
-          "q": "¿Qué animal de orejas largas rebuzna: «iii-aaa»?",
-          "a": "El burro (o el asno)"
-        },
-        {
-          "level": 9,
-          "q": "¿Qué animal con melena ruge muy fuerte?",
-          "a": "El león"
-        },
-        {
-          "level": 10,
+          "level": null,
           "q": "¿Qué animal aúlla a la luna: «auuu»?",
           "a": "El lobo"
         }
@@ -901,52 +3005,106 @@
       "subject": "En la granja",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "¿Qué animal rosa adora el barro?",
           "a": "El cerdo"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "En la granja",
+      "questions": [
         {
-          "level": 2,
+          "level": null,
           "q": "¿Qué animal tiene orejas largas y le gustan las zanahorias?",
           "a": "El conejo"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "En la granja",
+      "questions": [
         {
-          "level": 3,
+          "level": null,
           "q": "¿Sobre qué animal montamos con una silla?",
           "a": "El caballo (o el poni)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "En la granja",
+      "questions": [
         {
-          "level": 4,
+          "level": null,
           "q": "¿De qué está cubierta la oveja?",
           "a": "De lana"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "En la granja",
+      "questions": [
         {
-          "level": 5,
+          "level": null,
           "q": "¿Qué máquina de ruedas grandes conduce el granjero?",
           "a": "El tractor"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "En la granja",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "¿Cómo se llama el bebé de la gallina?",
           "a": "El pollito"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "En la granja",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "¿Cómo se llama el bebé del perro?",
           "a": "El cachorro"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "En la granja",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "¿Cómo se llama el bebé de la vaca?",
           "a": "El ternero (o el becerro)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "En la granja",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "¿Cómo se llama el bebé de la oveja?",
           "a": "El cordero"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "En la granja",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "¿Cómo se llama el bebé del caballo?",
           "a": "El potro"
         }
@@ -957,52 +3115,73 @@
       "subject": "Los animales salvajes",
       "questions": [
         {
-          "level": 1,
-          "q": "¿Qué animal tiene una trompa larga?",
-          "a": "El elefante"
-        },
-        {
-          "level": 2,
-          "q": "¿Qué animal tiene un cuello larguísimo?",
-          "a": "La jirafa"
-        },
-        {
-          "level": 3,
+          "level": null,
           "q": "¿Qué animal trepa a los árboles y adora los plátanos?",
           "a": "El mono"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Los animales salvajes",
+      "questions": [
         {
-          "level": 4,
+          "level": null,
           "q": "¿Qué animal parece un caballo con rayas blancas y negras?",
           "a": "La cebra"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Los animales salvajes",
+      "questions": [
         {
-          "level": 5,
+          "level": null,
           "q": "¿Qué animal camina muy despacio con su caparazón?",
           "a": "La tortuga"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Los animales salvajes",
+      "questions": [
         {
-          "level": 6,
-          "q": "¿Qué animal salta y lleva a su bebé en una bolsa?",
-          "a": "El canguro"
-        },
-        {
-          "level": 7,
+          "level": null,
           "q": "¿Qué animal blanco y negro come bambú?",
           "a": "El panda"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Los animales salvajes",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "¿Qué animal grande y peludo come miel y duerme todo el invierno?",
           "a": "El oso"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Los animales salvajes",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "¿Qué pájaro blanco y negro vive en el hielo y no vuela?",
           "a": "El pingüino"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Los animales salvajes",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "¿Qué animal del desierto tiene una o dos jorobas?",
           "a": "El camello (o el dromedario)"
         }
@@ -1013,52 +3192,73 @@
       "subject": "Los bichitos",
       "questions": [
         {
-          "level": 1,
-          "q": "¿Qué bichito rojo tiene puntos negros?",
-          "a": "La mariquita"
-        },
-        {
-          "level": 2,
-          "q": "¿Qué bichito lleva su casa a cuestas?",
-          "a": "El caracol"
-        },
-        {
-          "level": 3,
+          "level": null,
           "q": "¿Qué bichito teje una tela?",
           "a": "La araña"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Los bichitos",
+      "questions": [
         {
-          "level": 4,
-          "q": "¿Qué bichito hace «bzzz» y fabrica miel?",
-          "a": "La abeja"
-        },
-        {
-          "level": 5,
+          "level": null,
           "q": "¿En qué se convierte la oruga?",
           "a": "En mariposa"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Los bichitos",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "¿Qué bichitos caminan en fila y recogen migas?",
           "a": "Las hormigas"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Los bichitos",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "¿Qué bicho alargado y sin patas vive en la tierra?",
           "a": "La lombriz (o el gusano)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Los bichitos",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "¿Cuántas patas tiene una araña?",
           "a": "8"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Los bichitos",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "¿Qué bicho verde da grandes saltos en la hierba?",
           "a": "El saltamontes"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Los bichitos",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "¿Qué bichito brilla por la noche?",
           "a": "La luciérnaga"
         }
@@ -1069,52 +3269,95 @@
       "subject": "En el cielo",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "¿De qué color es el cielo cuando hace buen tiempo?",
           "a": "Azul"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "En el cielo",
+      "questions": [
         {
-          "level": 2,
+          "level": null,
           "q": "¿Qué brilla de noche y a veces parece un plátano?",
           "a": "La luna"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "En el cielo",
+      "questions": [
         {
-          "level": 3,
+          "level": null,
           "q": "¿Qué animal tiene plumas y vuela por el cielo?",
           "a": "El pájaro (o el ave)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "En el cielo",
+      "questions": [
         {
-          "level": 4,
+          "level": null,
           "q": "¿Qué puntitos brillan en el cielo por la noche?",
           "a": "Las estrellas"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "En el cielo",
+      "questions": [
         {
-          "level": 5,
+          "level": null,
           "q": "¿De dónde cae la lluvia?",
           "a": "De las nubes"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "En el cielo",
+      "questions": [
         {
-          "level": 6,
-          "q": "¿En qué volamos para ir de vacaciones muy lejos?",
-          "a": "En avión"
-        },
-        {
-          "level": 7,
+          "level": null,
           "q": "¿Qué tiene muchos colores y sale después de la lluvia?",
           "a": "El arcoíris"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "En el cielo",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "¿Qué sujetamos con una cuerda y vuela con el viento?",
           "a": "Una cometa"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "En el cielo",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "¿Qué ave vuela de noche y hace «uh uh»?",
           "a": "El búho (o la lechuza)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "En el cielo",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "¿Cómo se llama el ruido fuerte después del relámpago?",
           "a": "El trueno"
         }
@@ -1237,7 +3480,7 @@
         {
           "level": null,
           "q": "Tema a elegir",
-          "a": "¡Si la respuesta es correcta, avanzas el doble de tu nota!"
+          "a": "¡Si la respuesta es correcta, avanzas 10 casillas en vez de 5!"
         }
       ]
     },
@@ -1259,7 +3502,7 @@
         {
           "level": null,
           "q": "Tema a elegir",
-          "a": "Pide ayuda a quien quieras. Si la respuesta es correcta, avanzas tu nota."
+          "a": "Pide ayuda a quien quieras. Si la respuesta es correcta, avanzas 5 casillas."
         }
       ]
     },

@@ -29,6 +29,15 @@ const LEVELS = [
   { id: 'enfants3', icon: '🧸', label: 'levelKids3' }
 ];
 const KID_LEVELS = LEVELS.slice(1);
+// Children do not rate themselves: one question a card, worth this many spaces.
+const KID_POINTS = 5;
+// Picture cards (a question's `set`, and `pic`: the numbers that are right): the
+// badges of assets/<set>/<number>.webp, named as printed on them.
+const PICTURE_SETS = {
+  patrol: ['Chase', 'Marcus', 'Stella', 'Ruben', 'Rocky', 'Zuma', 'Everest', 'Tracker', 'Ryder', 'Maire Goodway', 'Liberty', 'Robo-Chien'],
+  vehicles: ['Pompiers', 'Police', 'Ambulance', 'Pelleteuse', 'Camion-benne', 'Bétonnière', 'Bulldozer', 'Grue', 'Rouleau compresseur', 'Camion poubelle', 'Hélicoptère', 'Dépanneuse']
+};
+const pictureArt = (set, number) => `./assets/${set}/${number}.webp`;
 
 const SPECIAL_THEMES = ['Challenge', 'Débuter', 'Gagner', 'Superbe'];
 
@@ -374,6 +383,11 @@ function kidDeck(opening) {
   return KID_LEVELS.findLast(({ id }) => playing.some((team) => team.level === id) && page.cards.some((card) => card.pack === id))?.id;
 }
 
+// Spaces won by a right answer: the rating, or the children's fixed count.
+function pointsOf(card) {
+  return KID_LEVELS.some(({ id }) => id === page.cards[card.index].pack) ? KID_POINTS : (card.note ?? 1);
+}
+
 // bonus: the Superbe card whose rule this card is played under.
 function drawCard(theme = spaceTheme(page.match.teams[page.match.cur].pos), opening = false, bonus = null) {
   // A skipped card is not drawn again straight away.
@@ -392,6 +406,8 @@ function drawCard(theme = spaceTheme(page.match.teams[page.match.cur].pos), open
   const direct = opening || (SPECIAL_THEMES.includes(theme) && !superbe) || !page.cards[index].questions[0].level;
   const step = superbe ? 'bonus' : direct ? 'question' : 'eval';
   page.match.card = { index, theme, step, note: null, opening, timeLeft: TIMER_SECONDS, move: 0, bonus, typed: null, right: null };
+  // Under a Superbe rule, a children's card (no rating step) starts at its fixed count.
+  if (bonus != null && step === 'question') page.match.card.move = pointsOf(page.match.card);
   page.peek = false;
   $('ttcf-answer-input').value = '';
   save();
@@ -482,6 +498,9 @@ function renderCard() {
   $('ttcf-selected-note').textContent = card.note ? t('level', { n: card.note }) : THEME_LABELS[page.lang][card.theme] || card.theme;
   $('ttcf-card-question').textContent = q ? q.q : t('noQuestion');
   $('ttcf-card-answer').textContent = q ? q.a : t('noAnswer');
+  const photo = $('ttcf-card-picture');
+  photo.hidden = !q?.pic;
+  if (q?.pic) photo.src = pictureArt(q.set, q.pic[0]);
   // The Débuter card is an instruction, not a question: it shows with its
   // answer at once, and only the button to the board.
   const step = card.opening ? 'answer' : card.step;
@@ -501,7 +520,7 @@ function renderCard() {
   $('ttcf-question-step').hidden = face !== 'question' && !card.opening;
   $('ttcf-answer-step').hidden = face !== 'answer';
   const typing = canType(card);
-  const choice = typing && q ? cardChoices(q.a, q.q) : null;
+  const choice = typing && q ? pictureChoices(q) ?? cardChoices(q.a, q.q) : null;
   $('ttcf-answer-form').hidden = !typing || Boolean(choice);
   renderChoices(choice);
   // Lettered choices are on the buttons, not twice on the card.
@@ -573,15 +592,16 @@ function renderAnswerButtons(card) {
     success.textContent = t('successWin');
   } else {
     fail.textContent = t('fail');
-    success.textContent = t('success', { n: card.note ?? 1 });
+    success.textContent = t('success', { n: pointsOf(card) });
   }
 }
 
 // --- Typed answer ---
 
 // Not on a Challenge: its answers are counted by the team, one by one.
+// A picture card is always answered by a tap, whatever the dashboard's option.
 function canType(card) {
-  return Boolean(page.match.typing && !card.opening && card.step === 'question' && page.cards[card.index].theme !== 'Challenge');
+  return Boolean((page.match.typing || cardQuestion(card)?.pic) && !card.opening && card.step === 'question' && page.cards[card.index].theme !== 'Challenge');
 }
 
 function submitAnswer(event) {
@@ -595,21 +615,27 @@ function submitAnswer(event) {
   judge(card, typed, Boolean(q) && isRightAnswer(typed, q.a, q.q));
 }
 
-// One button per choice: true / false, yes / no, or the choices of the question.
+const pictureChoices = ({ set, pic }) => pic && { options: PICTURE_SETS[set].map((name, i) => ({ label: `${i + 1}. ${name}`, pic: pictureArt(set, i + 1), right: pic.includes(i + 1) })) };
+
+// One button per choice: true / false, yes / no, the choices of the question, or pictures.
 function renderChoices(choice) {
   const box = $('ttcf-answer-choice');
   box.hidden = !choice;
-  const options = (choice?.options ?? []).map(({ key, label, right }) => ({ key, right, text: key ? t(key) : label }));
+  const options = (choice?.options ?? []).map(({ key, label, pic, right }) => ({ key, pic, right, text: key ? t(key) : label }));
+  box.classList.toggle('is-pictures', options.some(({ pic }) => pic));
   // Long choices take a line each.
   box.classList.toggle('is-list', options.some(({ text }) => text.length > 18));
   box.replaceChildren(
-    ...options.map(({ key, right, text }, i) => {
+    ...options.map(({ key, pic, right, text }, i) => {
       const button = document.createElement('button');
       button.type = 'button';
-      button.className = 'btn primary';
+      button.className = pic ? 'picture-choice' : 'btn primary';
       button.dataset.id = key ? `ttcf-answer-${i === 0 ? 'true' : 'false'}` : `ttcf-answer-choice-${i + 1}`;
       if (i === 0) button.dataset.tvFocus = '';
-      button.textContent = text;
+      if (pic) {
+        button.setAttribute('aria-label', text);
+        button.append(picture(pic));
+      } else button.textContent = text;
       button.addEventListener('click', () => {
         const card = page.match?.card;
         if (card && canType(card)) judge(card, text, right);
@@ -832,7 +858,7 @@ function bindControls() {
     'ttcf-card-flip': flipBack,
     'ttcf-skip-btn': skipCard,
     'ttcf-fail-btn': () => endTurn(0),
-    'ttcf-success-btn': () => endTurn(page.match?.card?.note ?? 1),
+    'ttcf-success-btn': () => page.match?.card && endTurn(pointsOf(page.match.card)),
     'ttcf-move-less': () => changeMove(-1),
     'ttcf-move-more': () => changeMove(1),
     'ttcf-move-confirm': () => endTurn(page.match?.card?.move ?? 0),

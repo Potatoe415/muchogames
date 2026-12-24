@@ -2,55 +2,1822 @@
   "cards": [
     {
       "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "What colour do we usually draw the sun?",
+          "a": "Yellow (or orange)"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "How many legs does a dog have?",
+          "a": "4"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is the opposite of \"big\"?",
+          "a": "Small (or little)"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "How many fingers do you have on one hand, thumb included?",
+          "a": "5"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "What shape is a bicycle wheel?",
+          "a": "Round (or a circle)"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "In which season is it coldest and can it snow?",
+          "a": "Winter"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "What colour is the grass in a meadow?",
+          "a": "Green"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which tall animal has a very long neck to eat the leaves at the top of the trees?",
+          "a": "The giraffe"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is 2 plus 2?",
+          "a": "4"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is the opposite of \"hot\"?",
+          "a": "Cold"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which animal moves very slowly, carrying its house on its back?",
+          "a": "The snail (or the tortoise, the turtle)"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "What colour does the sky turn at night?",
+          "a": "Black (or dark blue)"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "How many wings does a bird have?",
+          "a": "2"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "What colour do you get when you mix red and yellow?",
+          "a": "Orange"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do fish live in?",
+          "a": "Water (or the sea, a river, the ocean)"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is the opposite of \"fast\"?",
+          "a": "Slow"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which big grey animal has a long trunk and big ears?",
+          "a": "The elephant"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "How many sides does a triangle have?",
+          "a": "3"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "In which season do leaves turn yellow and fall from the trees?",
+          "a": "Autumn (or fall)"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which little red insect has black spots on its back?",
+          "a": "The ladybird (or the ladybug)"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which number comes right after 9?",
+          "a": "10"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is the opposite of \"open\"?",
+          "a": "Closed (or shut)"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which insect makes honey?",
+          "a": "The bee"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "What colour is snow?",
+          "a": "White"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature, colours and numbers",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which animal jumps on its back legs and keeps its baby in a pouch on its tummy?",
+          "a": "The kangaroo"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "In the fairy tale, what colour is the riding hood of the little girl who visits her grandmother?",
+          "a": "Red"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which bad animal wants to blow down the three little pigs' houses?",
+          "a": "The wolf"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is the funny snowman in Frozen called?",
+          "a": "Olaf"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is the team of puppies that goes on missions with Ryder called?",
+          "a": "PAW Patrol"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "Finish the song: \"Twinkle, twinkle, little…\"",
+          "a": "Star"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which plastic brick toy do we use to build houses or towers?",
+          "a": "Lego (or Duplo)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which princess loses her glass slipper as she leaves the ball?",
+          "a": "Cinderella"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is the little pink pig who loves jumping in muddy puddles called?",
+          "a": "Peppa Pig (or Peppa)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do we have to do when we play hide-and-seek?",
+          "a": "Hide (or look for the others, seek)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "In Snow White, how many dwarfs are there?",
+          "a": "7"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which wooden puppet's nose grows when he tells a lie?",
+          "a": "Pinocchio"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is Disney's famous mouse with big round ears called?",
+          "a": "Mickey (or Minnie)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "In the nursery rhyme, who went up the hill with Jill?",
+          "a": "Jack"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which red and blue superhero shoots spider webs?",
+          "a": "Spider-Man"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "Who brings presents on Christmas night?",
+          "a": "Father Christmas (or Santa Claus, Santa)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is the little orange clownfish lost in the ocean called?",
+          "a": "Nemo"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "In The Lion King, which animal is Simba?",
+          "a": "A lion"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do we swing over our head and under our feet to jump?",
+          "a": "A skipping rope (or a jump rope, a rope)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do we blow out on our birthday cake?",
+          "a": "The candles"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which little fairy goes everywhere with Peter Pan?",
+          "a": "Tinker Bell"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is the blue dog who is always playing with her little sister Bingo called?",
+          "a": "Bluey"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "In Goldilocks, which animals live in the house in the forest?",
+          "a": "The three bears (or bears)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "What colour are the Smurfs?",
+          "a": "Blue"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which animal is Winnie, the great honey lover?",
+          "a": "A bear"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories, cartoons and songs",
+      "questions": [
+        {
+          "level": null,
+          "q": "Finish the rhyme: \"One, two, buckle my…\"",
+          "a": "Shoe"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which part of your body do you smell with?",
+          "a": "The nose"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which big red vehicle with a siren comes to put out fires?",
+          "a": "The fire engine (or the fire truck)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which animal gives us the milk we drink in the morning?",
+          "a": "The cow (or the goat, the sheep)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do we use with toothpaste to clean our teeth?",
+          "a": "A toothbrush"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do we call the person whose job is to make sick animals better?",
+          "a": "A vet"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which curved yellow fruit do you peel before eating it?",
+          "a": "The banana"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which room of the house do we sleep in at night?",
+          "a": "The bedroom"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "Who makes and sells bread and croissants?",
+          "a": "The baker"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which kind of transport flies in the sky with big wings?",
+          "a": "The plane (or the airplane, the aeroplane)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which magic words do we say when someone gives us something?",
+          "a": "Thank you (or thanks)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do we put on our feet just before our shoes?",
+          "a": "Socks"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do we open above our head when it rains?",
+          "a": "An umbrella"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do we eat soup with?",
+          "a": "A spoon"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "Who teaches the children at school?",
+          "a": "The teacher"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which animal lays the eggs we eat in an omelette?",
+          "a": "The hen (or the chicken)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which kitchen machine keeps yoghurts and butter nice and cold?",
+          "a": "The fridge (or the refrigerator)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "What colour is the traffic light when cars have to stop?",
+          "a": "Red"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which part of the body do we listen to music with?",
+          "a": "The ears"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which kind of transport runs on rails with several carriages?",
+          "a": "The train (or the underground, the subway, the tram)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "Who takes care of people when they are ill?",
+          "a": "The doctor (or the nurse)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do we wear on our head to stay safe when riding a bike?",
+          "a": "A helmet"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which orange vegetable do rabbits love to munch?",
+          "a": "The carrot"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "What should we do with our hands before a meal?",
+          "a": "Wash them (with soap)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do we wear round our neck when it is very cold in winter?",
+          "a": "A scarf"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Everyday life",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which kind of transport floats on the water to cross the sea?",
+          "a": "A boat (or a ship)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "What noise does a cow make?",
+          "a": "Moo!"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "Find the odd one out: an apple, a banana, a shoe or a strawberry?",
+          "a": "The shoe (you cannot eat it)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "If you put water in the freezer, what does it turn into?",
+          "a": "Ice (or an ice cube)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "What noise does the rooster make in the morning to wake up the farm?",
+          "a": "Cock-a-doodle-doo!"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which is heavier: a feather or an elephant?",
+          "a": "An elephant"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "If a cat climbs to the very top of a tree, can it fly back down?",
+          "a": "No"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "Find the odd one out: a dog, a cat, a car or a rabbit?",
+          "a": "The car (it is not an animal)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "What noise does a snake make?",
+          "a": "Ssssss! (or hiss)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "Do hens have teeth?",
+          "a": "No (they have a beak)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am round, I bounce and you hit me with your foot or your hand. What am I?",
+          "a": "A ball"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "If you have 3 sweets and you eat 1, how many are left?",
+          "a": "2"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which animal says \"quack quack\"?",
+          "a": "The duck"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "Can you eat soup with a fork?",
+          "a": "No (it goes right through)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "Find the odd one out: the sun, the moon, the stars or a sofa?",
+          "a": "The sofa (it is not in the sky)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "I have four legs and a back, and you sit on me. What am I?",
+          "a": "A chair"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "What noise does the lion make to impress the other animals?",
+          "a": "Roooaaar! (it roars)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "Do fish sleep in a bed with a duvet?",
+          "a": "No"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "When you look into it, you see your own face. What is it?",
+          "a": "A mirror"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "Find the odd one out: a plane, a bird, a butterfly or a fish?",
+          "a": "The fish (it does not fly)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which animal says \"hee-haw\"?",
+          "a": "The donkey"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "Does a real elephant fit in your backpack?",
+          "a": "No"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "I fall from the sky when there are grey clouds and I make everything wet. What am I?",
+          "a": "Rain"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "If you stir cocoa powder into white milk, what colour does the milk turn?",
+          "a": "Brown"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "What noise does the frog make by the pond?",
+          "a": "Ribbit!"
+        }
+      ]
+    },
+    {
+      "theme": "Challenge",
+      "subject": "Beat the clock",
+      "questions": [
+        {
+          "level": null,
+          "q": "Name 3 different animals in under 10 seconds!\nIf you manage it, you move 5 spaces.",
+          "a": "The other players decide (for example: dog, cat, lion)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am a white Dalmatian puppy with black spots. I am a firefighter with a red helmet, and I am a bit clumsy: I often fall over in the lift. What are my number and my name?",
+          "a": "Number 2: Marshall (or Marcus)",
+          "set": "patrol",
+          "pic": [2]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am the leader of the whole PAW Patrol! I am a 10-year-old boy, I ride a quad bike and I call the pups on my tablet when there is a mission. What are my number and my name?",
+          "a": "Number 9: Ryder",
+          "set": "patrol",
+          "pic": [9]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am a German shepherd police dog. I wear a blue uniform and a police hat, and I am always \"on the case!\". What are my number and my name?",
+          "a": "Number 1: Chase",
+          "set": "patrol",
+          "pic": [1]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am the little dog who flies in the sky in a pink helicopter! I love doing somersaults in the air. What are my number and my name?",
+          "a": "Number 3: Skye (or Stella)",
+          "set": "patrol",
+          "pic": [3]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am a big bulldog dressed in yellow. I love digging and building with my digger and my construction truck. What are my number and my name?",
+          "a": "Number 4: Rubble (or Ruben)",
+          "set": "patrol",
+          "pic": [4]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am a grey puppy who loves recycling! My favourite colour is green, and I always say: \"Don't lose it, reuse it!\". What are my number and my name?",
+          "a": "Number 5: Rocky",
+          "set": "patrol",
+          "pic": [5]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am a chocolate Labrador. I love water and I drive an orange hovercraft to rescue people at sea. What are my number and my name?",
+          "a": "Number 6: Zuma",
+          "set": "patrol",
+          "pic": [6]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I live in the snowy mountains with Jake. I am a white and purple husky with a turquoise hat. What are my number and my name?",
+          "a": "Number 7: Everest",
+          "set": "patrol",
+          "pic": [7]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I have very big ears, I live in the jungle with Carlos, I wear a khaki safari hat and I say: \"I'm all ears!\". What are my number and my name?",
+          "a": "Number 8: Tracker",
+          "set": "patrol",
+          "pic": [8]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am the mayor of Adventure Bay. I wear a blue jacket and I always have my little white hen in my handbag. What are my number and my name?",
+          "a": "Number 10: Mayor Goodway (and her hen Chickaletta)",
+          "set": "patrol",
+          "pic": [10]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am a little long-haired dachshund who joined the team in the big city! I have a helmet and a coral orange scooter. What are my number and my name?",
+          "a": "Number 11: Liberty",
+          "set": "patrol",
+          "pic": [11]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am not a real dog: I am made of metal, my eyes are on a blue screen and I drive the PAW Patroller or fly the Air Patroller. What are my number and my name?",
+          "a": "Number 12: Robo-Dog",
+          "set": "patrol",
+          "pic": [12]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: vehicles and gear",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which number drives a big red fire engine with a long ladder?",
+          "a": "Number 2: Marshall (or Marcus)",
+          "set": "patrol",
+          "pic": [2]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: vehicles and gear",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which number drives a blue police car with flashing lights?",
+          "a": "Number 1: Chase",
+          "set": "patrol",
+          "pic": [1]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: vehicles and gear",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which number flies a pink helicopter with wings that fold out?",
+          "a": "Number 3: Skye (or Stella)",
+          "set": "patrol",
+          "pic": [3]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: vehicles and gear",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which number drives a big yellow truck with a digger to dig up the ground?",
+          "a": "Number 4: Rubble (or Ruben)",
+          "set": "patrol",
+          "pic": [4]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: vehicles and gear",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which number has a green truck full of tools and pliers to fix broken things?",
+          "a": "Number 5: Rocky",
+          "set": "patrol",
+          "pic": [5]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: vehicles and gear",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which number drives a snow truck (a snowplough) over the ice?",
+          "a": "Number 7: Everest",
+          "set": "patrol",
+          "pic": [7]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: vehicles and gear",
+      "questions": [
+        {
+          "level": null,
+          "q": "Who has a little pet hen called Chickaletta?",
+          "a": "Number 10: Mayor Goodway",
+          "set": "patrol",
+          "pic": [10]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: vehicles and gear",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which pup has a badge with an anchor because he loves water and surfing?",
+          "a": "Number 6: Zuma",
+          "set": "patrol",
+          "pic": [6]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: vehicles and gear",
+      "questions": [
+        {
+          "level": null,
+          "q": "Who gathers all the pups in the Lookout and says: \"No job is too big, no pup is too small!\"?",
+          "a": "Number 9: Ryder",
+          "set": "patrol",
+          "pic": [9]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: vehicles and gear",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which pup has a badge with a golden police star?",
+          "a": "Number 1: Chase",
+          "set": "patrol",
+          "pic": [1]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: vehicles and gear",
+      "questions": [
+        {
+          "level": null,
+          "q": "Who is afraid of water and does not want a bath (even though he loves recycling)?",
+          "a": "Number 5: Rocky",
+          "set": "patrol",
+          "pic": [5]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: vehicles and gear",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which pup dresses as a firefighter but also treats the team's bumps and scrapes, like a doctor?",
+          "a": "Number 2: Marshall (or Marcus)",
+          "set": "patrol",
+          "pic": [2]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: super challenges",
+      "questions": [
+        {
+          "level": null,
+          "q": "Who drives the jungle jeep?",
+          "a": "Number 8: Tracker",
+          "set": "patrol",
+          "pic": [8]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: super challenges",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which number loves eating kibble and puppy biscuits?",
+          "a": "Number 1: Chase (any pup is accepted)",
+          "set": "patrol",
+          "pic": [1, 2, 3, 4, 5, 6, 7, 8, 11]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: super challenges",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which number loves snowboarding?",
+          "a": "Number 7: Everest",
+          "set": "patrol",
+          "pic": [7]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: super challenges",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which little pup with big ears often speaks Spanish and says \"¡Hola!\"?",
+          "a": "Number 8: Tracker",
+          "set": "patrol",
+          "pic": [8]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "PAW Patrol: super challenges",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which number has no fur because he is made of metal and runs on batteries?",
+          "a": "Number 12: Robo-Dog",
+          "set": "patrol",
+          "pic": [12]
+        }
+      ]
+    },
+    {
+      "theme": "Challenge",
+      "subject": "PAW Patrol: acting challenge",
+      "questions": [
+        {
+          "level": null,
+          "q": "Act out Skye (number 3) taking off with the noise of her helicopter, or Marshall (number 2) slipping and falling over!\nIf you manage it, you move 5 spaces.",
+          "a": "The other players decide after the act!"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehicles: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am red, I have a long ladder on my roof to climb very high, a hose to put out fires and a siren that goes \"nee-naw!\". What are my number and my name?",
+          "a": "Number 1: the fire engine (or the fire truck)",
+          "set": "vehicles",
+          "pic": [1]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehicles: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am blue and white with flashing lights on my roof. I watch over the city and catch thieves. What are my number and my name?",
+          "a": "Number 2: the police car",
+          "set": "vehicles",
+          "pic": [2]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehicles: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am a white vehicle with a red cross. I drive very fast with my siren on to take sick and injured people to hospital. What are my number and my name?",
+          "a": "Number 3: the ambulance",
+          "set": "vehicles",
+          "pic": [3]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehicles: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I fly in the sky with big blades spinning above me. I am red and white and I can rescue people in the mountains or at sea. What are my number and my name?",
+          "a": "Number 11: the rescue helicopter",
+          "set": "vehicles",
+          "pic": [11]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehicles: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am yellow, I have big tracks and a very long arm with a bucket to dig big holes in the ground. What are my number and my name?",
+          "a": "Number 4: the digger (or the excavator)",
+          "set": "vehicles",
+          "pic": [4]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehicles: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I have a big container at the back that lifts and tips to empty out stones, sand and soil on the building site. What are my number and my name?",
+          "a": "Number 5: the dump truck (or the tipper truck)",
+          "set": "vehicles",
+          "pic": [5]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehicles: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I have a huge round drum at the back that never stops turning, to mix concrete. What are my number and my name?",
+          "a": "Number 6: the cement mixer (or the concrete mixer)",
+          "set": "vehicles",
+          "pic": [6]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehicles: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am a very strong yellow machine with a huge metal blade at the front to push soil and stones and clear everything in my way. What are my number and my name?",
+          "a": "Number 7: the bulldozer",
+          "set": "vehicles",
+          "pic": [7]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehicles: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am enormous, I have a long metal arm very high up in the sky and a cable with a hook to lift bricks and very heavy loads. What are my number and my name?",
+          "a": "Number 8: the crane",
+          "set": "vehicles",
+          "pic": [8]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehicles: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I have a huge, heavy metal drum at the front to flatten hot tarmac and make a nice smooth road. What are my number and my name?",
+          "a": "Number 9: the road roller (or the steamroller)",
+          "set": "vehicles",
+          "pic": [9]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehicles: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I come down your street in the morning, I am often green, and I swallow and crush all the city's rubbish to keep it clean. What are my number and my name?",
+          "a": "Number 10: the bin lorry (or the garbage truck)",
+          "set": "vehicles",
+          "pic": [10]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehicles: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I have a hook or a ramp at the back to pick up and tow cars that have broken down or crashed. What are my number and my name?",
+          "a": "Number 12: the tow truck (or the breakdown truck)",
+          "set": "vehicles",
+          "pic": [12]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehicles: riddles and noises",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which vehicle goes \"NEE-NAW, NEE-NAW!\" on its way to put out a fire?",
+          "a": "Number 1: the fire engine (or the fire truck)",
+          "set": "vehicles",
+          "pic": [1]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehicles: riddles and noises",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which vehicle goes \"SWISH-SWISH, VROOM\" as it spins the big round drum at its back?",
+          "a": "Number 6: the cement mixer (or the concrete mixer)",
+          "set": "vehicles",
+          "pic": [6]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehicles: riddles and noises",
+      "questions": [
+        {
+          "level": null,
+          "q": "If a car has broken down by the side of the road and cannot move, which vehicle comes to help?",
+          "a": "Number 12: the tow truck (or the breakdown truck)",
+          "set": "vehicles",
+          "pic": [12]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehicles: riddles and noises",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which vehicle goes \"CHOP, CHOP, CHOP\" in the sky as its blades spin?",
+          "a": "Number 11: the rescue helicopter",
+          "set": "vehicles",
+          "pic": [11]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehicles: riddles and noises",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which vehicle rushes an injured person to the doctor or to hospital?",
+          "a": "Number 3: the ambulance",
+          "set": "vehicles",
+          "pic": [3]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehicles: riddles and noises",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which vehicle do you need to lift a very heavy load to the top of a building under construction?",
+          "a": "Number 8: the crane",
+          "set": "vehicles",
+          "pic": [8]
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Vehicles: riddles and noises",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which vehicle do you need to dig a big hole in the garden for a swimming pool?",
+          "a": "Number 4: the digger (or the excavator)",
+          "set": "vehicles",
+          "pic": [4]
+        }
+      ]
+    },
+    {
+      "theme": "Challenge",
+      "subject": "Vehicles: acting challenge",
+      "questions": [
+        {
+          "level": null,
+          "q": "Pretend to hold the steering wheel of a fire engine and make the noise of the siren for 5 seconds!\nIf you manage it, you move 5 spaces.",
+          "a": "The other players decide after the act!"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
       "subject": "Colours",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "What colour is a ripe banana?",
           "a": "Yellow"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Colours",
+      "questions": [
         {
-          "level": 2,
-          "q": "What colour is grass?",
-          "a": "Green"
-        },
-        {
-          "level": 3,
+          "level": null,
           "q": "What colour is a ripe tomato?",
           "a": "Red"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Colours",
+      "questions": [
         {
-          "level": 4,
-          "q": "What colour is snow?",
-          "a": "White"
-        },
-        {
-          "level": 5,
+          "level": null,
           "q": "What colour is a carrot?",
           "a": "Orange"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Colours",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "What colour is an elephant?",
           "a": "Grey"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Colours",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "What colour do you get when you mix yellow and blue?",
           "a": "Green"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Colours",
+      "questions": [
         {
-          "level": 8,
-          "q": "What colour do you get when you mix red and yellow?",
-          "a": "Orange"
-        },
-        {
-          "level": 9,
+          "level": null,
           "q": "What colour do you get when you mix red and white?",
           "a": "Pink"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Colours",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "What colour do you get when you mix red and blue?",
           "a": "Purple"
         }
@@ -61,52 +1828,62 @@
       "subject": "I can count",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "How many noses do you have?",
           "a": "1"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "I can count",
+      "questions": [
         {
-          "level": 2,
+          "level": null,
           "q": "How many eyes do you have?",
           "a": "2"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "I can count",
+      "questions": [
         {
-          "level": 3,
-          "q": "How many fingers are on one hand, thumb included?",
-          "a": "5"
-        },
-        {
-          "level": 4,
+          "level": null,
           "q": "Which number comes right after 3?",
           "a": "4"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "I can count",
+      "questions": [
         {
-          "level": 5,
+          "level": null,
           "q": "How many wheels does a tricycle have?",
           "a": "3"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "I can count",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "What is 1 + 1?",
           "a": "2"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "I can count",
+      "questions": [
         {
-          "level": 7,
-          "q": "How many legs does a dog have?",
-          "a": "4"
-        },
-        {
-          "level": 8,
-          "q": "What is 2 + 2?",
-          "a": "4"
-        },
-        {
-          "level": 9,
-          "q": "You have 3 sweets and you eat 1. How many are left?",
-          "a": "2"
-        },
-        {
-          "level": 10,
+          "level": null,
           "q": "How many fingers do you have on both hands, thumbs included?",
           "a": "10"
         }
@@ -117,52 +1894,84 @@
       "subject": "Shapes",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "Is a football round or square?",
           "a": "Round"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Shapes",
+      "questions": [
         {
-          "level": 2,
+          "level": null,
           "q": "Which animal is bigger: a mouse or an elephant?",
           "a": "An elephant"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Shapes",
+      "questions": [
         {
-          "level": 3,
-          "q": "What shape is a wheel?",
-          "a": "Round (or a circle)"
-        },
-        {
-          "level": 4,
-          "q": "How many sides does a triangle have?",
-          "a": "3"
-        },
-        {
-          "level": 5,
+          "level": null,
           "q": "How many sides does a square have?",
           "a": "4"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Shapes",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "What shape do we draw to say \"I love you\"?",
           "a": "A heart"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Shapes",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "What shape is one side of a dice?",
           "a": "A square"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Shapes",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "What shape is a door?",
           "a": "A rectangle"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Shapes",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "What shape is an egg?",
           "a": "Oval"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Shapes",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "How many arms does a starfish usually have?",
           "a": "5"
         }
@@ -173,52 +1982,73 @@
       "subject": "Days and seasons",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "What do we do in bed at night?",
           "a": "Sleep"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Days and seasons",
+      "questions": [
         {
-          "level": 2,
+          "level": null,
           "q": "What shines in the sky in the daytime and keeps us warm?",
           "a": "The sun"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Days and seasons",
+      "questions": [
         {
-          "level": 3,
-          "q": "Is winter cold or hot?",
-          "a": "Cold"
-        },
-        {
-          "level": 4,
-          "q": "When it rains, what do we open above our head?",
-          "a": "An umbrella"
-        },
-        {
-          "level": 5,
-          "q": "In which season do leaves fall from the trees?",
-          "a": "Autumn (or fall)"
-        },
-        {
-          "level": 6,
+          "level": null,
           "q": "Which day comes right after Monday?",
           "a": "Tuesday"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Days and seasons",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "After winter, which season brings the flowers back?",
           "a": "Spring"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Days and seasons",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "How many days are there in a week?",
           "a": "7"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Days and seasons",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "Which day comes right before Sunday?",
           "a": "Saturday"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Days and seasons",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "How many seasons are there in a year?",
           "a": "4"
         }
@@ -229,52 +2059,62 @@
       "subject": "Opposites",
       "questions": [
         {
-          "level": 1,
-          "q": "What is the opposite of \"big\"?",
-          "a": "Small (or little)"
-        },
-        {
-          "level": 2,
-          "q": "What is the opposite of \"hot\"?",
-          "a": "Cold"
-        },
-        {
-          "level": 3,
+          "level": null,
           "q": "What is the opposite of \"day\"?",
           "a": "Night"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Opposites",
+      "questions": [
         {
-          "level": 4,
-          "q": "What is the opposite of \"open\"?",
-          "a": "Closed (or shut)"
-        },
-        {
-          "level": 5,
+          "level": null,
           "q": "What is the opposite of \"clean\"?",
           "a": "Dirty"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Opposites",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "What is the opposite of \"up\"?",
           "a": "Down"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Opposites",
+      "questions": [
         {
-          "level": 7,
-          "q": "What is the opposite of \"fast\"?",
-          "a": "Slow"
-        },
-        {
-          "level": 8,
+          "level": null,
           "q": "What is the opposite of \"full\"?",
           "a": "Empty"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Opposites",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "What is the opposite of \"heavy\"?",
           "a": "Light"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Opposites",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "What is the opposite of \"easy\"?",
           "a": "Difficult (or hard)"
         }
@@ -285,52 +2125,84 @@
       "subject": "My body",
       "questions": [
         {
-          "level": 1,
-          "q": "What do you smell with?",
-          "a": "My nose"
-        },
-        {
-          "level": 2,
-          "q": "What do you hear with?",
-          "a": "My ears"
-        },
-        {
-          "level": 3,
+          "level": null,
           "q": "Where do you put your shoes?",
           "a": "On my feet"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "My body",
+      "questions": [
         {
-          "level": 4,
+          "level": null,
           "q": "What do we brush morning and night with toothpaste?",
           "a": "Our teeth"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "My body",
+      "questions": [
         {
-          "level": 5,
+          "level": null,
           "q": "What grows on your head and gets cut by the hairdresser?",
           "a": "Hair"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "My body",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "What colour is blood?",
           "a": "Red"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "My body",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "What is the middle of your leg called, where it bends?",
           "a": "The knee"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "My body",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "What is the middle of your arm called, where it bends?",
           "a": "The elbow"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "My body",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "What goes \"boom boom\" in your chest?",
           "a": "My heart"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "My body",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "What do we call your first teeth, the ones that fall out?",
           "a": "Baby teeth (or milk teeth)"
         }
@@ -341,52 +2213,62 @@
       "subject": "Dinner time!",
       "questions": [
         {
-          "level": 1,
-          "q": "Which farm animal gives us milk and says \"moo\"?",
-          "a": "The cow"
-        },
-        {
-          "level": 2,
-          "q": "What do we eat soup with?",
-          "a": "A spoon"
-        },
-        {
-          "level": 3,
-          "q": "Which animal lays the eggs we eat?",
-          "a": "The hen (or the chicken)"
-        },
-        {
-          "level": 4,
+          "level": null,
           "q": "Which small red fruit is covered in tiny seeds?",
           "a": "The strawberry"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Dinner time!",
+      "questions": [
         {
-          "level": 5,
+          "level": null,
           "q": "Which vegetable are chips (French fries) made from?",
           "a": "The potato"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Dinner time!",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "What do bees make that is very sweet?",
           "a": "Honey"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Dinner time!",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "What is cheese made from?",
           "a": "Milk"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Dinner time!",
+      "questions": [
         {
-          "level": 8,
-          "q": "What does water turn into in the freezer?",
-          "a": "Ice"
-        },
-        {
-          "level": 9,
+          "level": null,
           "q": "Which white powder does the baker use to make bread?",
           "a": "Flour"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Dinner time!",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "Which small orange fruit looks like a peach and has a stone?",
           "a": "The apricot"
         }
@@ -397,52 +2279,62 @@
       "subject": "Jobs",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "Who puts out fires?",
           "a": "Firefighters"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Jobs",
+      "questions": [
         {
-          "level": 2,
-          "q": "Who looks after you when you are ill?",
-          "a": "The doctor"
-        },
-        {
-          "level": 3,
-          "q": "Who makes bread?",
-          "a": "The baker"
-        },
-        {
-          "level": 4,
-          "q": "Who teaches you lots of things at school?",
-          "a": "The teacher"
-        },
-        {
-          "level": 5,
+          "level": null,
           "q": "Who cuts people's hair?",
           "a": "The hairdresser (or the barber)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Jobs",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "Who flies the plane?",
           "a": "The pilot"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Jobs",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "Who takes care of your teeth?",
           "a": "The dentist"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Jobs",
+      "questions": [
         {
-          "level": 8,
-          "q": "Who looks after sick animals?",
-          "a": "The vet"
-        },
-        {
-          "level": 9,
+          "level": null,
           "q": "Who brings letters to your home?",
           "a": "The postman (or the mailman)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Jobs",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "Who goes to space in a rocket?",
           "a": "The astronaut"
         }
@@ -453,52 +2345,84 @@
       "subject": "At home",
       "questions": [
         {
-          "level": 1,
-          "q": "Which room is your bed in?",
-          "a": "The bedroom"
-        },
-        {
-          "level": 2,
+          "level": null,
           "q": "Which room do we cook in?",
           "a": "The kitchen"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "At home",
+      "questions": [
         {
-          "level": 3,
+          "level": null,
           "q": "Which room do we have a bath in?",
           "a": "The bathroom"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "At home",
+      "questions": [
         {
-          "level": 4,
+          "level": null,
           "q": "What do we use to open a locked door?",
           "a": "A key"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "At home",
+      "questions": [
         {
-          "level": 5,
-          "q": "Where do we keep milk so that it stays cold?",
-          "a": "The fridge (or the refrigerator)"
-        },
-        {
-          "level": 6,
+          "level": null,
           "q": "What do we climb, step by step, to go upstairs?",
           "a": "The stairs"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "At home",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "At the very top of the house, what keeps the rain out?",
           "a": "The roof"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "At home",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "Which machine washes clothes?",
           "a": "The washing machine"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "At home",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "Which machine sucks up dust?",
           "a": "The vacuum cleaner (or the hoover)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "At home",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "Where does smoke come out on the roof?",
           "a": "The chimney"
         }
@@ -509,52 +2433,73 @@
       "subject": "In the street",
       "questions": [
         {
-          "level": 1,
-          "q": "What colour is the traffic light when cars stop?",
-          "a": "Red"
-        },
-        {
-          "level": 2,
+          "level": null,
           "q": "What colour is the traffic light when cars go?",
           "a": "Green"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "In the street",
+      "questions": [
         {
-          "level": 3,
+          "level": null,
           "q": "How many wheels does a bicycle have?",
           "a": "2"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "In the street",
+      "questions": [
         {
-          "level": 4,
+          "level": null,
           "q": "What do you hold out to a grown-up to cross the road?",
           "a": "My hand"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "In the street",
+      "questions": [
         {
-          "level": 5,
-          "q": "What do you wear on your head to ride a bike?",
-          "a": "A helmet"
-        },
-        {
-          "level": 6,
+          "level": null,
           "q": "What must you fasten in the car?",
           "a": "The seat belt"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "In the street",
+      "questions": [
         {
-          "level": 7,
-          "q": "What runs on rails and goes \"choo choo\"?",
-          "a": "The train"
-        },
-        {
-          "level": 8,
+          "level": null,
           "q": "What flies with a big propeller on its roof?",
           "a": "The helicopter"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "In the street",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "Which boat travels under the water?",
           "a": "The submarine"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "In the street",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "What do we call the white stripes where people cross the road?",
           "a": "A zebra crossing (or a crosswalk)"
         }
@@ -565,52 +2510,40 @@
       "subject": "Fairy tales",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "How many little pigs are there in the story with the wolf?",
           "a": "3"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Fairy tales",
+      "questions": [
         {
-          "level": 2,
-          "q": "Which animal blows on the little pigs' house?",
-          "a": "The wolf"
-        },
-        {
-          "level": 3,
-          "q": "A little girl in a hood visits her grandma and meets a wolf. What colour is her hood?",
-          "a": "Red"
-        },
-        {
-          "level": 4,
+          "level": null,
           "q": "Which fruit does the wicked queen give Snow White?",
           "a": "An apple"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Fairy tales",
+      "questions": [
         {
-          "level": 5,
-          "q": "Whose house does Goldilocks walk into?",
-          "a": "The bears'"
-        },
-        {
-          "level": 6,
-          "q": "Which princess loses her shoe as she leaves the ball?",
-          "a": "Cinderella"
-        },
-        {
-          "level": 7,
-          "q": "What grows longer when Pinocchio tells a lie?",
-          "a": "His nose"
-        },
-        {
-          "level": 8,
-          "q": "How many dwarfs live with Snow White?",
-          "a": "7"
-        },
-        {
-          "level": 9,
+          "level": null,
           "q": "What is the little pigs' strongest house made of?",
           "a": "Bricks"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Fairy tales",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "What does the fairy turn Cinderella's pumpkin into?",
           "a": "A carriage (or a coach)"
         }
@@ -621,52 +2554,84 @@
       "subject": "Toys and games",
       "questions": [
         {
-          "level": 1,
-          "q": "What is round, bounces and can be thrown?",
-          "a": "A ball"
-        },
-        {
-          "level": 2,
+          "level": null,
           "q": "What do we stack up to build towers?",
           "a": "Blocks (or bricks)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Toys and games",
+      "questions": [
         {
-          "level": 3,
+          "level": null,
           "q": "At the playground, what do you sit on and go whoosh down?",
           "a": "The slide"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Toys and games",
+      "questions": [
         {
-          "level": 4,
+          "level": null,
           "q": "At the playground, what goes back and forth with you on it?",
           "a": "The swing"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Toys and games",
+      "questions": [
         {
-          "level": 5,
+          "level": null,
           "q": "Which soft toy looks like an animal and sleeps with you?",
           "a": "A teddy (or a cuddly toy)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Toys and games",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "What do we cut paper with?",
           "a": "Scissors"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Toys and games",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "Which game has pieces to fit together to make a picture?",
           "a": "A jigsaw (or a puzzle)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Toys and games",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "What do we roll to know how many squares to move?",
           "a": "A dice (or a die)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Toys and games",
+      "questions": [
         {
-          "level": 9,
-          "q": "In hide and seek, what does the one with closed eyes do?",
-          "a": "Count"
-        },
-        {
-          "level": 10,
+          "level": null,
           "q": "In which game do you hop on squares drawn on the ground?",
           "a": "Hopscotch"
         }
@@ -677,52 +2642,106 @@
       "subject": "Music",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "What goes \"boom boom\" when you bang it?",
           "a": "A drum"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Music",
+      "questions": [
         {
-          "level": 2,
+          "level": null,
           "q": "What do we do with our body when we like the music?",
           "a": "Dance"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Music",
+      "questions": [
         {
-          "level": 3,
+          "level": null,
           "q": "Which song do we sing around a cake with candles?",
           "a": "Happy Birthday"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Music",
+      "questions": [
         {
-          "level": 4,
+          "level": null,
           "q": "Which instrument has black and white keys?",
           "a": "The piano"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Music",
+      "questions": [
         {
-          "level": 5,
+          "level": null,
           "q": "What do we do with our hands at the end of a show?",
           "a": "Clap"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Music",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "Which instrument has strings you strum with your fingers?",
           "a": "The guitar"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Music",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "What does the referee blow to stop the match?",
           "a": "A whistle"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Music",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "What do we call someone whose job is to sing?",
           "a": "A singer"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Music",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "Which instrument goes under your chin and is played with a bow?",
           "a": "The violin"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Music",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "What do we call a gentle song that sends a baby to sleep?",
           "a": "A lullaby"
         }
@@ -733,52 +2752,95 @@
       "subject": "Parties and holidays",
       "questions": [
         {
-          "level": 1,
-          "q": "What do we blow out on a birthday cake?",
-          "a": "The candles"
-        },
-        {
-          "level": 2,
+          "level": null,
           "q": "What colour are Father Christmas's clothes?",
           "a": "Red"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Parties and holidays",
+      "questions": [
         {
-          "level": 3,
+          "level": null,
           "q": "Which kind of tree do we decorate at Christmas?",
           "a": "A fir tree (or a Christmas tree, a pine)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Parties and holidays",
+      "questions": [
         {
-          "level": 4,
+          "level": null,
           "q": "What do we hunt for in the garden at Easter?",
           "a": "Eggs"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Parties and holidays",
+      "questions": [
         {
-          "level": 5,
+          "level": null,
           "q": "At Halloween, what do children ask the neighbours for?",
           "a": "Sweets (or candy)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Parties and holidays",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "Which big orange vegetable do we carve at Halloween?",
           "a": "A pumpkin"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Parties and holidays",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "What do you put over your face to dress up?",
           "a": "A mask"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Parties and holidays",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "What do we blow up to decorate a party?",
           "a": "Balloons"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Parties and holidays",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "Which animals pull Father Christmas's sleigh?",
           "a": "Reindeer"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Parties and holidays",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "What bursts in the night sky in lots of colours?",
           "a": "Fireworks"
         }
@@ -789,52 +2851,106 @@
       "subject": "At the beach",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "What do we build castles with at the beach?",
           "a": "Sand"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "At the beach",
+      "questions": [
         {
-          "level": 2,
+          "level": null,
           "q": "Which animal has fins and lives in a fish tank?",
           "a": "A fish"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "At the beach",
+      "questions": [
         {
-          "level": 3,
+          "level": null,
           "q": "Is sea water salty or sweet?",
           "a": "Salty"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "At the beach",
+      "questions": [
         {
-          "level": 4,
+          "level": null,
           "q": "What do we wear to protect our eyes from the sun?",
           "a": "Sunglasses"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "At the beach",
+      "questions": [
         {
-          "level": 5,
+          "level": null,
           "q": "What do we put on our skin so it does not burn in the sun?",
           "a": "Sun cream (or sunscreen)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "At the beach",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "Which animal walks sideways and pinches?",
           "a": "The crab"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "At the beach",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "What do we pick up on the sand to listen to the sea?",
           "a": "A shell"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "At the beach",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "What do we call the bumps in the sea that go \"splash\"?",
           "a": "Waves"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "At the beach",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "Which sea animal has 8 arms?",
           "a": "The octopus"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "At the beach",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "Which tall tower shines over the sea to guide ships?",
           "a": "A lighthouse"
         }
@@ -845,52 +2961,40 @@
       "subject": "Who makes that noise?",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "Which animal says \"miaow\"?",
           "a": "The cat"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Who makes that noise?",
+      "questions": [
         {
-          "level": 2,
+          "level": null,
           "q": "Which animal says \"woof woof\"?",
           "a": "The dog"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Who makes that noise?",
+      "questions": [
         {
-          "level": 3,
-          "q": "Which animal says \"moo\"?",
-          "a": "The cow"
-        },
-        {
-          "level": 4,
-          "q": "Which animal says \"quack quack\"?",
-          "a": "The duck"
-        },
-        {
-          "level": 5,
+          "level": null,
           "q": "Which animal says \"baa\"?",
           "a": "The sheep (or the lamb)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Who makes that noise?",
+      "questions": [
         {
-          "level": 6,
-          "q": "Which animal says \"cock-a-doodle-doo\"?",
-          "a": "The rooster (or the cockerel)"
-        },
-        {
-          "level": 7,
-          "q": "Which green animal says \"ribbit\" by the pond?",
-          "a": "The frog"
-        },
-        {
-          "level": 8,
-          "q": "Which animal with long ears says \"hee-haw\"?",
-          "a": "The donkey"
-        },
-        {
-          "level": 9,
-          "q": "Which animal with a mane roars very loudly?",
-          "a": "The lion"
-        },
-        {
-          "level": 10,
+          "level": null,
           "q": "Which animal howls at the moon?",
           "a": "The wolf"
         }
@@ -901,52 +3005,106 @@
       "subject": "On the farm",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "Which pink animal loves mud?",
           "a": "The pig"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "On the farm",
+      "questions": [
         {
-          "level": 2,
+          "level": null,
           "q": "Which animal has long ears and likes carrots?",
           "a": "The rabbit"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "On the farm",
+      "questions": [
         {
-          "level": 3,
+          "level": null,
           "q": "Which animal do we ride with a saddle?",
           "a": "The horse (or the pony)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "On the farm",
+      "questions": [
         {
-          "level": 4,
+          "level": null,
           "q": "What is a sheep covered in?",
           "a": "Wool"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "On the farm",
+      "questions": [
         {
-          "level": 5,
+          "level": null,
           "q": "Which big machine with huge wheels does the farmer drive?",
           "a": "A tractor"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "On the farm",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "What do we call a hen's baby?",
           "a": "A chick"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "On the farm",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "What do we call a baby dog?",
           "a": "A puppy"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "On the farm",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "What do we call a baby cow?",
           "a": "A calf"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "On the farm",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "What do we call a baby sheep?",
           "a": "A lamb"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "On the farm",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "What do we call a baby horse?",
           "a": "A foal"
         }
@@ -957,52 +3115,73 @@
       "subject": "Wild animals",
       "questions": [
         {
-          "level": 1,
-          "q": "Which animal has a long trunk?",
-          "a": "The elephant"
-        },
-        {
-          "level": 2,
-          "q": "Which animal has a very, very long neck?",
-          "a": "The giraffe"
-        },
-        {
-          "level": 3,
+          "level": null,
           "q": "Which animal climbs trees and loves bananas?",
           "a": "The monkey"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Wild animals",
+      "questions": [
         {
-          "level": 4,
+          "level": null,
           "q": "Which animal looks like a horse with black and white stripes?",
           "a": "The zebra"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Wild animals",
+      "questions": [
         {
-          "level": 5,
+          "level": null,
           "q": "Which animal walks very slowly with its shell?",
           "a": "The tortoise (or the turtle)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Wild animals",
+      "questions": [
         {
-          "level": 6,
-          "q": "Which animal jumps and carries its baby in a pouch?",
-          "a": "The kangaroo"
-        },
-        {
-          "level": 7,
+          "level": null,
           "q": "Which black and white animal eats bamboo?",
           "a": "The panda"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Wild animals",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "Which big furry animal likes honey and sleeps all winter?",
           "a": "The bear"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Wild animals",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "Which black and white bird lives on the ice and cannot fly?",
           "a": "The penguin"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Wild animals",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "Which desert animal has one or two humps on its back?",
           "a": "The camel (or the dromedary)"
         }
@@ -1013,52 +3192,73 @@
       "subject": "Creepy-crawlies",
       "questions": [
         {
-          "level": 1,
-          "q": "Which little red bug has black spots?",
-          "a": "The ladybird (or the ladybug)"
-        },
-        {
-          "level": 2,
-          "q": "Which little animal carries its house on its back?",
-          "a": "The snail"
-        },
-        {
-          "level": 3,
+          "level": null,
           "q": "Which little creature spins a web?",
           "a": "The spider"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Creepy-crawlies",
+      "questions": [
         {
-          "level": 4,
-          "q": "Which little insect goes \"bzzz\" and makes honey?",
-          "a": "The bee"
-        },
-        {
-          "level": 5,
+          "level": null,
           "q": "What does a caterpillar turn into?",
           "a": "A butterfly"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Creepy-crawlies",
+      "questions": [
         {
-          "level": 6,
+          "level": null,
           "q": "Which tiny insects walk in a line and carry off crumbs?",
           "a": "Ants"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Creepy-crawlies",
+      "questions": [
         {
-          "level": 7,
+          "level": null,
           "q": "Which long animal with no legs lives in the soil?",
           "a": "The worm (or the earthworm)"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Creepy-crawlies",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "How many legs does a spider have?",
           "a": "8"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Creepy-crawlies",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "Which green insect makes big jumps in the grass?",
           "a": "The grasshopper"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Creepy-crawlies",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "Which little insect glows at night?",
           "a": "The firefly (or the glow-worm)"
         }
@@ -1069,52 +3269,95 @@
       "subject": "In the sky",
       "questions": [
         {
-          "level": 1,
+          "level": null,
           "q": "What colour is the sky on a sunny day?",
           "a": "Blue"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "In the sky",
+      "questions": [
         {
-          "level": 2,
+          "level": null,
           "q": "What shines at night and sometimes looks like a banana?",
           "a": "The moon"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "In the sky",
+      "questions": [
         {
-          "level": 3,
+          "level": null,
           "q": "Which animal has feathers and flies in the sky?",
           "a": "A bird"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "In the sky",
+      "questions": [
         {
-          "level": 4,
+          "level": null,
           "q": "Which little dots twinkle in the sky at night?",
           "a": "The stars"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "In the sky",
+      "questions": [
         {
-          "level": 5,
+          "level": null,
           "q": "Where does rain fall from?",
           "a": "The clouds"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "In the sky",
+      "questions": [
         {
-          "level": 6,
-          "q": "What do we fly in to go on holiday far away?",
-          "a": "A plane"
-        },
-        {
-          "level": 7,
+          "level": null,
           "q": "What has lots of colours and comes out after the rain?",
           "a": "A rainbow"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "In the sky",
+      "questions": [
         {
-          "level": 8,
+          "level": null,
           "q": "What do we hold by a string while it flies in the wind?",
           "a": "A kite"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "In the sky",
+      "questions": [
         {
-          "level": 9,
+          "level": null,
           "q": "Which bird flies at night and goes \"hoo hoo\"?",
           "a": "The owl"
-        },
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "In the sky",
+      "questions": [
         {
-          "level": 10,
+          "level": null,
           "q": "What do we call the loud noise after lightning?",
           "a": "Thunder"
         }
@@ -1237,7 +3480,7 @@
         {
           "level": null,
           "q": "Theme of your choice",
-          "a": "If the answer is right, you move forward by twice your rating!"
+          "a": "If the answer is right, you move 10 spaces instead of 5!"
         }
       ]
     },
@@ -1259,7 +3502,7 @@
         {
           "level": null,
           "q": "Theme of your choice",
-          "a": "Ask anyone you like for help. If the answer is right, you move forward by your rating."
+          "a": "Ask anyone you like for help. If the answer is right, you move 5 spaces."
         }
       ]
     },
