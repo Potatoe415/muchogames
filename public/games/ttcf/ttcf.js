@@ -22,15 +22,14 @@ const PACKS = [
 ];
 
 // A team's level, picked beside its name. A children's level is a deck of its
-// own: those teams draw from it alone, and the other teams never do.
+// own: those teams draw from it alone, and the other teams never do. Children do
+// not rate themselves: one question a card, worth `points` spaces.
 const LEVELS = [
   { id: 'adulte', icon: '🎓', label: 'levelAdult' },
-  { id: 'enfants6', icon: '🎒', label: 'levelKids6' },
-  { id: 'enfants3', icon: '🧸', label: 'levelKids3' }
+  { id: 'enfants6', icon: '🎒', label: 'levelKids6', points: 4 },
+  { id: 'enfants3', icon: '🧸', label: 'levelKids3', points: 5 }
 ];
 const KID_LEVELS = LEVELS.slice(1);
-// Children do not rate themselves: one question a card, worth this many spaces.
-const KID_POINTS = 5;
 // Picture cards (a question's `set`, and `pic`: the numbers that are right): the
 // badges of assets/<set>/<number>.webp, named as printed on them.
 const PICTURE_SETS = {
@@ -385,7 +384,7 @@ function kidDeck(opening) {
 
 // Spaces won by a right answer: the rating, or the children's fixed count.
 function pointsOf(card) {
-  return KID_LEVELS.some(({ id }) => id === page.cards[card.index].pack) ? KID_POINTS : (card.note ?? 1);
+  return KID_LEVELS.find(({ id }) => id === page.cards[card.index].pack)?.points ?? card.note ?? 1;
 }
 
 // bonus: the Superbe card whose rule this card is played under.

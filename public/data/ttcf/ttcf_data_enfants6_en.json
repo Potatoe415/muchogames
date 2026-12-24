@@ -2,6 +2,666 @@
   "cards": [
     {
       "theme": "Scolaire",
+      "subject": "Space and geography",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which planet in the solar system is famous for its big rings?",
+          "a": "Saturn"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Space and geography",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is the capital of France?",
+          "a": "Paris"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Space and geography",
+      "questions": [
+        {
+          "level": null,
+          "q": "In which country do you find the great pyramids and the pharaohs?",
+          "a": "Egypt"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Space and geography",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is the big mountain range where Mont Blanc is found?",
+          "a": "The Alps"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Maths",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is 5 × 4?",
+          "a": "20"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Maths",
+      "questions": [
+        {
+          "level": null,
+          "q": "How many months are there in a year?",
+          "a": "12"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Maths",
+      "questions": [
+        {
+          "level": null,
+          "q": "How many minutes are there in an hour?",
+          "a": "60"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Words",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is the feminine of the word \"prince\"?",
+          "a": "Princess"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Words",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is the plural of the word \"mouse\"?",
+          "a": "Mice"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature and the body",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is a baby horse called?",
+          "a": "A foal"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature and the body",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do we call an animal that eats only plants?",
+          "a": "A herbivore"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature and the body",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which sea animal has 8 tentacles?",
+          "a": "The octopus"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature and the body",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is the biggest mammal living on land or in the oceans?",
+          "a": "The blue whale"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature and the body",
+      "questions": [
+        {
+          "level": null,
+          "q": "What colour do you get when you mix blue and red?",
+          "a": "Purple (or violet)"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature and the body",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which organ in your chest pumps blood around your whole body?",
+          "a": "The heart"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Heroes and heroines",
+      "questions": [
+        {
+          "level": null,
+          "q": "In the comic strip, what is the name of the cheeky boy whose best friend is the tiger Hobbes?",
+          "a": "Calvin"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Heroes and heroines",
+      "questions": [
+        {
+          "level": null,
+          "q": "In Miraculous, what is the first name of the schoolgirl who turns into Ladybug?",
+          "a": "Marinette"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Heroes and heroines",
+      "questions": [
+        {
+          "level": null,
+          "q": "In Miraculous, what is the name of the superhero dressed in black who fights beside Ladybug?",
+          "a": "Cat Noir (or Adrien)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Heroes and heroines",
+      "questions": [
+        {
+          "level": null,
+          "q": "In Harry Potter, what is the school of witchcraft called?",
+          "a": "Hogwarts"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Heroes and heroines",
+      "questions": [
+        {
+          "level": null,
+          "q": "In Harry Potter, what animal is Hedwig?",
+          "a": "An owl (or a snowy owl)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Heroes and heroines",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is the name of the famous yellow electric Pokémon who travels with Ash?",
+          "a": "Pikachu"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Heroes and heroines",
+      "questions": [
+        {
+          "level": null,
+          "q": "In which card game must you shout a word when you have only one card left?",
+          "a": "Uno"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Disney and Pixar",
+      "questions": [
+        {
+          "level": null,
+          "q": "In Encanto, what is the name of Mirabel's magical family?",
+          "a": "The Madrigal family (or Madrigal)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Disney and Pixar",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which Disney princess has very long magic hair and lives locked in a tower?",
+          "a": "Rapunzel"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Disney and Pixar",
+      "questions": [
+        {
+          "level": null,
+          "q": "In Moana, which rather silly animal travels on the boat with her?",
+          "a": "A rooster (or a cockerel, a chicken, Heihei)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Disney and Pixar",
+      "questions": [
+        {
+          "level": null,
+          "q": "In Inside Out, which emotion is all yellow and always cheerful?",
+          "a": "Joy"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Disney and Pixar",
+      "questions": [
+        {
+          "level": null,
+          "q": "In Frozen, what is Kristoff's reindeer called?",
+          "a": "Sven"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Disney and Pixar",
+      "questions": [
+        {
+          "level": null,
+          "q": "In Zootopia (Zootropolis), what animal is police officer Judy Hopps?",
+          "a": "A rabbit (or a bunny)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Disney and Pixar",
+      "questions": [
+        {
+          "level": null,
+          "q": "In Beauty and the Beast, what object has Lumière been turned into?",
+          "a": "A candlestick (or a candelabra)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Disney and Pixar",
+      "questions": [
+        {
+          "level": null,
+          "q": "In Lilo & Stitch, where does Stitch come from before he lands in Hawaii?",
+          "a": "From space (he is an alien)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Sport and gear",
+      "questions": [
+        {
+          "level": null,
+          "q": "What sport do you do when you ride a horse?",
+          "a": "Horse riding (or riding, equestrianism)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Sport and gear",
+      "questions": [
+        {
+          "level": null,
+          "q": "What colour belt do you wear first when you start judo?",
+          "a": "White"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Sport and gear",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which sport is played with a racket and a feathered shuttlecock?",
+          "a": "Badminton"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Sport and gear",
+      "questions": [
+        {
+          "level": null,
+          "q": "What must you always wear on your head when you ride a horse?",
+          "a": "A riding hat (or a helmet)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Art and music",
+      "questions": [
+        {
+          "level": null,
+          "q": "How many different notes are there in the classic scale (do, re, mi...)?",
+          "a": "7"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Art and music",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which musical instrument has black and white keys?",
+          "a": "The piano (or the keyboard)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Art and music",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do we call the little board on which a painter mixes colours?",
+          "a": "A palette"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Art and music",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do we call the person who writes the story in a book?",
+          "a": "The author (or the writer)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "In the kitchen",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which country does pizza come from?",
+          "a": "Italy"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "In the kitchen",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is the main ingredient of chocolate, which comes from a bean?",
+          "a": "Cocoa (or cacao)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "In the kitchen",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which green fruit is guacamole made from?",
+          "a": "The avocado"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "In the kitchen",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which sense do you use with your tongue to tell whether food is sweet or salty?",
+          "a": "Taste"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "At home",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which small metal tool do you use with thread to sew two pieces of cloth together?",
+          "a": "A needle"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "At home",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which natural material is the paper in our notebooks made from?",
+          "a": "Wood (or trees)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "At home",
+      "questions": [
+        {
+          "level": null,
+          "q": "For about how many minutes should you brush your teeth to get them really clean?",
+          "a": "2 minutes (answers between 2 and 3 accepted)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "True or false",
+      "questions": [
+        {
+          "level": null,
+          "q": "True or false: the dolphin is a fish.",
+          "a": "False (it is a mammal that breathes air)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "True or false",
+      "questions": [
+        {
+          "level": null,
+          "q": "True or false: giraffes have a blue or black tongue.",
+          "a": "True (it is very dark, probably to protect it from sunburn)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "True or false",
+      "questions": [
+        {
+          "level": null,
+          "q": "True or false: cats can see in total, absolute darkness.",
+          "a": "False (they still need a tiny bit of light)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "True or false",
+      "questions": [
+        {
+          "level": null,
+          "q": "True or false: a spider is an insect.",
+          "a": "False (it is an arachnid: 8 legs, and insects have 6)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "What has teeth but never bites?",
+          "a": "A comb (or a saw, a zip, a zipper)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "The more of them you take, the more you leave behind. What are they?",
+          "a": "Footsteps (or steps, footprints)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "What belongs to you, but other people use it much more often than you do?",
+          "a": "Your name"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Riddles",
+      "questions": [
+        {
+          "level": null,
+          "q": "I fall but I never get hurt. What am I?",
+          "a": "Rain (or snow, night)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Logic",
+      "questions": [
+        {
+          "level": null,
+          "q": "How many legs do 2 dogs and 1 hen have in total?",
+          "a": "10 (4 + 4 + 2)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Logic",
+      "questions": [
+        {
+          "level": null,
+          "q": "Find the odd one out: a violin, a guitar, a harp or a flute?",
+          "a": "The flute (the other three have strings)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Logic",
+      "questions": [
+        {
+          "level": null,
+          "q": "If you overtake the person in 2nd place in a race, what place are you in?",
+          "a": "2nd (or second)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny nature",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which is the only mammal that can really fly (not just glide)?",
+          "a": "The bat"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny nature",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which red fruit has its little seeds on the outside rather than the inside?",
+          "a": "The strawberry"
+        }
+      ]
+    },
+    {
+      "theme": "Challenge",
+      "subject": "Beat the clock",
+      "questions": [
+        {
+          "level": null,
+          "q": "Name 4 animals that lay eggs in under 10 seconds!\nIf you manage it, you move 4 spaces.",
+          "a": "The other players decide (for example: hen, turtle, snake, fish, crocodile)"
+        }
+      ]
+    },
+    {
+      "theme": "Challenge",
+      "subject": "Beat the clock",
+      "questions": [
+        {
+          "level": null,
+          "q": "Name 4 words that start with the letter \"M\" in under 10 seconds!\nIf you manage it, you move 4 spaces.",
+          "a": "The other players decide (for example: mum, moon, mouse, Monday)"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
       "subject": "Mental arithmetic",
       "questions": [
         {
@@ -138,17 +798,6 @@
       "questions": [
         {
           "level": null,
-          "q": "In which country are the Sphinx and the pyramids of Giza?",
-          "a": "Egypt"
-        }
-      ]
-    },
-    {
-      "theme": "Scolaire",
-      "subject": "Around the world",
-      "questions": [
-        {
-          "level": null,
           "q": "On which continent do giraffes live in the wild?",
           "a": "Africa"
         }
@@ -270,17 +919,6 @@
       "questions": [
         {
           "level": null,
-          "q": "Which planet is famous for its big rings?",
-          "a": "Saturn"
-        }
-      ]
-    },
-    {
-      "theme": "Scolaire",
-      "subject": "Space",
-      "questions": [
-        {
-          "level": null,
           "q": "How many planets go around the Sun?",
           "a": "8"
         }
@@ -382,17 +1020,6 @@
           "level": null,
           "q": "Which tree grows acorns?",
           "a": "The oak"
-        }
-      ]
-    },
-    {
-      "theme": "Scolaire",
-      "subject": "Nature",
-      "questions": [
-        {
-          "level": null,
-          "q": "What do we call an animal that eats only plants?",
-          "a": "A herbivore"
         }
       ]
     },
@@ -556,17 +1183,6 @@
       "questions": [
         {
           "level": null,
-          "q": "Which organ beats in your chest?",
-          "a": "The heart"
-        }
-      ]
-    },
-    {
-      "theme": "Mature",
-      "subject": "The human body",
-      "questions": [
-        {
-          "level": null,
           "q": "Which organ do we think with?",
           "a": "The brain"
         }
@@ -688,17 +1304,6 @@
       "questions": [
         {
           "level": null,
-          "q": "Which country does pizza come from?",
-          "a": "Italy"
-        }
-      ]
-    },
-    {
-      "theme": "Mature",
-      "subject": "In the kitchen",
-      "questions": [
-        {
-          "level": null,
           "q": "Which vegetable makes you cry when you cut it?",
           "a": "The onion"
         }
@@ -712,28 +1317,6 @@
           "level": null,
           "q": "Which country does sushi come from?",
           "a": "Japan"
-        }
-      ]
-    },
-    {
-      "theme": "Mature",
-      "subject": "In the kitchen",
-      "questions": [
-        {
-          "level": null,
-          "q": "Which green fruit is mashed to make guacamole?",
-          "a": "The avocado"
-        }
-      ]
-    },
-    {
-      "theme": "Mature",
-      "subject": "In the kitchen",
-      "questions": [
-        {
-          "level": null,
-          "q": "Which tree's beans is chocolate made from?",
-          "a": "The cacao tree (or cocoa)"
         }
       ]
     },
@@ -886,30 +1469,8 @@
       "questions": [
         {
           "level": null,
-          "q": "How many months are there in a year?",
-          "a": "12"
-        }
-      ]
-    },
-    {
-      "theme": "Mature",
-      "subject": "Time and money",
-      "questions": [
-        {
-          "level": null,
           "q": "How many hours are there in a whole day?",
           "a": "24"
-        }
-      ]
-    },
-    {
-      "theme": "Mature",
-      "subject": "Time and money",
-      "questions": [
-        {
-          "level": null,
-          "q": "How many minutes are there in an hour?",
-          "a": "60"
         }
       ]
     },
@@ -1020,17 +1581,6 @@
           "level": null,
           "q": "What makes wind turbines turn?",
           "a": "The wind"
-        }
-      ]
-    },
-    {
-      "theme": "Mature",
-      "subject": "Looking after the planet",
-      "questions": [
-        {
-          "level": null,
-          "q": "What do we make from trees to write on?",
-          "a": "Paper"
         }
       ]
     },
@@ -1227,17 +1777,6 @@
       "questions": [
         {
           "level": null,
-          "q": "What colour is Pikachu?",
-          "a": "Yellow"
-        }
-      ]
-    },
-    {
-      "theme": "Plaisir",
-      "subject": "Video games",
-      "questions": [
-        {
-          "level": null,
           "q": "What is Mario's brother, dressed in green, called?",
           "a": "Luigi"
         }
@@ -1370,17 +1909,6 @@
       "questions": [
         {
           "level": null,
-          "q": "In which sport do you hit a shuttlecock with a racket?",
-          "a": "Badminton"
-        }
-      ]
-    },
-    {
-      "theme": "Plaisir",
-      "subject": "Sport",
-      "questions": [
-        {
-          "level": null,
           "q": "In which sport on a mat do you throw the other person by their kimono?",
           "a": "Judo"
         }
@@ -1427,17 +1955,6 @@
           "level": null,
           "q": "About how many kilometres long is a marathon?",
           "a": "42 kilometres"
-        }
-      ]
-    },
-    {
-      "theme": "Plaisir",
-      "subject": "Making music",
-      "questions": [
-        {
-          "level": null,
-          "q": "Which big instrument has 88 black and white keys?",
-          "a": "The piano"
         }
       ]
     },
@@ -1612,17 +2129,6 @@
       "questions": [
         {
           "level": null,
-          "q": "At which school does Harry Potter learn magic?",
-          "a": "Hogwarts"
-        }
-      ]
-    },
-    {
-      "theme": "Plaisir",
-      "subject": "Stories and books",
-      "questions": [
-        {
-          "level": null,
           "q": "Which house is Harry Potter sorted into?",
           "a": "Gryffindor"
         }
@@ -1788,17 +2294,6 @@
       "questions": [
         {
           "level": null,
-          "q": "What is the biggest animal in the world?",
-          "a": "The blue whale"
-        }
-      ]
-    },
-    {
-      "theme": "Improbable",
-      "subject": "Nature's champions",
-      "questions": [
-        {
-          "level": null,
           "q": "Which spotted cat is the fastest runner in the world?",
           "a": "The cheetah"
         }
@@ -1812,17 +2307,6 @@
           "level": null,
           "q": "What is the biggest bird in the world?",
           "a": "The ostrich"
-        }
-      ]
-    },
-    {
-      "theme": "Improbable",
-      "subject": "Nature's champions",
-      "questions": [
-        {
-          "level": null,
-          "q": "What is the only mammal that can really fly?",
-          "a": "The bat"
         }
       ]
     },
@@ -1889,17 +2373,6 @@
           "level": null,
           "q": "Which lizard changes colour and catches insects with its tongue?",
           "a": "The chameleon"
-        }
-      ]
-    },
-    {
-      "theme": "Improbable",
-      "subject": "Funny animals",
-      "questions": [
-        {
-          "level": null,
-          "q": "How many arms does an octopus have?",
-          "a": "8"
         }
       ]
     },
@@ -2317,7 +2790,7 @@
         {
           "level": null,
           "q": "Theme of your choice",
-          "a": "If the answer is right, you move 10 spaces instead of 5!"
+          "a": "If the answer is right, you move 8 spaces instead of 4!"
         }
       ]
     },
@@ -2339,7 +2812,7 @@
         {
           "level": null,
           "q": "Theme of your choice",
-          "a": "If you answer right in under 10 seconds, you move 8 spaces instead of 5."
+          "a": "If you answer right in under 10 seconds, you move 7 spaces instead of 4."
         }
       ]
     },
