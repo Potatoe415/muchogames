@@ -24,18 +24,24 @@ const PACKS = [
 // A team's level, picked beside its name. A children's level is a deck of its
 // own: those teams draw from it alone, and the other teams never do. Children do
 // not rate themselves from 1 to 10: they pick easy, medium or hard (`bets`: the
-// question's level, also the spaces it wins), or every answer wins `points` spaces.
+// question's level, also the spaces it wins); a card without levels wins `points`.
 const LEVELS = [
   { id: 'adulte', icon: '🎓', label: 'levelAdult' },
-  { id: 'enfants6', icon: '🎒', label: 'levelKids6', bets: { 3: 'betEasy', 6: 'betMedium', 9: 'betHard' } },
+  { id: 'enfants6', icon: '🎒', label: 'levelKids6', bets: { 3: 'betEasy', 6: 'betMedium', 9: 'betHard' }, points: 5 },
   { id: 'enfants3', icon: '🧸', label: 'levelKids3', points: 5 }
 ];
 const KID_LEVELS = LEVELS.slice(1);
 // Picture cards (a question's `set`, and `pic`: the numbers that are right): the
-// badges of assets/<set>/<number>.webp, named as printed on them.
+// badges of assets/<set>/<number>.webp, named as printed on them
+// (by language when no name is printed).
 const PICTURE_SETS = {
   patrol: ['Chase', 'Marcus', 'Stella', 'Ruben', 'Rocky', 'Zuma', 'Everest', 'Tracker', 'Ryder', 'Maire Goodway', 'Liberty', 'Robo-Chien'],
-  vehicles: ['Pompiers', 'Police', 'Ambulance', 'Pelleteuse', 'Camion-benne', 'Bétonnière', 'Bulldozer', 'Grue', 'Rouleau compresseur', 'Camion poubelle', 'Hélicoptère', 'Dépanneuse']
+  vehicles: ['Pompiers', 'Police', 'Ambulance', 'Pelleteuse', 'Camion-benne', 'Bétonnière', 'Bulldozer', 'Grue', 'Rouleau compresseur', 'Camion poubelle', 'Hélicoptère', 'Dépanneuse'],
+  potter: {
+    fr: ['Choixpeau', 'Vif d’or', 'Hagrid', 'Dobby', 'Voie 9 ¾', 'Dumbledore', 'Hedwige', 'Voiture volante', 'Mandragore', 'Touffu', 'Chocogrenouille', 'Rogue'],
+    en: ['Sorting Hat', 'Golden Snitch', 'Hagrid', 'Dobby', 'Platform 9 ¾', 'Dumbledore', 'Hedwig', 'Flying car', 'Mandrake', 'Fluffy', 'Chocolate Frog', 'Snape'],
+    es: ['Sombrero Seleccionador', 'Snitch dorada', 'Hagrid', 'Dobby', 'Andén 9 ¾', 'Dumbledore', 'Hedwig', 'Coche volador', 'Mandrágora', 'Fluffy', 'Rana de chocolate', 'Snape']
+  }
 };
 const pictureArt = (set, number) => `./assets/${set}/${number}.webp`;
 
@@ -383,9 +389,9 @@ function kidDeck(opening) {
   return KID_LEVELS.findLast(({ id }) => playing.some((team) => team.level === id) && page.cards.some((card) => card.pack === id))?.id;
 }
 
-// Spaces won by a right answer: the rating, or the youngest children's fixed count.
+// Spaces won by a right answer: the rating, or the fixed count of a children's card without levels.
 function pointsOf(card) {
-  return KID_LEVELS.find(({ id }) => id === page.cards[card.index].pack)?.points ?? card.note ?? 1;
+  return card.note ?? KID_LEVELS.find(({ id }) => id === page.cards[card.index].pack)?.points ?? 1;
 }
 
 // bonus: the Superbe card whose rule this card is played under.
@@ -630,7 +636,7 @@ function submitAnswer(event) {
   judge(card, typed, Boolean(q) && isRightAnswer(typed, q.a, q.q));
 }
 
-const pictureChoices = ({ set, pic }) => pic && { options: PICTURE_SETS[set].map((name, i) => ({ label: `${i + 1}. ${name}`, pic: pictureArt(set, i + 1), right: pic.includes(i + 1) })) };
+const pictureChoices = ({ set, pic }) => pic && { options: (PICTURE_SETS[set][page.lang] ?? PICTURE_SETS[set]).map((name, i) => ({ label: `${i + 1}. ${name}`, pic: pictureArt(set, i + 1), right: pic.includes(i + 1) })) };
 
 // One button per choice: true / false, yes / no, the choices of the question, or pictures.
 function renderChoices(choice) {

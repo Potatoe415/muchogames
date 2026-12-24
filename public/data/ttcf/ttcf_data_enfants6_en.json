@@ -1870,6 +1870,162 @@
       ]
     },
     {
+      "theme": "Improbable",
+      "subject": "Harry Potter: magic objects and places",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am an old patched hat that talks. When I am placed on the heads of new Hogwarts pupils, I choose their house. What is my number?",
+          "a": "Number 1: the Sorting Hat",
+          "set": "potter",
+          "pic": [1]
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Harry Potter: magic objects and places",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am a tiny golden ball with silver wings that flies very fast during Quidditch matches. If the Seeker catches me, the match is over! What is my number?",
+          "a": "Number 2: the Golden Snitch",
+          "set": "potter",
+          "pic": [2]
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Harry Potter: magic objects and places",
+      "questions": [
+        {
+          "level": null,
+          "q": "It is the secret place at the London station where wizards walk through a brick wall to catch the train to Hogwarts. What is its number?",
+          "a": "Number 5: Platform 9 ¾",
+          "set": "potter",
+          "pic": [5]
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Harry Potter: magic objects and places",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am no ordinary blue car: I can fly in the sky and turn invisible, and I took Harry and Ron to school! What is my number?",
+          "a": "Number 8: the flying car (a Ford Anglia)",
+          "set": "potter",
+          "pic": [8]
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Harry Potter: magic objects and places",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am a magic chocolate treat that jumps out of its purple and gold box when you open it. What is my number?",
+          "a": "Number 11: the Chocolate Frog",
+          "set": "potter",
+          "pic": [11]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Harry Potter: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am a very kind half-giant with a huge beard. I look after the keys and the animals at Hogwarts, and I gave Hedwig to Harry. What is my number?",
+          "a": "Number 3: Hagrid",
+          "set": "potter",
+          "pic": [3]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Harry Potter: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am a little house-elf with big ears and big eyes. I wear an old cloth and a sock sets me free. What is my number?",
+          "a": "Number 4: Dobby",
+          "set": "potter",
+          "pic": [4]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Harry Potter: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am the very wise headmaster of Hogwarts. I have a long white beard, half-moon glasses and a red phoenix called Fawkes beside me. What is my number?",
+          "a": "Number 6: Albus Dumbledore",
+          "set": "potter",
+          "pic": [6]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Harry Potter: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am Harry Potter's faithful white owl. I bring him his post and I sleep in the school's owlery. What is my number?",
+          "a": "Number 7: Hedwig",
+          "set": "potter",
+          "pic": [7]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Harry Potter: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am a magic plant that looks like a grumpy baby root. When I am pulled out of the soil, I let out a terrible scream that can knock you out, so wear earmuffs! What is my number?",
+          "a": "Number 9: the Mandrake",
+          "set": "potter",
+          "pic": [9]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Harry Potter: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am a giant three-headed dog guarding a secret trapdoor at Hogwarts. To send me to sleep, play me a little music. What is my number?",
+          "a": "Number 10: Fluffy",
+          "set": "potter",
+          "pic": [10]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Harry Potter: guess who!",
+      "questions": [
+        {
+          "level": null,
+          "q": "I am the potions teacher at Hogwarts. I have black hair and a long black cloak, and I am very strict with Harry. What is my number?",
+          "a": "Number 12: Severus Snape",
+          "set": "potter",
+          "pic": [12]
+        }
+      ]
+    },
+    {
       "theme": "Challenge",
       "subject": "Beat the clock",
       "questions": [
@@ -2019,7 +2175,7 @@
         {
           "level": null,
           "q": "Theme of your choice",
-          "a": "If the answer is right, you move double: 6, 12 or 18 spaces!"
+          "a": "If the answer is right, you move twice as many spaces!"
         }
       ]
     },

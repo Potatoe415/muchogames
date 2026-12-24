@@ -1870,6 +1870,162 @@
       ]
     },
     {
+      "theme": "Improbable",
+      "subject": "Harry Potter : objets et lieux magiques",
+      "questions": [
+        {
+          "level": null,
+          "q": "Je suis un vieux chapeau rapiécé qui parle. Quand on me pose sur la tête des nouveaux élèves de Poudlard, je choisis leur maison. Quel est mon numéro ?",
+          "a": "Numéro 1 : le Choixpeau magique",
+          "set": "potter",
+          "pic": [1]
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Harry Potter : objets et lieux magiques",
+      "questions": [
+        {
+          "level": null,
+          "q": "Je suis une toute petite balle dorée avec des ailes argentées qui vole très vite pendant les matchs de Quidditch. Si l'Attrapeur m'attrape, le match est fini ! Quel est mon numéro ?",
+          "a": "Numéro 2 : le Vif d'or",
+          "set": "potter",
+          "pic": [2]
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Harry Potter : objets et lieux magiques",
+      "questions": [
+        {
+          "level": null,
+          "q": "C'est l'endroit secret à la gare de Londres où les sorciers traversent un mur de briques pour prendre le train de Poudlard. Quel est son numéro ?",
+          "a": "Numéro 5 : la voie 9 ¾",
+          "set": "potter",
+          "pic": [5]
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Harry Potter : objets et lieux magiques",
+      "questions": [
+        {
+          "level": null,
+          "q": "Je suis une voiture bleue pas ordinaire : je peux voler dans le ciel et devenir invisible, et j'ai emmené Harry et Ron à l'école ! Quel est mon numéro ?",
+          "a": "Numéro 8 : la voiture volante (une Ford Anglia)",
+          "set": "potter",
+          "pic": [8]
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Harry Potter : objets et lieux magiques",
+      "questions": [
+        {
+          "level": null,
+          "q": "Je suis une friandise magique en chocolat qui saute et s'échappe de sa boîte violette et dorée quand on l'ouvre. Quel est mon numéro ?",
+          "a": "Numéro 11 : la Chocogrenouille",
+          "set": "potter",
+          "pic": [11]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Harry Potter : devine qui c'est !",
+      "questions": [
+        {
+          "level": null,
+          "q": "Je suis un demi-géant très gentil avec une immense barbe. Je garde les clés et les animaux à Poudlard, et j'ai offert Hedwige à Harry. Quel est mon numéro ?",
+          "a": "Numéro 3 : Hagrid",
+          "set": "potter",
+          "pic": [3]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Harry Potter : devine qui c'est !",
+      "questions": [
+        {
+          "level": null,
+          "q": "Je suis un petit elfe de maison aux grandes oreilles et aux grands yeux. Je porte un vieux tissu et je deviens libre grâce à une chaussette. Quel est mon numéro ?",
+          "a": "Numéro 4 : Dobby",
+          "set": "potter",
+          "pic": [4]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Harry Potter : devine qui c'est !",
+      "questions": [
+        {
+          "level": null,
+          "q": "Je suis le très sage directeur de Poudlard, j'ai une longue barbe blanche, des lunettes en demi-lune et un phénix rouge appelé Fumseck près de moi. Quel est mon numéro ?",
+          "a": "Numéro 6 : Albus Dumbledore",
+          "set": "potter",
+          "pic": [6]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Harry Potter : devine qui c'est !",
+      "questions": [
+        {
+          "level": null,
+          "q": "Je suis la fidèle chouette blanche de Harry Potter. Je lui apporte son courrier et je dors dans la volière de l'école. Quel est mon numéro ?",
+          "a": "Numéro 7 : Hedwige",
+          "set": "potter",
+          "pic": [7]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Harry Potter : devine qui c'est !",
+      "questions": [
+        {
+          "level": null,
+          "q": "Je suis une plante magique qui ressemble à un bébé racine grincheux. Quand on me sort de terre, je pousse un cri terrible qui peut assommer, alors il faut mettre un cache-oreilles ! Quel est mon numéro ?",
+          "a": "Numéro 9 : la Mandragore",
+          "set": "potter",
+          "pic": [9]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Harry Potter : devine qui c'est !",
+      "questions": [
+        {
+          "level": null,
+          "q": "Je suis un chien géant à trois têtes qui garde une trappe secrète à Poudlard. Pour m'endormir, il faut me jouer un peu de musique. Quel est mon numéro ?",
+          "a": "Numéro 10 : Touffu",
+          "set": "potter",
+          "pic": [10]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Harry Potter : devine qui c'est !",
+      "questions": [
+        {
+          "level": null,
+          "q": "Je suis le professeur de potions de Poudlard, j'ai les cheveux noirs et un long manteau noir, et je suis très sévère avec Harry. Quel est mon numéro ?",
+          "a": "Numéro 12 : Severus Rogue",
+          "set": "potter",
+          "pic": [12]
+        }
+      ]
+    },
+    {
       "theme": "Challenge",
       "subject": "Défi chrono",
       "questions": [
@@ -2019,7 +2175,7 @@
         {
           "level": null,
           "q": "Choix du Thème libre",
-          "a": "Si la réponse est bonne, tu avances du double : 6, 12 ou 18 cases !"
+          "a": "Si la réponse est bonne, tu avances de deux fois plus de cases !"
         }
       ]
     },

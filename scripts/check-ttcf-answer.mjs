@@ -180,7 +180,7 @@ for (const file of readdirSync(decks).filter((name) =>
 // Children's decks: the same cards in the 3 languages (a save's card index
 // works in all), every theme a space can ask for, never the same question twice.
 // Ages 3-5: one question per card, no level (a fixed count of spaces). Ages 6-9:
-// easy, medium and hard (3, 6, 9) on every card but the special ones.
+// easy, medium and hard (3, 6, 9) on every card but the special and picture ones.
 const SPECIAL = ["Challenge", "Gagner", "Superbe", "Débuter"];
 for (const id of ["enfants3", "enfants6"]) {
   const [fr, ...others] = ["fr", "en", "es"].map((lang) => {
@@ -193,7 +193,8 @@ for (const id of ["enfants3", "enfants6"]) {
     const twice = texts.filter((q, i) => texts.indexOf(q) !== i);
     assert.deepEqual(twice, [], `${id} ${lang}: asked twice`);
     for (const { theme, subject, questions } of cards) {
-      const bets = id === "enfants6" && !SPECIAL.includes(theme);
+      const bets =
+        id === "enfants6" && !SPECIAL.includes(theme) && !questions[0].pic;
       const levels = questions.map(({ level }) => level);
       assert.deepEqual(levels, bets ? [3, 6, 9] : [null], `${id} ${subject}`);
     }

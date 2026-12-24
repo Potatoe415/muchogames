@@ -1870,6 +1870,162 @@
       ]
     },
     {
+      "theme": "Improbable",
+      "subject": "Harry Potter: objetos y lugares mágicos",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy un viejo sombrero remendado que habla. Cuando me ponen en la cabeza de los alumnos nuevos de Hogwarts, elijo su casa. ¿Cuál es mi número?",
+          "a": "Número 1: el Sombrero Seleccionador",
+          "set": "potter",
+          "pic": [1]
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Harry Potter: objetos y lugares mágicos",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy una pelotita dorada con alas plateadas que vuela muy rápido en los partidos de Quidditch. ¡Si el buscador me atrapa, se acaba el partido! ¿Cuál es mi número?",
+          "a": "Número 2: la snitch dorada",
+          "set": "potter",
+          "pic": [2]
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Harry Potter: objetos y lugares mágicos",
+      "questions": [
+        {
+          "level": null,
+          "q": "Es el lugar secreto de la estación de Londres donde los magos cruzan un muro de ladrillos para tomar el tren a Hogwarts. ¿Cuál es su número?",
+          "a": "Número 5: el andén 9 ¾",
+          "set": "potter",
+          "pic": [5]
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Harry Potter: objetos y lugares mágicos",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy un coche azul nada normal: puedo volar por el cielo y volverme invisible, ¡y llevé a Harry y a Ron al colegio! ¿Cuál es mi número?",
+          "a": "Número 8: el coche volador (un Ford Anglia)",
+          "set": "potter",
+          "pic": [8]
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Harry Potter: objetos y lugares mágicos",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy una golosina mágica de chocolate que salta y se escapa de su caja morada y dorada al abrirla. ¿Cuál es mi número?",
+          "a": "Número 11: la rana de chocolate",
+          "set": "potter",
+          "pic": [11]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Harry Potter: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy un semigigante muy bueno con una barba enorme. Guardo las llaves y los animales de Hogwarts, y le regalé a Hedwig a Harry. ¿Cuál es mi número?",
+          "a": "Número 3: Hagrid",
+          "set": "potter",
+          "pic": [3]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Harry Potter: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy un pequeño elfo doméstico de orejas y ojos grandes. Llevo una tela vieja y quedo libre gracias a un calcetín. ¿Cuál es mi número?",
+          "a": "Número 4: Dobby",
+          "set": "potter",
+          "pic": [4]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Harry Potter: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy el sabio director de Hogwarts, tengo una larga barba blanca, gafas de media luna y un fénix rojo llamado Fawkes a mi lado. ¿Cuál es mi número?",
+          "a": "Número 6: Albus Dumbledore",
+          "set": "potter",
+          "pic": [6]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Harry Potter: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy la fiel lechuza blanca de Harry Potter. Le llevo el correo y duermo en la lechucería del colegio. ¿Cuál es mi número?",
+          "a": "Número 7: Hedwig",
+          "set": "potter",
+          "pic": [7]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Harry Potter: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy una planta mágica que parece un bebé raíz gruñón. Cuando me sacan de la tierra, doy un grito terrible que puede desmayarte, ¡así que hay que ponerse orejeras! ¿Cuál es mi número?",
+          "a": "Número 9: la mandrágora",
+          "set": "potter",
+          "pic": [9]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Harry Potter: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy un perro gigante de tres cabezas que guarda una trampilla secreta en Hogwarts. Para dormirme, hay que tocarme un poco de música. ¿Cuál es mi número?",
+          "a": "Número 10: Fluffy",
+          "set": "potter",
+          "pic": [10]
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Harry Potter: ¡adivina quién es!",
+      "questions": [
+        {
+          "level": null,
+          "q": "Soy el profesor de pociones de Hogwarts, tengo el pelo negro y una larga capa negra, y soy muy severo con Harry. ¿Cuál es mi número?",
+          "a": "Número 12: Severus Snape",
+          "set": "potter",
+          "pic": [12]
+        }
+      ]
+    },
+    {
       "theme": "Challenge",
       "subject": "Desafío contrarreloj",
       "questions": [
@@ -2019,7 +2175,7 @@
         {
           "level": null,
           "q": "Tema a elegir",
-          "a": "¡Si la respuesta es correcta, avanzas el doble: 6, 12 o 18 casillas!"
+          "a": "¡Si la respuesta es correcta, avanzas el doble de casillas!"
         }
       ]
     },
