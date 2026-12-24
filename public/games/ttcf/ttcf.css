@@ -622,6 +622,17 @@ body {
   font-size: 1.2rem;
   cursor: pointer;
 }
+.eval-btn[hidden] { display: none; }
+/* Children: easy, medium or hard. */
+.eval-grid.is-bets { grid-template-columns: 1fr; }
+@media (orientation: landscape) {
+  .eval-grid.is-bets { grid-template-columns: repeat(3, 1fr); }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .eval-grid.is-bets { margin-top: 0.4rem; }
+  .is-bets .eval-btn { font-size: 0.9rem; white-space: nowrap; }
+  .card-body:has(.is-bets) :is(.card-subject, #evaluationStep > p) { margin: 0; }
+}
 .eval-btn:hover { filter: brightness(1.1); }
 .eval-btn:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--wood-dark); }
 

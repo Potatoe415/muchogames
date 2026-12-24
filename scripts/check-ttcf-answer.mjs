@@ -178,8 +178,10 @@ for (const file of readdirSync(decks).filter((name) =>
 }
 
 // Children's decks: the same cards in the 3 languages (a save's card index
-// works in all), every theme a space can ask for, one question per card with no
-// level (no rating, a fixed count of spaces), never the same question twice.
+// works in all), every theme a space can ask for, never the same question twice.
+// Ages 3-5: one question per card, no level (a fixed count of spaces). Ages 6-9:
+// easy, medium and hard (3, 6, 9) on every card but the special ones.
+const SPECIAL = ["Challenge", "Gagner", "Superbe", "Débuter"];
 for (const id of ["enfants3", "enfants6"]) {
   const [fr, ...others] = ["fr", "en", "es"].map((lang) => {
     const file = new URL(`ttcf_data_${id}_${lang}.json`, decks);
@@ -187,11 +189,14 @@ for (const id of ["enfants3", "enfants6"]) {
     for (const { subject, questions } of cards)
       for (const { q, a } of questions)
         assert.ok(subject && q && a, `${id} ${lang}: ${subject}`);
-    const texts = cards.map(({ questions }) => questions[0].q + questions[0].a);
+    const texts = cards.flatMap((c) => c.questions.map(({ q, a }) => q + a));
     const twice = texts.filter((q, i) => texts.indexOf(q) !== i);
     assert.deepEqual(twice, [], `${id} ${lang}: asked twice`);
-    for (const { questions } of cards)
-      assert.ok(questions.length === 1 && questions[0].level === null, id);
+    for (const { theme, subject, questions } of cards) {
+      const bets = id === "enfants6" && !SPECIAL.includes(theme);
+      const levels = questions.map(({ level }) => level);
+      assert.deepEqual(levels, bets ? [3, 6, 9] : [null], `${id} ${subject}`);
+    }
     // The badges that are right on a picture card: the same in every language.
     return cards.map(({ theme, questions: [{ set, pic }] }) => {
       for (const n of pic ?? [])

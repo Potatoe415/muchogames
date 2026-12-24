@@ -23,10 +23,11 @@ const PACKS = [
 
 // A team's level, picked beside its name. A children's level is a deck of its
 // own: those teams draw from it alone, and the other teams never do. Children do
-// not rate themselves: one question a card, worth `points` spaces.
+// not rate themselves from 1 to 10: they pick easy, medium or hard (`bets`: the
+// question's level, also the spaces it wins), or every answer wins `points` spaces.
 const LEVELS = [
   { id: 'adulte', icon: '🎓', label: 'levelAdult' },
-  { id: 'enfants6', icon: '🎒', label: 'levelKids6', points: 4 },
+  { id: 'enfants6', icon: '🎒', label: 'levelKids6', bets: { 3: 'betEasy', 6: 'betMedium', 9: 'betHard' } },
   { id: 'enfants3', icon: '🧸', label: 'levelKids3', points: 5 }
 ];
 const KID_LEVELS = LEVELS.slice(1);
@@ -382,7 +383,7 @@ function kidDeck(opening) {
   return KID_LEVELS.findLast(({ id }) => playing.some((team) => team.level === id) && page.cards.some((card) => card.pack === id))?.id;
 }
 
-// Spaces won by a right answer: the rating, or the children's fixed count.
+// Spaces won by a right answer: the rating, or the youngest children's fixed count.
 function pointsOf(card) {
   return KID_LEVELS.find(({ id }) => id === page.cards[card.index].pack)?.points ?? card.note ?? 1;
 }
@@ -464,6 +465,19 @@ function cardQuestion(card) {
   return card.note === null ? questions[0] : questions.find((q) => parseInt(q.level, 10) === card.note);
 }
 
+// The rating step: 1 to 10, or a children's level's three difficulties.
+function renderBets(bets) {
+  $('ttcf-eval-text').textContent = t(bets ? 'betPick' : 'howMuch');
+  const grid = $('ttcf-eval-grid');
+  grid.classList.toggle('is-bets', Boolean(bets));
+  [...grid.children].forEach((button, i) => {
+    const note = i + 1;
+    button.hidden = Boolean(bets) && !bets[note];
+    button.textContent = bets?.[note] ? t(bets[note], { n: note }) : note;
+    button.toggleAttribute('data-tv-focus', note === (bets ? 3 : 1));
+  });
+}
+
 function renderCard() {
   const card = page.match.card;
   $('ttcf-card-modal').hidden = !card;
@@ -494,7 +508,9 @@ function renderCard() {
   $('ttcf-card-modal').dataset.theme = themeClass(data.theme);
   $('ttcf-card-subject').textContent = data.subject || '';
   const q = cardQuestion(card);
-  $('ttcf-selected-note').textContent = card.note ? t('level', { n: card.note }) : THEME_LABELS[page.lang][card.theme] || card.theme;
+  const bets = KID_LEVELS.find(({ id }) => id === data.pack)?.bets;
+  renderBets(bets);
+  $('ttcf-selected-note').textContent = card.note ? t(bets?.[card.note] ?? 'level', { n: card.note }) : THEME_LABELS[page.lang][card.theme] || card.theme;
   $('ttcf-card-question').textContent = q ? q.q : t('noQuestion');
   $('ttcf-card-answer').textContent = q ? q.a : t('noAnswer');
   const photo = $('ttcf-card-picture');
@@ -830,8 +846,6 @@ function bindControls() {
     btn.type = 'button';
     btn.className = 'eval-btn';
     btn.dataset.id = `ttcf-eval-${i}`;
-    if (i === 1) btn.dataset.tvFocus = '';
-    btn.textContent = i;
     btn.addEventListener('click', () => selectNote(i));
     evalGrid.appendChild(btn);
   }
