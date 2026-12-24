@@ -1,0 +1,1300 @@
+{
+  "cards": [
+    {
+      "theme": "Scolaire",
+      "subject": "Mental arithmetic",
+      "questions": [
+        {
+          "level": 1,
+          "q": "What is 5 + 3?",
+          "a": "8"
+        },
+        {
+          "level": 2,
+          "q": "What is 10 − 4?",
+          "a": "6"
+        },
+        {
+          "level": 3,
+          "q": "What is double 7?",
+          "a": "14"
+        },
+        {
+          "level": 4,
+          "q": "What is 5 × 2?",
+          "a": "10"
+        },
+        {
+          "level": 5,
+          "q": "What is half of 30?",
+          "a": "15"
+        },
+        {
+          "level": 6,
+          "q": "What is 3 × 4?",
+          "a": "12"
+        },
+        {
+          "level": 7,
+          "q": "What is 25 + 17?",
+          "a": "42"
+        },
+        {
+          "level": 8,
+          "q": "What is 100 − 36?",
+          "a": "64"
+        },
+        {
+          "level": 9,
+          "q": "What is 7 × 8?",
+          "a": "56"
+        },
+        {
+          "level": 10,
+          "q": "What is 72 divided by 9?",
+          "a": "8"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Around the world",
+      "questions": [
+        {
+          "level": 1,
+          "q": "In which country is the Eiffel Tower?",
+          "a": "France"
+        },
+        {
+          "level": 2,
+          "q": "Which country is shaped like a boot?",
+          "a": "Italy"
+        },
+        {
+          "level": 3,
+          "q": "In which country are the Sphinx and the pyramids of Giza?",
+          "a": "Egypt"
+        },
+        {
+          "level": 4,
+          "q": "On which continent do giraffes live in the wild?",
+          "a": "Africa"
+        },
+        {
+          "level": 5,
+          "q": "What is the capital of Spain?",
+          "a": "Madrid"
+        },
+        {
+          "level": 6,
+          "q": "What is the capital of the United Kingdom?",
+          "a": "London"
+        },
+        {
+          "level": 7,
+          "q": "Which country has a maple leaf on its flag?",
+          "a": "Canada"
+        },
+        {
+          "level": 8,
+          "q": "What is the highest mountain in the world?",
+          "a": "Everest"
+        },
+        {
+          "level": 9,
+          "q": "What is the largest ocean in the world?",
+          "a": "The Pacific Ocean (or the Pacific)"
+        },
+        {
+          "level": 10,
+          "q": "What is the capital of Australia?",
+          "a": "Canberra (not Sydney)"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Space",
+      "questions": [
+        {
+          "level": 1,
+          "q": "Which planet do we live on?",
+          "a": "Earth"
+        },
+        {
+          "level": 2,
+          "q": "What goes around the Earth and shines at night?",
+          "a": "The Moon"
+        },
+        {
+          "level": 3,
+          "q": "Which star does the Earth go around?",
+          "a": "The Sun"
+        },
+        {
+          "level": 4,
+          "q": "Which planet is called the red planet?",
+          "a": "Mars"
+        },
+        {
+          "level": 5,
+          "q": "Which planet is famous for its big rings?",
+          "a": "Saturn"
+        },
+        {
+          "level": 6,
+          "q": "How many planets go around the Sun?",
+          "a": "8"
+        },
+        {
+          "level": 7,
+          "q": "What is the biggest planet in the Solar System?",
+          "a": "Jupiter"
+        },
+        {
+          "level": 8,
+          "q": "Which planet is closest to the Sun?",
+          "a": "Mercury"
+        },
+        {
+          "level": 9,
+          "q": "Who was the first person to walk on the Moon?",
+          "a": "Neil Armstrong"
+        },
+        {
+          "level": 10,
+          "q": "What is our galaxy called?",
+          "a": "The Milky Way"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Nature",
+      "questions": [
+        {
+          "level": 1,
+          "q": "What do you pour on a plant so it does not dry out?",
+          "a": "Water"
+        },
+        {
+          "level": 2,
+          "q": "Which tall yellow flower is named after the sun?",
+          "a": "The sunflower"
+        },
+        {
+          "level": 3,
+          "q": "Which animal does a tadpole turn into?",
+          "a": "A frog (or a toad)"
+        },
+        {
+          "level": 4,
+          "q": "What do we call the part of a plant hidden underground?",
+          "a": "The roots"
+        },
+        {
+          "level": 5,
+          "q": "Which tree grows acorns?",
+          "a": "The oak"
+        },
+        {
+          "level": 6,
+          "q": "What do we call an animal that eats only plants?",
+          "a": "A herbivore"
+        },
+        {
+          "level": 7,
+          "q": "What do we call an animal that eats meat?",
+          "a": "A carnivore"
+        },
+        {
+          "level": 8,
+          "q": "Which yellow powder do bees carry from flower to flower?",
+          "a": "Pollen"
+        },
+        {
+          "level": 9,
+          "q": "Which gas in the air do we need to breathe?",
+          "a": "Oxygen"
+        },
+        {
+          "level": 10,
+          "q": "What is the substance that makes leaves green?",
+          "a": "Chlorophyll"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Long, long ago",
+      "questions": [
+        {
+          "level": 1,
+          "q": "Who fought on horseback in armour in the days of castles?",
+          "a": "Knights"
+        },
+        {
+          "level": 2,
+          "q": "Who attacked ships under a skull and crossbones flag?",
+          "a": "Pirates"
+        },
+        {
+          "level": 3,
+          "q": "What did prehistoric people learn to light to keep warm?",
+          "a": "Fire"
+        },
+        {
+          "level": 4,
+          "q": "What were the kings of ancient Egypt called?",
+          "a": "Pharaohs"
+        },
+        {
+          "level": 5,
+          "q": "Which warriors from the North sailed in longships?",
+          "a": "The Vikings"
+        },
+        {
+          "level": 6,
+          "q": "Which people built the Colosseum?",
+          "a": "The Romans"
+        },
+        {
+          "level": 7,
+          "q": "At the gate of a castle, what do we call the bridge that lifts up?",
+          "a": "The drawbridge"
+        },
+        {
+          "level": 8,
+          "q": "Which explorer reached America in 1492?",
+          "a": "Christopher Columbus"
+        },
+        {
+          "level": 9,
+          "q": "What do we call the little pictures the Egyptians used for writing?",
+          "a": "Hieroglyphs (or hieroglyphics)"
+        },
+        {
+          "level": 10,
+          "q": "Which cave in France is famous for its prehistoric paintings of bulls?",
+          "a": "Lascaux"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "The human body",
+      "questions": [
+        {
+          "level": 1,
+          "q": "Which organ beats in your chest?",
+          "a": "The heart"
+        },
+        {
+          "level": 2,
+          "q": "Which organ do we think with?",
+          "a": "The brain"
+        },
+        {
+          "level": 3,
+          "q": "How many senses do we have, counting sight and smell?",
+          "a": "5"
+        },
+        {
+          "level": 4,
+          "q": "What do we call all our bones together?",
+          "a": "The skeleton"
+        },
+        {
+          "level": 5,
+          "q": "Which organs fill with air when we breathe?",
+          "a": "The lungs"
+        },
+        {
+          "level": 6,
+          "q": "Which organ does food go to after we swallow it?",
+          "a": "The stomach"
+        },
+        {
+          "level": 7,
+          "q": "What is the black circle in the middle of the eye called?",
+          "a": "The pupil"
+        },
+        {
+          "level": 8,
+          "q": "How many teeth does an adult have, wisdom teeth included?",
+          "a": "32"
+        },
+        {
+          "level": 9,
+          "q": "What is the longest bone in the body, in the thigh?",
+          "a": "The femur (or the thigh bone)"
+        },
+        {
+          "level": 10,
+          "q": "About how many bones does an adult have?",
+          "a": "206 (answers between 200 and 210 accepted)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "In the kitchen",
+      "questions": [
+        {
+          "level": 1,
+          "q": "What do we make an omelette with?",
+          "a": "Eggs"
+        },
+        {
+          "level": 2,
+          "q": "Which red fruit is used to make ketchup?",
+          "a": "The tomato"
+        },
+        {
+          "level": 3,
+          "q": "Which country does pizza come from?",
+          "a": "Italy"
+        },
+        {
+          "level": 4,
+          "q": "Which vegetable makes you cry when you cut it?",
+          "a": "The onion"
+        },
+        {
+          "level": 5,
+          "q": "Which country does sushi come from?",
+          "a": "Japan"
+        },
+        {
+          "level": 6,
+          "q": "Which green fruit is mashed to make guacamole?",
+          "a": "The avocado"
+        },
+        {
+          "level": 7,
+          "q": "Which tree's beans is chocolate made from?",
+          "a": "The cacao tree (or cocoa)"
+        },
+        {
+          "level": 8,
+          "q": "What do we put in bread dough to make it rise?",
+          "a": "Yeast"
+        },
+        {
+          "level": 9,
+          "q": "What does cream turn into if you beat it for a very long time?",
+          "a": "Butter"
+        },
+        {
+          "level": 10,
+          "q": "Which very expensive spice comes from a purple flower, the crocus?",
+          "a": "Saffron"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "What a job!",
+      "questions": [
+        {
+          "level": 1,
+          "q": "Who repairs cars?",
+          "a": "The mechanic"
+        },
+        {
+          "level": 2,
+          "q": "Who fixes leaks and taps?",
+          "a": "The plumber"
+        },
+        {
+          "level": 3,
+          "q": "Who prepares and sells medicines?",
+          "a": "The pharmacist (or the chemist)"
+        },
+        {
+          "level": 4,
+          "q": "Who draws the plans for houses?",
+          "a": "The architect"
+        },
+        {
+          "level": 5,
+          "q": "Who makes wooden furniture and doors?",
+          "a": "The carpenter (or the cabinetmaker, the joiner)"
+        },
+        {
+          "level": 6,
+          "q": "In court, who decides whether someone is punished?",
+          "a": "The judge"
+        },
+        {
+          "level": 7,
+          "q": "Who studies stars and planets?",
+          "a": "The astronomer"
+        },
+        {
+          "level": 8,
+          "q": "Who digs in the ground to find very old objects?",
+          "a": "The archaeologist"
+        },
+        {
+          "level": 9,
+          "q": "Who studies volcanoes?",
+          "a": "The volcanologist"
+        },
+        {
+          "level": 10,
+          "q": "Who keeps bees to collect their honey?",
+          "a": "The beekeeper"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Time and money",
+      "questions": [
+        {
+          "level": 1,
+          "q": "How many months are there in a year?",
+          "a": "12"
+        },
+        {
+          "level": 2,
+          "q": "How many hours are there in a whole day?",
+          "a": "24"
+        },
+        {
+          "level": 3,
+          "q": "How many minutes are there in an hour?",
+          "a": "60"
+        },
+        {
+          "level": 4,
+          "q": "A toy costs 7 euros. You pay with a 10 euro note. How much change do you get?",
+          "a": "3 euros"
+        },
+        {
+          "level": 5,
+          "q": "How many cents make 1 euro?",
+          "a": "100"
+        },
+        {
+          "level": 6,
+          "q": "What is the shortest month of the year?",
+          "a": "February"
+        },
+        {
+          "level": 7,
+          "q": "How many minutes are there in a quarter of an hour?",
+          "a": "15"
+        },
+        {
+          "level": 8,
+          "q": "How many days are there in a normal year?",
+          "a": "365"
+        },
+        {
+          "level": 9,
+          "q": "How many years are there in a century?",
+          "a": "100"
+        },
+        {
+          "level": 10,
+          "q": "How many hours are there in two and a half days?",
+          "a": "60"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Looking after the planet",
+      "questions": [
+        {
+          "level": 1,
+          "q": "What should you do with the tap while you brush your teeth?",
+          "a": "Turn it off"
+        },
+        {
+          "level": 2,
+          "q": "Which one does not pollute: the car, the plane or the bicycle?",
+          "a": "The bicycle"
+        },
+        {
+          "level": 3,
+          "q": "What makes wind turbines turn?",
+          "a": "The wind"
+        },
+        {
+          "level": 4,
+          "q": "What do we make from trees to write on?",
+          "a": "Paper"
+        },
+        {
+          "level": 5,
+          "q": "Which big white animal is in danger because the sea ice is melting?",
+          "a": "The polar bear"
+        },
+        {
+          "level": 6,
+          "q": "What do solar panels on roofs make?",
+          "a": "Electricity"
+        },
+        {
+          "level": 7,
+          "q": "Which material, used for bags and bottles, pollutes the oceans?",
+          "a": "Plastic"
+        },
+        {
+          "level": 8,
+          "q": "Which huge rainforest is mostly in Brazil?",
+          "a": "The Amazon (or the Amazon rainforest)"
+        },
+        {
+          "level": 9,
+          "q": "What do we call turning waste into new things?",
+          "a": "Recycling"
+        },
+        {
+          "level": 10,
+          "q": "What do we call a species with no animals left at all?",
+          "a": "Extinct"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Animated films",
+      "questions": [
+        {
+          "level": 1,
+          "q": "In Frozen, what is the snowman called?",
+          "a": "Olaf"
+        },
+        {
+          "level": 2,
+          "q": "Which little clownfish does his dad look for all over the ocean?",
+          "a": "Nemo"
+        },
+        {
+          "level": 3,
+          "q": "In Toy Story, what is the cowboy called?",
+          "a": "Woody"
+        },
+        {
+          "level": 4,
+          "q": "What is the lion cub in The Lion King called?",
+          "a": "Simba"
+        },
+        {
+          "level": 5,
+          "q": "In Ratatouille, which animal is Remy, the cook?",
+          "a": "A rat"
+        },
+        {
+          "level": 6,
+          "q": "In Cars, what is the red racing car called?",
+          "a": "Lightning McQueen"
+        },
+        {
+          "level": 7,
+          "q": "In Inside Out, which emotion is red all over?",
+          "a": "Anger"
+        },
+        {
+          "level": 8,
+          "q": "In The Lion King, what is Simba's dad called?",
+          "a": "Mufasa"
+        },
+        {
+          "level": 9,
+          "q": "Which tattooed demigod helps Moana with his magic fish hook?",
+          "a": "Maui"
+        },
+        {
+          "level": 10,
+          "q": "In Up, what is the old man with the flying house called?",
+          "a": "Carl (Carl Fredricksen)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Video games",
+      "questions": [
+        {
+          "level": 1,
+          "q": "What colour is Mario's cap?",
+          "a": "Red"
+        },
+        {
+          "level": 2,
+          "q": "What colour is Pikachu?",
+          "a": "Yellow"
+        },
+        {
+          "level": 3,
+          "q": "What is Mario's brother, dressed in green, called?",
+          "a": "Luigi"
+        },
+        {
+          "level": 4,
+          "q": "Which blue hedgehog runs at top speed?",
+          "a": "Sonic"
+        },
+        {
+          "level": 5,
+          "q": "In Minecraft, what shape are the blocks?",
+          "a": "Cubes"
+        },
+        {
+          "level": 6,
+          "q": "Which princess in a pink dress does Mario rescue?",
+          "a": "Peach"
+        },
+        {
+          "level": 7,
+          "q": "Which yellow circle eats dots and runs from ghosts?",
+          "a": "Pac-Man"
+        },
+        {
+          "level": 8,
+          "q": "In Minecraft, which green monster blows up next to you?",
+          "a": "The Creeper"
+        },
+        {
+          "level": 9,
+          "q": "What is the hero of The Legend of Zelda called?",
+          "a": "Link"
+        },
+        {
+          "level": 10,
+          "q": "Which Pokémon does Pikachu evolve into?",
+          "a": "Raichu"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Sport",
+      "questions": [
+        {
+          "level": 1,
+          "q": "In football (soccer), which player can catch the ball with their hands?",
+          "a": "The goalkeeper (or the goalie)"
+        },
+        {
+          "level": 2,
+          "q": "In basketball, what do you throw the ball into?",
+          "a": "The basket (or the hoop)"
+        },
+        {
+          "level": 3,
+          "q": "How many players does a football (soccer) team have on the pitch?",
+          "a": "11"
+        },
+        {
+          "level": 4,
+          "q": "How many rings are there on the Olympic flag?",
+          "a": "5"
+        },
+        {
+          "level": 5,
+          "q": "In which sport do you hit a shuttlecock with a racket?",
+          "a": "Badminton"
+        },
+        {
+          "level": 6,
+          "q": "In which sport on a mat do you throw the other person by their kimono?",
+          "a": "Judo"
+        },
+        {
+          "level": 7,
+          "q": "What colour is the leader's jersey in the Tour de France?",
+          "a": "Yellow"
+        },
+        {
+          "level": 8,
+          "q": "How often are the Summer Olympic Games held?",
+          "a": "Every 4 years (or 4 years)"
+        },
+        {
+          "level": 9,
+          "q": "In rugby union, how many points is a try worth?",
+          "a": "5"
+        },
+        {
+          "level": 10,
+          "q": "About how many kilometres long is a marathon?",
+          "a": "42 kilometres"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Making music",
+      "questions": [
+        {
+          "level": 1,
+          "q": "Which big instrument has 88 black and white keys?",
+          "a": "The piano"
+        },
+        {
+          "level": 2,
+          "q": "What do you hit a drum kit with?",
+          "a": "Drumsticks (or sticks)"
+        },
+        {
+          "level": 3,
+          "q": "Do, re, mi… Which note comes next?",
+          "a": "Fa"
+        },
+        {
+          "level": 4,
+          "q": "What do we call a group of people who sing together?",
+          "a": "A choir (or a chorus)"
+        },
+        {
+          "level": 5,
+          "q": "How many strings does a classical guitar have?",
+          "a": "6"
+        },
+        {
+          "level": 6,
+          "q": "Who leads the musicians with a small stick?",
+          "a": "The conductor"
+        },
+        {
+          "level": 7,
+          "q": "Which Scottish instrument has a bag you fill with air?",
+          "a": "The bagpipes"
+        },
+        {
+          "level": 8,
+          "q": "Which instrument of the violin family is the biggest and lowest?",
+          "a": "The double bass"
+        },
+        {
+          "level": 9,
+          "q": "Which Austrian composer was already playing for royalty at the age of 6?",
+          "a": "Mozart"
+        },
+        {
+          "level": 10,
+          "q": "Which composer kept writing music after going deaf?",
+          "a": "Beethoven"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Stories and books",
+      "questions": [
+        {
+          "level": 1,
+          "q": "Which wooden puppet has a nose that grows?",
+          "a": "Pinocchio"
+        },
+        {
+          "level": 2,
+          "q": "Which boy can fly and does not want to grow up?",
+          "a": "Peter Pan"
+        },
+        {
+          "level": 3,
+          "q": "Which animal does Alice follow into Wonderland?",
+          "a": "A rabbit (white)"
+        },
+        {
+          "level": 4,
+          "q": "Which little Gaul drinks magic potion and has Obelix as his friend?",
+          "a": "Asterix"
+        },
+        {
+          "level": 5,
+          "q": "What is Tintin's white dog called?",
+          "a": "Snowy (or Milou)"
+        },
+        {
+          "level": 6,
+          "q": "Which animal does the Little Prince tame?",
+          "a": "A fox"
+        },
+        {
+          "level": 7,
+          "q": "At which school does Harry Potter learn magic?",
+          "a": "Hogwarts"
+        },
+        {
+          "level": 8,
+          "q": "Which house is Harry Potter sorted into?",
+          "a": "Gryffindor"
+        },
+        {
+          "level": 9,
+          "q": "Who wrote Charlie and the Chocolate Factory?",
+          "a": "Roald Dahl"
+        },
+        {
+          "level": 10,
+          "q": "Which captain commands the submarine Nautilus?",
+          "a": "Nemo"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Dinosaurs",
+      "questions": [
+        {
+          "level": 1,
+          "q": "What did baby dinosaurs hatch from?",
+          "a": "An egg"
+        },
+        {
+          "level": 2,
+          "q": "Which fearsome meat-eating dinosaur had tiny arms?",
+          "a": "The Tyrannosaurus (or T. rex)"
+        },
+        {
+          "level": 3,
+          "q": "Which dinosaur had three horns on its head?",
+          "a": "The Triceratops"
+        },
+        {
+          "level": 4,
+          "q": "Did the Diplodocus eat plants or meat?",
+          "a": "Plants"
+        },
+        {
+          "level": 5,
+          "q": "What do we call dinosaur remains that have turned to stone?",
+          "a": "Fossils"
+        },
+        {
+          "level": 6,
+          "q": "Which dinosaur had big plates along its back?",
+          "a": "The Stegosaurus"
+        },
+        {
+          "level": 7,
+          "q": "What fell from the sky and probably wiped out the dinosaurs?",
+          "a": "An asteroid (or a meteorite)"
+        },
+        {
+          "level": 8,
+          "q": "Which animals of today descend from dinosaurs?",
+          "a": "Birds"
+        },
+        {
+          "level": 9,
+          "q": "Which flying reptile lived at the time of the dinosaurs?",
+          "a": "The pterodactyl (or the pteranodon, the pterosaur)"
+        },
+        {
+          "level": 10,
+          "q": "How many million years ago did the dinosaurs die out?",
+          "a": "66 million years ago (answers between 60 and 70 accepted)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Nature's champions",
+      "questions": [
+        {
+          "level": 1,
+          "q": "What is the tallest animal in the world?",
+          "a": "The giraffe"
+        },
+        {
+          "level": 2,
+          "q": "What is the biggest animal that walks on land?",
+          "a": "The elephant"
+        },
+        {
+          "level": 3,
+          "q": "What is the biggest animal in the world?",
+          "a": "The blue whale"
+        },
+        {
+          "level": 4,
+          "q": "Which spotted cat is the fastest runner in the world?",
+          "a": "The cheetah"
+        },
+        {
+          "level": 5,
+          "q": "What is the biggest bird in the world?",
+          "a": "The ostrich"
+        },
+        {
+          "level": 6,
+          "q": "What is the only mammal that can really fly?",
+          "a": "The bat"
+        },
+        {
+          "level": 7,
+          "q": "What is the biggest cat in the world?",
+          "a": "The tiger"
+        },
+        {
+          "level": 8,
+          "q": "What is the smallest bird in the world?",
+          "a": "The hummingbird"
+        },
+        {
+          "level": 9,
+          "q": "Which bird of prey is the fastest when it dives?",
+          "a": "The peregrine falcon (or the falcon)"
+        },
+        {
+          "level": 10,
+          "q": "What is the biggest lizard in the world?",
+          "a": "The Komodo dragon"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny animals",
+      "questions": [
+        {
+          "level": 1,
+          "q": "Which prickly animal rolls up into a ball?",
+          "a": "The hedgehog"
+        },
+        {
+          "level": 2,
+          "q": "Which lizard changes colour and catches insects with its tongue?",
+          "a": "The chameleon"
+        },
+        {
+          "level": 3,
+          "q": "How many arms does an octopus have?",
+          "a": "8"
+        },
+        {
+          "level": 4,
+          "q": "Which tall pink bird sleeps standing on one leg?",
+          "a": "The flamingo"
+        },
+        {
+          "level": 5,
+          "q": "Which Australian animal eats eucalyptus and sleeps most of the time?",
+          "a": "The koala"
+        },
+        {
+          "level": 6,
+          "q": "What does a stag lose from its head every year before they grow back?",
+          "a": "Its antlers"
+        },
+        {
+          "level": 7,
+          "q": "In which small sea animal does the dad carry the babies?",
+          "a": "The seahorse"
+        },
+        {
+          "level": 8,
+          "q": "Which mammal has a duck's bill and lays eggs?",
+          "a": "The platypus"
+        },
+        {
+          "level": 9,
+          "q": "How many hearts does an octopus have?",
+          "a": "3"
+        },
+        {
+          "level": 10,
+          "q": "What colour is an octopus's blood?",
+          "a": "Blue"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Inventions",
+      "questions": [
+        {
+          "level": 1,
+          "q": "What do we wear on our wrist to tell the time?",
+          "a": "A watch"
+        },
+        {
+          "level": 2,
+          "q": "What do we use to measure temperature?",
+          "a": "A thermometer"
+        },
+        {
+          "level": 3,
+          "q": "Which object has a needle that always points north?",
+          "a": "A compass"
+        },
+        {
+          "level": 4,
+          "q": "Which instrument do we use to look at planets?",
+          "a": "A telescope"
+        },
+        {
+          "level": 5,
+          "q": "Which instrument lets us see tiny things like germs?",
+          "a": "A microscope"
+        },
+        {
+          "level": 6,
+          "q": "Which machine did the Wright brothers get off the ground in 1903?",
+          "a": "A plane (or an airplane, an aeroplane)"
+        },
+        {
+          "level": 7,
+          "q": "The Montgolfier brothers invented a flying machine lifted by hot air. What is it called?",
+          "a": "A hot-air balloon (or a balloon)"
+        },
+        {
+          "level": 8,
+          "q": "Which country invented fireworks?",
+          "a": "China"
+        },
+        {
+          "level": 9,
+          "q": "Which artist painted the Mona Lisa and also drew flying machines?",
+          "a": "Leonardo da Vinci"
+        },
+        {
+          "level": 10,
+          "q": "Which German printed a famous Bible around 1455?",
+          "a": "Gutenberg"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Monsters and legends",
+      "questions": [
+        {
+          "level": 1,
+          "q": "Which legendary animal breathes fire?",
+          "a": "The dragon"
+        },
+        {
+          "level": 2,
+          "q": "Which legendary horse has a horn on its forehead?",
+          "a": "The unicorn"
+        },
+        {
+          "level": 3,
+          "q": "Which monster likes blood and hates garlic?",
+          "a": "The vampire"
+        },
+        {
+          "level": 4,
+          "q": "Which legendary creature is half woman, half fish?",
+          "a": "The mermaid"
+        },
+        {
+          "level": 5,
+          "q": "In scary stories, what do some people turn into at full moon?",
+          "a": "A werewolf"
+        },
+        {
+          "level": 6,
+          "q": "How many eyes does a Cyclops have?",
+          "a": "1"
+        },
+        {
+          "level": 7,
+          "q": "In which country is the Loch Ness monster said to hide?",
+          "a": "Scotland"
+        },
+        {
+          "level": 8,
+          "q": "Which king of the Greek gods throws lightning bolts?",
+          "a": "Zeus"
+        },
+        {
+          "level": 9,
+          "q": "Which bull-headed monster lived in a maze?",
+          "a": "The Minotaur"
+        },
+        {
+          "level": 10,
+          "q": "Who had snakes for hair and turned people to stone?",
+          "a": "Medusa"
+        }
+      ]
+    },
+    {
+      "theme": "Challenge",
+      "subject": "A tour of Europe",
+      "questions": [
+        {
+          "level": null,
+          "q": "Name countries in Europe.\nYou move one space per right answer, 8 spaces at most.",
+          "a": "France, Spain, Italy, Germany, Portugal, Belgium, Switzerland, Greece, Poland, Ireland, Sweden, Norway, the United Kingdom…"
+        }
+      ]
+    },
+    {
+      "theme": "Challenge",
+      "subject": "Human calculator",
+      "questions": [
+        {
+          "level": null,
+          "q": "Give the answer. You move one space per right answer.\nA. 6 + 7\nB. 15 − 8\nC. 4 × 5\nD. Half of 18\nE. 9 + 9\nF. 3 × 6",
+          "a": "A. 13\nB. 7\nC. 20\nD. 9\nE. 18\nF. 18"
+        }
+      ]
+    },
+    {
+      "theme": "Challenge",
+      "subject": "True or false",
+      "questions": [
+        {
+          "level": null,
+          "q": "True or false? You move one space per right answer.\nA. The dolphin is a fish.\nB. Spiders have 8 legs.\nC. The Sun is a star.\nD. Penguins live in the desert.\nE. The shark is a fish.\nF. At night, the Sun goes out.",
+          "a": "A. False (it is a mammal)\nB. True\nC. True\nD. False\nE. True\nF. False (it is shining on the other side of the Earth)"
+        }
+      ]
+    },
+    {
+      "theme": "Challenge",
+      "subject": "Find the planets",
+      "questions": [
+        {
+          "level": null,
+          "q": "Name the planets of the Solar System.\nYou move one space per right answer.",
+          "a": "Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune"
+        }
+      ]
+    },
+    {
+      "theme": "Challenge",
+      "subject": "Baby animals",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is each animal's baby called? You move one space per right answer.\nA. Cow\nB. Horse\nC. Sheep\nD. Lion\nE. Hen\nF. Swan",
+          "a": "A. Calf\nB. Foal\nC. Lamb\nD. Cub\nE. Chick\nF. Cygnet"
+        }
+      ]
+    },
+    {
+      "theme": "Gagner",
+      "subject": "The odd one out",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which of these is not an insect?\nA. The ant\nB. The spider\nC. The fly\nD. The ladybird",
+          "a": "Answer B\n(it has 8 legs, insects have 6)"
+        }
+      ]
+    },
+    {
+      "theme": "Gagner",
+      "subject": "Under the sea",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which of these animals is not a mammal?\nA. The dolphin\nB. The whale\nC. The shark\nD. The seal",
+          "a": "Answer C\n(it is a fish)"
+        }
+      ]
+    },
+    {
+      "theme": "Gagner",
+      "subject": "The giant",
+      "questions": [
+        {
+          "level": null,
+          "q": "What is the largest country in the world?\nA. France\nB. Canada\nC. Russia\nD. China",
+          "a": "Answer C"
+        }
+      ]
+    },
+    {
+      "theme": "Gagner",
+      "subject": "A code name",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do scientists call \"H2O\"?\nA. Air\nB. Water\nC. Salt\nD. Sugar",
+          "a": "Answer B"
+        }
+      ]
+    },
+    {
+      "theme": "Gagner",
+      "subject": "How many sides?",
+      "questions": [
+        {
+          "level": null,
+          "q": "Bees build cells shaped like hexagons. How many sides does a hexagon have?\nA. 4\nB. 5\nC. 6\nD. 8",
+          "a": "Answer C"
+        }
+      ]
+    },
+    {
+      "theme": "Superbe",
+      "subject": "Double up",
+      "questions": [
+        {
+          "level": null,
+          "q": "Theme of your choice",
+          "a": "If the answer is right, you move forward by twice your rating!"
+        }
+      ]
+    },
+    {
+      "theme": "Superbe",
+      "subject": "Second chance",
+      "questions": [
+        {
+          "level": null,
+          "q": "Theme of your choice",
+          "a": "If you get it wrong, you may give a second answer."
+        }
+      ]
+    },
+    {
+      "theme": "Superbe",
+      "subject": "Faster than lightning",
+      "questions": [
+        {
+          "level": null,
+          "q": "Theme of your choice",
+          "a": "If you answer right in under 10 seconds, you move 3 more spaces on top of your rating."
+        }
+      ]
+    },
+    {
+      "theme": "Débuter",
+      "subject": "Let's start",
+      "questions": [
+        {
+          "level": null,
+          "q": "The team with the player who lost a tooth most recently starts.",
+          "a": "Nobody has lost a tooth? The youngest player starts."
+        }
+      ]
+    },
+    {
+      "theme": "Débuter",
+      "subject": "Let's start",
+      "questions": [
+        {
+          "level": null,
+          "q": "The team with the player who can stand on one leg the longest starts.",
+          "a": "Everybody tries at the same time!"
+        }
+      ]
+    },
+    {
+      "theme": "Débuter",
+      "subject": "Let's start",
+      "questions": [
+        {
+          "level": null,
+          "q": "The team with the player whose birthday comes next starts.",
+          "a": "If it is a tie, the youngest starts."
+        }
+      ]
+    }
+  ]
+}

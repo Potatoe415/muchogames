@@ -175,4 +175,29 @@ for (const file of readdirSync(decks).filter((name) =>
     }
   }
 }
+
+// Children's decks: the same cards in the 3 languages (a save's card index
+// works in all), every theme a space can ask for, 10 questions per rated card.
+for (const id of ["enfants3", "enfants6"]) {
+  const [fr, ...others] = ["fr", "en", "es"].map((lang) => {
+    const file = new URL(`ttcf_data_${id}_${lang}.json`, decks);
+    const { cards } = JSON.parse(readFileSync(file, "utf8"));
+    for (const { subject, questions } of cards)
+      for (const { q, a } of questions)
+        assert.ok(subject && q && a, `${id} ${lang}: ${subject}`);
+    return cards.map((card) => [
+      card.theme,
+      card.questions.map(({ level }) => level).join()
+    ]);
+  });
+  for (const other of others) assert.deepEqual(other, fr, id);
+  const rated = ["Improbable", "Mature", "Plaisir", "Scolaire"];
+  for (const theme of [...rated, "Challenge", "Superbe", "Débuter", "Gagner"])
+    assert.ok(
+      fr.some(([name]) => name === theme),
+      `${id}: ${theme}`
+    );
+  for (const [theme, levels] of fr)
+    assert.equal(levels, rated.includes(theme) ? "1,2,3,4,5,6,7,8,9,10" : "");
+}
 console.log(`ttcf typed answers: ${count} card answers OK`);

@@ -21,6 +21,15 @@ const PACKS = [
   { id: 'asie', icon: '🌏', label: 'packAsie' }
 ];
 
+// A team's level, picked beside its name. A children's level is a deck of its
+// own: those teams draw from it alone, and the other teams never do.
+const LEVELS = [
+  { id: 'adulte', icon: '🎓', label: 'levelAdult' },
+  { id: 'enfants6', icon: '🎒', label: 'levelKids6' },
+  { id: 'enfants3', icon: '🧸', label: 'levelKids3' }
+];
+const KID_LEVELS = LEVELS.slice(1);
+
 const SPECIAL_THEMES = ['Challenge', 'Débuter', 'Gagner', 'Superbe'];
 
 const $ = (id) => document.querySelector(`[data-id="${id}"]`);
@@ -36,6 +45,7 @@ const page = {
   // Dashboard option: the answers are typed and checked (a match keeps its own).
   typing: false,
   names: [],
+  levels: [],
   count: 2,
   match: null,
   timer: null,
@@ -123,7 +133,7 @@ function renderTeamInputs() {
       input.value = page.names[i] ?? '';
       input.addEventListener('input', () => (page.names[i] = input.value));
       input.addEventListener('keydown', leaveInputWithArrows);
-      row.append(picture(TOKEN_ART[i], 'team-avatar'), input);
+      row.append(picture(TOKEN_ART[i], 'team-avatar'), input, levelSelect(i));
       return row;
     })
   );
@@ -133,12 +143,23 @@ function renderTeamInputs() {
   $('ttcf-remove-team-btn').hidden = page.count <= 1;
 }
 
+function levelSelect(i) {
+  const select = document.createElement('select');
+  select.className = 'team-level';
+  select.dataset.id = `ttcf-team-level-${i + 1}`;
+  select.setAttribute('aria-label', t('teamLevel', { n: i + 1 }));
+  select.append(...LEVELS.map(({ id, icon, label }) => new Option(`${icon} ${t(label)}`, id)));
+  select.value = page.levels[i] ?? LEVELS[0].id;
+  select.addEventListener('change', () => (page.levels[i] = select.value));
+  return select;
+}
+
 // A text field keeps the arrows for itself (tv-remote.js too): Up / Down
 // still move to the previous / next control of the dashboard or the card.
 function leaveInputWithArrows(event) {
   const step = { ArrowUp: -1, ArrowDown: 1 }[event.key];
   if (!step) return;
-  const controls = [...event.target.closest('[data-tv-screen]').querySelectorAll('button, input')].filter(
+  const controls = [...event.target.closest('[data-tv-screen]').querySelectorAll('button, input, select')].filter(
     (el) => !el.disabled && !el.closest('[hidden]')
   );
   const next = controls[controls.indexOf(event.target) + step];
@@ -242,7 +263,7 @@ async function startMatch(names) {
   page.starting = false;
   if (!started) return;
   // Every team starts on D; the Débuter card says which team plays first.
-  page.match = { mode: page.mode, packs: packsOn(), hideFr: page.hideFr, typing: page.typing, teams: names.map((name, id) => ({ id, name, pos: 0 })), cur: 0, card: null };
+  page.match = { mode: page.mode, packs: packsOn(), hideFr: page.hideFr, typing: page.typing, teams: names.map((name, id) => ({ id, name, level: page.levels[id] ?? LEVELS[0].id, pos: 0 })), cur: 0, card: null };
   showScreen('board');
   // The new match's board, not the last one's tokens, under the Débuter card.
   renderMatch();
@@ -345,13 +366,23 @@ async function playSpin(landing) {
   drawCard(team.pos >= LAST ? 'Gagner' : theme);
 }
 
+// The children's deck this card comes from, if any. The Débuter card is read by
+// everyone: one children's team is enough to take it from their deck.
+function kidDeck(opening) {
+  const { teams, cur } = page.match;
+  const playing = opening ? teams : [teams[cur]];
+  return KID_LEVELS.findLast(({ id }) => playing.some((team) => team.level === id) && page.cards.some((card) => card.pack === id))?.id;
+}
+
 // bonus: the Superbe card whose rule this card is played under.
 function drawCard(theme = spaceTheme(page.match.teams[page.match.cur].pos), opening = false, bonus = null) {
   // A skipped card is not drawn again straight away.
   const previous = page.match.card?.index;
   // Base cards, plus the packs of this match (a match keeps the packs it started with).
-  const packs = page.match.packs || [];
-  const active = page.cards.map((card, index) => ({ card, index })).filter(({ card }) => (card.pack === 'base' || packs.includes(card.pack)) && !(page.match.hideFr && card.frOnly));
+  // A children's team draws from its own deck only.
+  const kids = kidDeck(opening);
+  const packs = kids ? [kids] : ['base', ...(page.match.packs || [])];
+  const active = page.cards.map((card, index) => ({ card, index })).filter(({ card }) => packs.includes(card.pack) && !(page.match.hideFr && card.frOnly));
   const same = active.filter(({ card }) => card.theme.toLowerCase() === theme.toLowerCase());
   const pool = same.length > 1 ? same.filter(({ index }) => index !== previous) : same;
   const index = pool.length
@@ -440,8 +471,8 @@ function renderCard() {
   }
   const data = page.cards[card.index];
   const theme = $('ttcf-card-theme');
-  // An extension card is marked with a discreet globe.
-  const icon = PACKS.find((pack) => pack.id === data.pack)?.icon;
+  // An extension card is marked with a discreet globe, a children's one with its level's icon.
+  const icon = [...PACKS, ...KID_LEVELS].find((pack) => pack.id === data.pack)?.icon;
   theme.textContent = (THEME_LABELS[page.lang][data.theme] || data.theme) + (icon ? ` ${icon}` : '');
   theme.className = `card-theme ${themeClass(data.theme)}`;
   $('ttcf-card-medallion').src = medallionArt(data.theme);
@@ -751,6 +782,7 @@ function stopWalk(render) {
 // or lost (docs/PLATFORM_RULES.md section 4.4).
 function winMatch(team) {
   const names = page.match.teams.map((t) => t.name);
+  page.levels = page.match.teams.map((t) => t.level);
   page.match = null;
   clearMatch();
   window.MuchogamesMatch.finish();
@@ -833,7 +865,7 @@ async function loadCards(lang) {
     const [base, ...extras] = await Promise.all([
       fetchDeck(`/data/ttcf/ttcf_data_${lang}.json`, 'base'),
       // Packs are optional: a missing file just hides its box.
-      ...PACKS.map((pack) => fetchDeck(`/data/ttcf/ttcf_data_${pack.id}_${lang}.json`, pack.id).catch(() => []))
+      ...[...PACKS, ...KID_LEVELS].map((pack) => fetchDeck(`/data/ttcf/ttcf_data_${pack.id}_${lang}.json`, pack.id).catch(() => []))
     ]);
     // Base cards that only a French player can answer (same card order in every language).
     const frOnly = await fetch('/data/ttcf/ttcf_french_only.json')

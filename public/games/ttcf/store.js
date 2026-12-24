@@ -11,7 +11,7 @@ const MAX_TEAMS = 8;
 const isInt = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
 
 function validTeam(team, i, last) {
-  return team?.id === i && typeof team.name === 'string' && team.name.length <= 40 && isInt(team.pos, 0, last);
+  return team?.id === i && typeof team.name === 'string' && team.name.length <= 40 && isInt(team.pos, 0, last) && (team.level == null || typeof team.level === 'string');
 }
 
 // cards null: the deck is not loaded yet, the card index is not checked.
