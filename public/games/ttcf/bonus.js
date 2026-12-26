@@ -57,8 +57,9 @@ export const CURSED_BACK = 2;
 
 // used: levels already asked; won: spaces won so far; lost: spaces lost to the
 // `back` curse, one miss after the other; quick: answered in time;
-// swapped: the question was changed; missed: a first wrong answer was forgiven.
-export const newRun = () => ({ used: [], won: 0, lost: 0, quick: false, swapped: false, missed: false });
+// swapped: the question was changed; missed: a first wrong answer was forgiven;
+// malus: a card's own text promised one (`effect`).
+export const newRun = () => ({ used: [], won: 0, lost: 0, quick: false, swapped: false, missed: false, malus: false });
 
 export const roundsOf = (rule) => rule.order?.length ?? rule.rounds ?? 1;
 
@@ -69,23 +70,27 @@ export function openLevels(rule, run, curses = []) {
 
 // What an answer brings: `run` = another question on the same card, else the
 // end of the turn (`win`, or `move` / `others` / `gives` / `redraw` / `out`). gain: this question alone.
-export function settle(rule, run, { right, note, points, curses = [] }) {
+// effect: what the question's own text adds: `wins` (a right answer wins the match), `always`
+// (every answer moves: it cannot win the match), `malus` (one is owed), `lost` (spaces back).
+export function settle(rule, run, { right, note, points, curses = [], effect = {} }) {
   const first = !run.used.length;
   const used = [...run.used, note];
   const gain = right ? (rule.gain?.(points, run.quick) ?? points) : 0;
   const won = run.won + gain;
-  const lost = (run.lost ?? 0) + (!right && curses.includes('back') ? CURSED_BACK : 0);
-  const more = rule.retry ? first && !right : used.length < roundsOf(rule) && (right || !rule.all);
-  if (more) return { gain, run: { ...newRun(), used, won, lost } };
+  const lost = (run.lost ?? 0) + (!right && curses.includes('back') ? CURSED_BACK : 0) + (effect.lost || 0);
+  const malus = Boolean(run.malus || effect.malus);
+  const win = Boolean(right && (effect.wins || (first && rule.wins && !effect.always)));
+  const more = !win && (rule.retry ? first && !right : used.length < roundsOf(rule) && (right || !rule.all));
+  if (more) return { gain, run: { ...newRun(), used, won, lost, malus } };
   const lowest = right ? Math.min(...used) : 0;
   const move = rule.all ? lowest : won || rule.none || 0;
   return {
     gain: rule.all ? lowest : gain,
-    win: Boolean(right && first && rule.wins),
+    win,
     move: move - lost,
     others: right && rule.pushes?.(points) ? -SETBACK : 0,
     gives: (right && rule.gives) || null,
-    redraw: (!right && rule.redraw) || null,
+    redraw: malus ? 'Malus' : (!right && rule.redraw) || null,
     out: !right && rule.outOn === note
   };
 }

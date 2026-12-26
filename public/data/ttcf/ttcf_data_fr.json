@@ -11069,7 +11069,11 @@
         {
           "level": 7,
           "q": "Décris-nous ce qu'est un osso buco. Bonus de 12 cases si tu peux en cuisiner pour tous les participants en moins de 90 minutes.",
-          "a": "C'est un ragoût de tranches de jarret de veau, avec des légumes et du risotto"
+          "a": "C'est un ragoût de tranches de jarret de veau, avec des légumes et du risotto",
+          "special": {
+            "a": "Osso buco cuisiné pour tous",
+            "move": 19
+          }
         },
         {
           "level": 8,
@@ -13559,7 +13563,8 @@
         {
           "level": 1,
           "q": "La carotte de Bugs Bunny et la voiture de Oui Oui figurent-elles au patrimoine UNESCO ?",
-          "a": "Non (en cas de mauvaise réponse, l'équipe tirera une carte malus au prochain tour)"
+          "a": "Non (en cas de mauvaise réponse, l'équipe tirera une carte malus au prochain tour)",
+          "missMalus": true
         },
         {
           "level": 2,
@@ -13579,7 +13584,12 @@
         {
           "level": 5,
           "q": "Quel est le plus grand mur présent sur la liste du patrimoine ?",
-          "a": "La Grande muraille de Chine (si l'équipe répond \"le mur de Berlin\", elle tire très vite une carte malus au prochain tour)"
+          "a": "La Grande muraille de Chine (si l'équipe répond \"le mur de Berlin\", elle tire très vite une carte malus au prochain tour)",
+          "special": {
+            "a": "Le mur de Berlin",
+            "move": 0,
+            "malus": true
+          }
         },
         {
           "level": 6,
@@ -14867,7 +14877,11 @@
         {
           "level": 5,
           "q": "Dans quel pays est né le bouddhisme ?",
-          "a": "En Inde (mais tu peux avancer de 5 cases si tu as proposé le Népal)"
+          "a": "En Inde (mais tu peux avancer de 5 cases si tu as proposé le Népal)",
+          "special": {
+            "a": "Le Népal",
+            "move": 5
+          }
         },
         {
           "level": 6,
@@ -16369,7 +16383,11 @@
         {
           "level": 3,
           "q": "Peux-tu briser un œuf cru dans le sens de la longueur en le pressant très fort entre tes 2 doigts ?",
-          "a": "Non (bonus de 10 cases si tu essayes et y parviens dans les 2 prochaines minutes)"
+          "a": "Non (bonus de 10 cases si tu essayes et y parviens dans les 2 prochaines minutes)",
+          "special": {
+            "a": "Œuf brisé en 2 minutes",
+            "move": 13
+          }
         },
         {
           "level": 4,
@@ -16527,7 +16545,8 @@
         {
           "level": 1,
           "q": "Est-ce que tu penses qu'il n'y a plus de saisons ?",
-          "a": "Avance d'une case que tu aies répondu oui ou non. Ça te fera un autre sujet de discussion que la météo !"
+          "a": "Avance d'une case que tu aies répondu oui ou non. Ça te fera un autre sujet de discussion que la météo !",
+          "always": 1
         },
         {
           "level": 2,
@@ -17255,7 +17274,8 @@
         {
           "level": 1,
           "q": "France Gall faisait-elle allusion à cette période dans sa chanson Résiste ?",
-          "a": "A priori non, mais vu qu'on est sympa, tu avances quand même d'une case si tu as répondu oui !"
+          "a": "A priori non, mais vu qu'on est sympa, tu avances quand même d'une case si tu as répondu oui !",
+          "always": 1
         },
         {
           "level": 2,
@@ -18156,7 +18176,11 @@
         {
           "level": 2,
           "q": "Dans quelle mer la trouve-t-on : mer Méditerranée, mer Caspienne, mer Noire ou mer Rouge ?",
-          "a": "La mer Méditerranée (si l'équipe a proposé \"la mer Tyrrhénienne\", elle n'avance pas de 2 mais de 6 cases)"
+          "a": "La mer Méditerranée (si l'équipe a proposé \"la mer Tyrrhénienne\", elle n'avance pas de 2 mais de 6 cases)",
+          "special": {
+            "a": "La mer Tyrrhénienne",
+            "move": 6
+          }
         },
         {
           "level": 3,
@@ -18634,7 +18658,11 @@
         {
           "level": 8,
           "q": "Qui a écrit Du côté de chez Swann ?",
-          "a": "Marcel Proust (tu avanceras gentiment d'une case si tu as proposé Dave !)"
+          "a": "Marcel Proust (tu avanceras gentiment d'une case si tu as proposé Dave !)",
+          "special": {
+            "a": "Dave",
+            "move": 1
+          }
         },
         {
           "level": 9,
@@ -19627,7 +19655,11 @@
         {
           "level": 5,
           "q": "Quel est le roman à caractère social le plus connu d'Émile Zola ?",
-          "a": "Germinal (recule très vite d'une case si tu as proposé Les Misérables)"
+          "a": "Germinal (recule très vite d'une case si tu as proposé Les Misérables)",
+          "special": {
+            "a": "Les Misérables",
+            "move": -1
+          }
         },
         {
           "level": 6,
@@ -21388,7 +21420,8 @@
         {
           "level": 10,
           "q": "Donne le nom des 101 dalmatiens.",
-          "a": "Pour avoir tenté la question 10, tu avances de 5 cases"
+          "a": "Pour avoir tenté la question 10, tu avances de 5 cases",
+          "always": 5
         }
       ]
     },
@@ -21526,7 +21559,11 @@
         {
           "level": 4,
           "q": "Donne le nom du personnage incarné par Pierce Brosnan à qui elle donne la réplique dans le film Le monde ne suffit pas.",
-          "a": "James Bond (bonus de 2 cases supplémentaires si tu as répondu \"Bond, James Bond\")"
+          "a": "James Bond (bonus de 2 cases supplémentaires si tu as répondu \"Bond, James Bond\")",
+          "special": {
+            "a": "Bond, James Bond",
+            "move": 6
+          }
         },
         {
           "level": 5,
@@ -21541,7 +21578,11 @@
         {
           "level": 7,
           "q": "Quel réalisateur lui a donné un rôle de qualité dans Braveheart (ou Cœur vaillant en québécois) ?",
-          "a": "Mel Gibson (bonus de 4 cases supplémentaires si tu as répondu \"Gibson, Mel Gibson\")"
+          "a": "Mel Gibson (bonus de 4 cases supplémentaires si tu as répondu \"Gibson, Mel Gibson\")",
+          "special": {
+            "a": "Gibson, Mel Gibson",
+            "move": 11
+          }
         },
         {
           "level": 8,
@@ -22559,7 +22600,8 @@
         {
           "level": 9,
           "q": "Quel est ce film de 2002 où l'héroïne est une poupée gonflable ?",
-          "a": "Monique (vous reculez d'une case par nom de film pornographique cité !)"
+          "a": "Monique (vous reculez d'une case par nom de film pornographique cité !)",
+          "count": true
         },
         {
           "level": 10,
@@ -23328,7 +23370,11 @@
         {
           "level": 6,
           "q": "Quel titre débute par \"J'ai du succès dans mes affaires, j'ai du succès dans mes amours. Je change souvent de secrétaire\" ?",
-          "a": "Le blues du businessman (l'équipe recule seulement d'une case si elle fait la proposition J'aurais voulu être un artiste)"
+          "a": "Le blues du businessman (l'équipe recule seulement d'une case si elle fait la proposition J'aurais voulu être un artiste)",
+          "special": {
+            "a": "J'aurais voulu être un artiste",
+            "move": -1
+          }
         },
         {
           "level": 7,
@@ -25812,7 +25858,8 @@
         {
           "level": 10,
           "q": "Quel est le thème exact de la Journée internationale du 14 février ? Si tu trouves, tu gagnes la partie.",
-          "a": "La sensibilisation aux cardiopathies congénitales"
+          "a": "La sensibilisation aux cardiopathies congénitales",
+          "wins": true
         }
       ]
     },
@@ -26372,7 +26419,8 @@
         {
           "level": 10,
           "q": "Donne la traduction japonaise de cure-dent. Si tu trouves, tu gagnes la partie.",
-          "a": "Le tsumayouji"
+          "a": "Le tsumayouji",
+          "wins": true
         }
       ]
     },
@@ -27604,7 +27652,11 @@
         {
           "level": 10,
           "q": "Cite 1 des 2 livres écrits par Bernard Lizot sur ce sujet. Bonus de 14 cases si tu trouves les 2.",
-          "a": "Plaques de cheminées armoriées de l'Eure et Les Plaques de cheminées anciennes"
+          "a": "Plaques de cheminées armoriées de l'Eure et Les Plaques de cheminées anciennes",
+          "special": {
+            "a": "Les 2 livres",
+            "move": 24
+          }
         }
       ]
     },
@@ -30249,7 +30301,12 @@
         {
           "level": null,
           "q": "Cite le plus de métiers comprenant le mot \"maître\".\n48 secondes maximum\nTu avanceras d'une case par bonne réponse.",
-          "a": "Contremaître\nMaître-chien, -nageur, -brasseur, -chocolatier, -ouvrier, -composteur, -formateur, -tapenier, -tailleur, -clerc, -queux, -verrier, -valet, -voilier, -artisan\nMaître de cérémonie, de conférences, d'école, d'internat, d'équipage, d'hôtel, de maison, d'internat, de ballet, de pêche, de forges, de manège, d'ouvrage, d'atelier ;\nMaître des eaux et forêts, du jeu, de la cavalerie, des comptes, de camp\nMaître au cabotage\nSi l'équipe mentionne Maître Gims, elle n'avancera d'aucune case et tirera une carte malus au prochain tour.\nAutres propositions soumises à l'approbation de plus de la moitié des joueurs"
+          "a": "Contremaître\nMaître-chien, -nageur, -brasseur, -chocolatier, -ouvrier, -composteur, -formateur, -tapenier, -tailleur, -clerc, -queux, -verrier, -valet, -voilier, -artisan\nMaître de cérémonie, de conférences, d'école, d'internat, d'équipage, d'hôtel, de maison, d'internat, de ballet, de pêche, de forges, de manège, d'ouvrage, d'atelier ;\nMaître des eaux et forêts, du jeu, de la cavalerie, des comptes, de camp\nMaître au cabotage\nSi l'équipe mentionne Maître Gims, elle n'avancera d'aucune case et tirera une carte malus au prochain tour.\nAutres propositions soumises à l'approbation de plus de la moitié des joueurs",
+          "special": {
+            "a": "Maître Gims",
+            "move": 0,
+            "malus": true
+          }
         }
       ]
     },
@@ -32031,7 +32088,11 @@
         {
           "level": null,
           "q": "Lorsque l'on parle d'alliance sino-américaine, à quel pays le terme \"sino\" réfère-t-il ?",
-          "a": "La Chine\n(Si tu réponds l'Inde, tu recules d'une case)"
+          "a": "La Chine\n(Si tu réponds l'Inde, tu recules d'une case)",
+          "special": {
+            "a": "L'Inde",
+            "move": -1
+          }
         }
       ]
     },

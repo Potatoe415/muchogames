@@ -546,7 +546,7 @@ function kidDeck(opening) {
 
 // Spaces won by a right answer: the rating, or the fixed count of a children's card without levels.
 function pointsOf(card) {
-  return card.note ?? KID_LEVELS.find(({ id }) => id === page.cards[card.index].pack)?.points ?? 1;
+  return cardQuestion(card)?.always ?? card.note ?? KID_LEVELS.find(({ id }) => id === page.cards[card.index].pack)?.points ?? 1;
 }
 
 // bonus: the Superbe or Malus card whose rule this card is played under.
@@ -575,7 +575,7 @@ function drawCard(theme = turnTheme(spaceTheme(playingTeam().pos)), opening = fa
   // Some rules set the questions: no rating.
   const { order, together } = ruleOf({ bonus });
   const step = isRule ? 'bonus' : direct || order || together ? 'question' : 'eval';
-  page.match.card = { index, theme, step, note: order?.[0] ?? null, opening, timeLeft: timeFor({ bonus }), move: 0, bonus, run: null, typed: null, right: null };
+  page.match.card = { index, theme, step, note: order?.[0] ?? null, opening, timeLeft: timeFor({ bonus }), move: 0, bonus, run: null, typed: null, right: null, special: false };
   page.peek = false;
   $('ttcf-answer-input').value = '';
   save();
@@ -586,10 +586,12 @@ function drawCard(theme = turnTheme(spaceTheme(playingTeam().pos)), opening = fa
 }
 
 // A rule card names its theme (`imposed`, set in every language's deck), a few
-// (`themes`), or leaves it free: the themes the team may play.
+// (`themes`), or leaves it free: the themes the team may play. Under the `mature`
+// curse the choice is Mature; a set theme stays.
 function bonusThemes(index) {
   const { imposed, themes } = page.cards[index].questions[0];
-  return imposed ? [imposed] : (themes ?? THEMES);
+  if (imposed) return [imposed];
+  return cursed('mature') ? ['Mature'] : (themes ?? THEMES);
 }
 
 // The Superbe or Malus card's rule, then a card of the chosen theme under it,
@@ -654,7 +656,16 @@ function playBonus(theme) {
 const ruleOf = ({ bonus }) => (bonus == null ? {} : RULES[page.cards[bonus].questions[0].rule] ?? {});
 const runOf = (card) => card.run ?? newRun();
 const timeFor = (card) => ruleOf(card).seconds ?? TIMER_SECONDS;
-const outcome = (card, right) => settle(ruleOf(card), runOf(card), { right, note: card.note, points: pointsOf(card), curses: playingTeam().curses });
+
+// What an answer brings. A question's own text may add to it (fields of the decks):
+// `wins`, `always` (spaces won whatever the answer), `missMalus`, `count` (the team
+// sets its move), `special` (an answer `a` worth `move` spaces, or a `malus`).
+function outcome(card, right, isSpecial = card.special) {
+  const q = cardQuestion(card);
+  const special = isSpecial ? q?.special : null;
+  const effect = { wins: q?.wins, always: q?.always, malus: special?.malus || (!right && q?.missMalus), lost: special && !right ? -special.move : 0 };
+  return settle(ruleOf(card), runOf(card), { right, note: card.note, points: special && right ? special.move : pointsOf(card), curses: playingTeam().curses, effect });
+}
 
 function bonusStatus(card) {
   const rule = ruleOf(card);
@@ -800,9 +811,7 @@ function renderCard() {
   $('ttcf-timer').hidden = !timed(card);
   paintTimer(card);
   if (face === 'answer') renderAnswerButtons(card);
-  // Until the answer shows, the question can be cancelled.
-  const open = !card.opening && step !== 'answer';
-  $('ttcf-card-close').hidden = !open;
+  $('ttcf-card-close').hidden = !canCancel(card);
   $('ttcf-skip-btn').hidden = !canSkip(card);
   fitCard();
   // A new step: the focus moves to its main button (TV remote).
@@ -881,42 +890,65 @@ function renderAnswerButtons(card) {
   // A Challenge moves by its own count: set with + and −.
   // A checked miss moves nobody, whatever the rule.
   const missed = card.right === false;
-  const manual = !missed && SPECIAL_THEMES.includes(card.theme) && card.theme !== 'Gagner' && !card.opening;
+  const q = cardQuestion(card);
+  const manual = !missed && !card.opening && ((SPECIAL_THEMES.includes(card.theme) && card.theme !== 'Gagner') || setsItsMove(card));
   $('ttcf-manual-move').hidden = !manual;
   document.getElementById('validationButtons').hidden = manual;
   $('ttcf-move-value').textContent = String(card.move);
   const fail = $('ttcf-fail-btn');
   const success = $('ttcf-success-btn');
   renderVerdict(card);
-  fail.hidden = card.opening || card.right === true;
+  fail.hidden = card.opening || card.right === true || Boolean(q?.always);
   success.hidden = missed;
   fail.toggleAttribute('data-tv-focus', missed);
   if (card.opening) success.textContent = t(page.match.mode === 'wheel' ? 'toWheel' : 'toBoard');
-  else if (card.bonus != null) {
-    fail.textContent = bonusFail(outcome(card, false));
-    success.textContent = bonusSuccess(outcome(card, true));
-  } else if (missed && !cursed('back')) fail.textContent = t('nextTurn');
-  else if (card.theme === 'Gagner') {
-    const { move } = outcome(card, false);
-    const n = (playingTeam().wins ?? 0) + 1;
-    fail.textContent = move ? t('failBack', { n: -move }) : t('failStay');
-    success.textContent = cursed('wins') && n < CURSED_WINS ? t('successStep', { n, total: CURSED_WINS }) : t('successWin');
-  } else {
-    fail.textContent = bonusFail(outcome(card, false));
-    success.textContent = t('success', { n: pointsOf(card) });
+  else {
+    const miss = outcome(card, false);
+    const nothing = card.bonus == null && !miss.move && !miss.redraw;
+    fail.textContent = nothing && missed ? t('nextTurn') : nothing && card.theme === 'Gagner' ? t('failStay') : bonusFail(miss);
+    success.textContent = card.theme === 'Gagner' ? winLabel() : bonusSuccess(outcome(card, true));
   }
+  renderSpecial(card, q?.special);
+}
+
+// The answer the card's text sets apart: its own button, beside Raté / Trouvé.
+// Once an answer was checked, only a bonus on top of the right one can still be claimed.
+function renderSpecial(card, special) {
+  const button = $('ttcf-special-btn');
+  button.hidden = card.opening || !special || card.special || card.right === false || (card.right === true && special.move <= pointsOf(card));
+  if (button.hidden) return;
+  const right = special.move > 0;
+  const result = outcome(card, right, true);
+  button.textContent = t('special', { a: special.a, result: right ? bonusSuccess(result) : bonusFail(result) });
+}
+
+function pickSpecial() {
+  const card = page.match?.card;
+  const special = card && cardQuestion(card)?.special;
+  if (!special || card.step !== 'answer') return;
+  card.special = true;
+  finishQuestion(special.move > 0);
+}
+
+// « Une case de moins par … »: set with + and −, as on a Challenge (not under a rule, which counts by itself).
+const setsItsMove = (card) => Boolean(cardQuestion(card)?.count) && card.bonus == null;
+
+// Under the `wins` curse, a winning answer is only one of those needed.
+function winLabel() {
+  const n = (playingTeam().wins ?? 0) + 1;
+  return cursed('wins') && n < CURSED_WINS ? t('successStep', { n, total: CURSED_WINS }) : t('successWin');
 }
 
 function bonusFail({ run, redraw, move, out }) {
   if (run) return t(cursed('back') ? 'failNextBack' : 'failNext', { n: CURSED_BACK });
   if (out) return t('failOut');
   if (redraw) return t(move < 0 ? 'failOwedBack' : 'failOwed', { theme: THEME_LABELS[page.lang][redraw], n: -move });
-  if (move < 0) return t('failBack', { n: -move });
+  if (move < 0) return t(move === -1 ? 'failBackOne' : 'failBack', { n: -move });
   return move ? t('failTotal', { n: move }) : t('fail');
 }
 
 function bonusSuccess({ win, others, gives, gain, run, move }) {
-  if (win) return t('successWin');
+  if (win) return winLabel();
   if (move < 0) return t('successBack', { n: -move });
   if (run && ruleOf(page.match.card).all) return t('successNext');
   const alone = page.match.teams.length === 1;
@@ -926,20 +958,34 @@ function bonusSuccess({ win, others, gives, gain, run, move }) {
 // --- Typed answer ---
 
 // Not on a Challenge: its answers are counted by the team, one by one.
+// Nor on a question that counts whatever the answer, or by the team.
 // A picture card is always answered by a tap, whatever the dashboard's option.
 function canType(card) {
-  return Boolean((page.match.typing || cardQuestion(card)?.pic) && !card.opening && card.step === 'question' && page.cards[card.index].theme !== 'Challenge' && !ruleOf(card).together);
+  const q = cardQuestion(card);
+  return Boolean((page.match.typing || q?.pic) && !card.opening && card.step === 'question' && page.cards[card.index].theme !== 'Challenge' && !ruleOf(card).together && !q?.always && !setsItsMove(card));
 }
 
 function submitAnswer(event) {
   event.preventDefault();
+  checkTyped();
+}
+
+function checkTyped() {
   const card = page.match?.card;
   const input = $('ttcf-answer-input');
   const typed = input.value.trim().slice(0, input.maxLength);
   if (!card || !canType(card) || !typed) return;
   const q = cardQuestion(card);
   input.blur();
-  judge(card, typed, Boolean(q) && isRightAnswer(typed, q.a, q.q));
+  const right = Boolean(q) && isRightAnswer(typed, q.a, q.q);
+  card.special = !right && Boolean(q?.special) && isRightAnswer(typed, q.special.a, q.q);
+  judge(card, typed, right || (card.special && q.special.move > 0));
+}
+
+// The 5 or 10 seconds of a malus are over: what is typed is the answer, nothing is a miss.
+function timeUp(card) {
+  if (!$('ttcf-answer-form').hidden && $('ttcf-answer-input').value.trim()) checkTyped();
+  else judge(card, null, false);
 }
 
 const pictureChoices = ({ set, pic }) => pic && { options: (PICTURE_SETS[set][page.lang] ?? PICTURE_SETS[set]).map((name, i) => ({ label: `${i + 1}. ${name}`, pic: pictureArt(set, i + 1), right: pic.includes(i + 1) })) };
@@ -1033,6 +1079,7 @@ function startTimer() {
     card.timeLeft--;
     paintTimer(card);
     if (card.right === false && card.timeLeft === 0) return finishQuestion(false);
+    if (card.timeLeft === 0 && ruleOf(card).seconds && canType(card)) return timeUp(card);
     save();
   }, 1000);
 }
@@ -1042,10 +1089,13 @@ function stopTimer() {
   page.timer = null;
 }
 
-// ✕: no card any more, the same team draws (or spins) again.
+// ✕: no card any more, the same team draws (or spins) again. Not once a first
+// question of the card was played: no way out of what it cost, or may cost.
+const canCancel = (card) => !card.opening && card.step !== 'answer' && !card.run?.used.length;
+
 function cancelCard() {
   const card = page.match?.card;
-  if (!card || card.opening || card.step === 'answer') return;
+  if (!card || !canCancel(card)) return;
   stopTimer();
   // No way around a malus: the next card is one too.
   if (isMalus(card)) playingTeam().owed = 'Malus';
@@ -1079,7 +1129,7 @@ function swapQuestion() {
 function nextQuestion(card, run) {
   const { order } = ruleOf(card);
   stopTimer();
-  Object.assign(card, { run, note: order?.[run.used.length] ?? null, step: order ? 'question' : 'eval', timeLeft: timeFor(card), typed: null, right: null });
+  Object.assign(card, { run, note: order?.[run.used.length] ?? null, step: order ? 'question' : 'eval', timeLeft: timeFor(card), typed: null, right: null, special: false });
   page.peek = false;
   $('ttcf-answer-input').value = '';
   save();
@@ -1163,13 +1213,13 @@ function finishQuestion(right) {
 function settleQuestion(card, right) {
   const result = outcome(card, right);
   if (result.run) return nextQuestion(card, result.run);
-  if (result.win) return winMatch(playingTeam());
   endTurn(result.move, result);
 }
 
 // others: spaces the other teams move (back). gives: the theme of the card they owe
 // next turn (not children: they have no malus). redraw: the theme of the card owed next turn. out: eliminated.
-function endTurn(moveBy, { others = 0, gives = null, redraw = null, out = false } = {}) {
+// win: the answer wins the match, as a right Gagner card does.
+function endTurn(moveBy, { others = 0, gives = null, redraw = null, out = false, win = false } = {}) {
   const match = page.match;
   if (!match?.card) return;
   const { opening, theme } = match.card;
@@ -1180,7 +1230,7 @@ function endTurn(moveBy, { others = 0, gives = null, redraw = null, out = false 
   const team = match.teams[match.cur];
   const from = team.pos;
   // Just dismissed the Débuter card: the first team now plays.
-  if (theme === 'Gagner' && moveBy > 0) {
+  if (win || (theme === 'Gagner' && moveBy > 0)) {
     team.wins = (team.wins ?? 0) + 1;
     if (!team.curses?.includes('wins') || team.wins >= CURSED_WINS) return winMatch(team);
   }
@@ -1316,6 +1366,7 @@ function bindControls() {
     'ttcf-swap-btn': swapQuestion,
     'ttcf-fail-btn': () => finishQuestion(false),
     'ttcf-success-btn': () => finishQuestion(true),
+    'ttcf-special-btn': pickSpecial,
     'ttcf-move-less': () => changeMove(-1),
     'ttcf-move-more': () => changeMove(1),
     'ttcf-move-confirm': () => {

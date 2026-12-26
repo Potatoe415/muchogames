@@ -769,6 +769,11 @@ body:has(.modal:not([hidden], .is-opening)) :is(.nav-title, .board-header) {
   width: 100%;
 }
 
+.special-btn {
+  align-self: center;
+  margin: 0.75rem auto 0;
+}
+
 /* As wide as their label, side by side in the middle. */
 .validation-buttons {
   justify-content: center;

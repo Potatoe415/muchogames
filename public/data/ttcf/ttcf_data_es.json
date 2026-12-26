@@ -11069,7 +11069,11 @@
         {
           "level": 7,
           "q": "Descríbenos qué es un osso buco. Bonus de 12 casillas si puedes cocinarlo para todos los participantes en menos de 90 minutos.",
-          "a": "Es un estofado de rodajas de jarrete de ternera, con verduras y risotto"
+          "a": "Es un estofado de rodajas de jarrete de ternera, con verduras y risotto",
+          "special": {
+            "a": "Osso buco cocinado para todos",
+            "move": 19
+          }
         },
         {
           "level": 8,
@@ -13559,7 +13563,8 @@
         {
           "level": 1,
           "q": "¿La zanahoria de Bugs Bunny y el coche de Noddy figuran en el patrimonio de la UNESCO?",
-          "a": "No (si la respuesta es incorrecta, el equipo sacará una carta de castigo en el próximo turno)"
+          "a": "No (si la respuesta es incorrecta, el equipo sacará una carta de castigo en el próximo turno)",
+          "missMalus": true
         },
         {
           "level": 2,
@@ -13579,7 +13584,12 @@
         {
           "level": 5,
           "q": "¿Cuál es el muro más grande de la lista del patrimonio?",
-          "a": "La Gran Muralla china (si el equipo responde \"el muro de Berlín\", saca enseguida una carta de castigo en el próximo turno)"
+          "a": "La Gran Muralla china (si el equipo responde \"el muro de Berlín\", saca enseguida una carta de castigo en el próximo turno)",
+          "special": {
+            "a": "El muro de Berlín",
+            "move": 0,
+            "malus": true
+          }
         },
         {
           "level": 6,
@@ -14867,7 +14877,11 @@
         {
           "level": 5,
           "q": "¿En qué país nació el budismo?",
-          "a": "En India (pero puedes avanzar 5 casillas si dijiste Nepal)"
+          "a": "En India (pero puedes avanzar 5 casillas si dijiste Nepal)",
+          "special": {
+            "a": "Nepal",
+            "move": 5
+          }
         },
         {
           "level": 6,
@@ -16369,7 +16383,11 @@
         {
           "level": 3,
           "q": "¿Puedes romper un huevo crudo a lo largo apretándolo muy fuerte entre 2 dedos?",
-          "a": "No (bonificación de 10 casillas si lo intentas y lo consigues en los próximos 2 minutos)"
+          "a": "No (bonificación de 10 casillas si lo intentas y lo consigues en los próximos 2 minutos)",
+          "special": {
+            "a": "Huevo roto en 2 minutos",
+            "move": 13
+          }
         },
         {
           "level": 4,
@@ -16527,7 +16545,8 @@
         {
           "level": 1,
           "q": "¿Crees que ya no hay estaciones?",
-          "a": "Avanza una casilla tanto si has respondido sí como no. ¡Así tendrás otro tema de conversación además del tiempo!"
+          "a": "Avanza una casilla tanto si has respondido sí como no. ¡Así tendrás otro tema de conversación además del tiempo!",
+          "always": 1
         },
         {
           "level": 2,
@@ -17255,7 +17274,8 @@
         {
           "level": 1,
           "q": "¿Hacía France Gall alusión a este periodo en su canción Résiste?",
-          "a": "A priori no, pero como somos majos, ¡avanzas igualmente una casilla si has respondido que sí!"
+          "a": "A priori no, pero como somos majos, ¡avanzas igualmente una casilla si has respondido que sí!",
+          "always": 1
         },
         {
           "level": 2,
@@ -18156,7 +18176,11 @@
         {
           "level": 2,
           "q": "¿En qué mar se encuentra: mar Mediterráneo, mar Caspio, mar Negro o mar Rojo?",
-          "a": "El mar Mediterráneo (si el equipo ha dicho \"el mar Tirreno\", no avanza 2 sino 6 casillas)"
+          "a": "El mar Mediterráneo (si el equipo ha dicho \"el mar Tirreno\", no avanza 2 sino 6 casillas)",
+          "special": {
+            "a": "El mar Tirreno",
+            "move": 6
+          }
         },
         {
           "level": 3,
@@ -18634,7 +18658,11 @@
         {
           "level": 8,
           "q": "¿Quién escribió Por el camino de Swann?",
-          "a": "Marcel Proust (¡avanzarás amablemente una casilla si has dicho Dave!)"
+          "a": "Marcel Proust (¡avanzarás amablemente una casilla si has dicho Dave!)",
+          "special": {
+            "a": "Dave",
+            "move": 1
+          }
         },
         {
           "level": 9,
@@ -19627,7 +19655,11 @@
         {
           "level": 5,
           "q": "¿Cuál es la novela de carácter social más conocida de Émile Zola?",
-          "a": "Germinal (retrocede enseguida una casilla si has dicho Los miserables)"
+          "a": "Germinal (retrocede enseguida una casilla si has dicho Los miserables)",
+          "special": {
+            "a": "Los miserables",
+            "move": -1
+          }
         },
         {
           "level": 6,
@@ -21388,7 +21420,8 @@
         {
           "level": 10,
           "q": "Da el nombre de los 101 dálmatas.",
-          "a": "Por haber intentado la pregunta 10, avanzas 5 casillas"
+          "a": "Por haber intentado la pregunta 10, avanzas 5 casillas",
+          "always": 5
         }
       ]
     },
@@ -21526,7 +21559,11 @@
         {
           "level": 4,
           "q": "Da el nombre del personaje interpretado por Pierce Brosnan con quien comparte escenas en la película El mundo nunca es suficiente.",
-          "a": "James Bond (bonus de 2 casillas más si respondiste \"Bond, James Bond\")"
+          "a": "James Bond (bonus de 2 casillas más si respondiste \"Bond, James Bond\")",
+          "special": {
+            "a": "Bond, James Bond",
+            "move": 6
+          }
         },
         {
           "level": 5,
@@ -21541,7 +21578,11 @@
         {
           "level": 7,
           "q": "¿Qué director le dio un papel de calidad en Braveheart (o Corazón valiente)?",
-          "a": "Mel Gibson (bonus de 4 casillas más si respondiste \"Gibson, Mel Gibson\")"
+          "a": "Mel Gibson (bonus de 4 casillas más si respondiste \"Gibson, Mel Gibson\")",
+          "special": {
+            "a": "Gibson, Mel Gibson",
+            "move": 11
+          }
         },
         {
           "level": 8,
@@ -22559,7 +22600,8 @@
         {
           "level": 9,
           "q": "¿Cuál es esta película de 2002 cuya protagonista es una muñeca hinchable?",
-          "a": "Monique (¡retrocedéis una casilla por cada título de película porno que nombréis!)"
+          "a": "Monique (¡retrocedéis una casilla por cada título de película porno que nombréis!)",
+          "count": true
         },
         {
           "level": 10,
@@ -23328,7 +23370,11 @@
         {
           "level": 6,
           "q": "¿Qué tema empieza con \"J'ai du succès dans mes affaires, j'ai du succès dans mes amours. Je change souvent de secrétaire\"?",
-          "a": "Le blues du businessman (el equipo retrocede solo una casilla si propone J'aurais voulu être un artiste)"
+          "a": "Le blues du businessman (el equipo retrocede solo una casilla si propone J'aurais voulu être un artiste)",
+          "special": {
+            "a": "J'aurais voulu être un artiste",
+            "move": -1
+          }
         },
         {
           "level": 7,
@@ -25812,7 +25858,8 @@
         {
           "level": 10,
           "q": "¿Cuál es el tema exacto del Día Internacional del 14 de febrero? Si lo aciertas, ganas la partida.",
-          "a": "La concienciación sobre las cardiopatías congénitas"
+          "a": "La concienciación sobre las cardiopatías congénitas",
+          "wins": true
         }
       ]
     },
@@ -26372,7 +26419,8 @@
         {
           "level": 10,
           "q": "Da la traducción japonesa de palillo de dientes. Si lo aciertas, ganas la partida.",
-          "a": "Tsumayōji"
+          "a": "Tsumayōji",
+          "wins": true
         }
       ]
     },
@@ -27604,7 +27652,11 @@
         {
           "level": 10,
           "q": "Cita 1 de los 2 libros escritos por Bernard Lizot sobre este tema. Bonus de 14 casillas si encuentras los 2.",
-          "a": "Plaques de cheminées armoriées de l'Eure y Les Plaques de cheminées anciennes"
+          "a": "Plaques de cheminées armoriées de l'Eure y Les Plaques de cheminées anciennes",
+          "special": {
+            "a": "Los 2 libros",
+            "move": 24
+          }
         }
       ]
     },
@@ -30249,7 +30301,12 @@
         {
           "level": null,
           "q": "Cita cuantos más oficios puedas que contengan la palabra \"maestro\".\n48 segundos como máximo\nAvanzarás una casilla por cada respuesta correcta.",
-          "a": "Capataz (contremaître)\nMaestro perrero, nadador (socorrista), cervecero, chocolatero, obrero, compostador, formador, tapenero, sastre, escribano, cocinero, vidriero, ayuda de cámara, velero, artesano\nMaestro de ceremonias, de conferencias, de escuela, de internado, de tripulación, de hotel, de casa, de ballet, de pesca, de forjas, de picadero, de obras, de taller;\nMaestro de aguas y bosques, de juego, de caballería, de cuentas, de campo\nMaestro de cabotaje\nSi el equipo menciona a Maître Gims, no avanzará ninguna casilla y robará una carta de castigo en el próximo turno.\nOtras propuestas sujetas a la aprobación de más de la mitad de los jugadores"
+          "a": "Capataz (contremaître)\nMaestro perrero, nadador (socorrista), cervecero, chocolatero, obrero, compostador, formador, tapenero, sastre, escribano, cocinero, vidriero, ayuda de cámara, velero, artesano\nMaestro de ceremonias, de conferencias, de escuela, de internado, de tripulación, de hotel, de casa, de ballet, de pesca, de forjas, de picadero, de obras, de taller;\nMaestro de aguas y bosques, de juego, de caballería, de cuentas, de campo\nMaestro de cabotaje\nSi el equipo menciona a Maître Gims, no avanzará ninguna casilla y robará una carta de castigo en el próximo turno.\nOtras propuestas sujetas a la aprobación de más de la mitad de los jugadores",
+          "special": {
+            "a": "Maître Gims",
+            "move": 0,
+            "malus": true
+          }
         }
       ]
     },
@@ -32031,7 +32088,11 @@
         {
           "level": null,
           "q": "Cuando se habla de alianza sino-estadounidense, ¿a qué país se refiere el término \"sino\"?",
-          "a": "China\n(Si respondes India, retrocedes una casilla)"
+          "a": "China\n(Si respondes India, retrocedes una casilla)",
+          "special": {
+            "a": "India",
+            "move": -1
+          }
         }
       ]
     },

@@ -11069,7 +11069,11 @@
         {
           "level": 7,
           "q": "Describe what an osso buco is. 12-space bonus if you can cook it for all the players in under 90 minutes.",
-          "a": "It is a stew of veal shank slices, with vegetables and risotto"
+          "a": "It is a stew of veal shank slices, with vegetables and risotto",
+          "special": {
+            "a": "Osso buco cooked for everyone",
+            "move": 19
+          }
         },
         {
           "level": 8,
@@ -13559,7 +13563,8 @@
         {
           "level": 1,
           "q": "Are Bugs Bunny's carrot and Noddy's car on the UNESCO heritage list?",
-          "a": "No (if the answer is wrong, the team will draw a penalty card next turn)"
+          "a": "No (if the answer is wrong, the team will draw a penalty card next turn)",
+          "missMalus": true
         },
         {
           "level": 2,
@@ -13579,7 +13584,12 @@
         {
           "level": 5,
           "q": "What is the biggest wall on the heritage list?",
-          "a": "The Great Wall of China (if the team answers \"the Berlin Wall\", it quickly draws a penalty card next turn)"
+          "a": "The Great Wall of China (if the team answers \"the Berlin Wall\", it quickly draws a penalty card next turn)",
+          "special": {
+            "a": "The Berlin Wall",
+            "move": 0,
+            "malus": true
+          }
         },
         {
           "level": 6,
@@ -14867,7 +14877,11 @@
         {
           "level": 5,
           "q": "In which country was Buddhism born?",
-          "a": "In India (but you can move forward 5 spaces if you said Nepal)"
+          "a": "In India (but you can move forward 5 spaces if you said Nepal)",
+          "special": {
+            "a": "Nepal",
+            "move": 5
+          }
         },
         {
           "level": 6,
@@ -16369,7 +16383,11 @@
         {
           "level": 3,
           "q": "Can you break a raw egg lengthwise by squeezing it very hard between 2 fingers?",
-          "a": "No (10-space bonus if you try and succeed within the next 2 minutes)"
+          "a": "No (10-space bonus if you try and succeed within the next 2 minutes)",
+          "special": {
+            "a": "Egg broken within 2 minutes",
+            "move": 13
+          }
         },
         {
           "level": 4,
@@ -16527,7 +16545,8 @@
         {
           "level": 1,
           "q": "Do you think the weather isn't what it used to be?",
-          "a": "Move forward one space whether you answered yes or no. It'll give you another topic of conversation besides the weather!"
+          "a": "Move forward one space whether you answered yes or no. It'll give you another topic of conversation besides the weather!",
+          "always": 1
         },
         {
           "level": 2,
@@ -17255,7 +17274,8 @@
         {
           "level": 1,
           "q": "Was France Gall alluding to this period in her song Résiste?",
-          "a": "Probably not, but since we're nice, you still move forward one space if you said yes!"
+          "a": "Probably not, but since we're nice, you still move forward one space if you said yes!",
+          "always": 1
         },
         {
           "level": 2,
@@ -18156,7 +18176,11 @@
         {
           "level": 2,
           "q": "In which sea is it found: the Mediterranean Sea, the Caspian Sea, the Black Sea or the Red Sea?",
-          "a": "The Mediterranean Sea (if the team said \"the Tyrrhenian Sea\", it moves forward not 2 but 6 spaces)"
+          "a": "The Mediterranean Sea (if the team said \"the Tyrrhenian Sea\", it moves forward not 2 but 6 spaces)",
+          "special": {
+            "a": "The Tyrrhenian Sea",
+            "move": 6
+          }
         },
         {
           "level": 3,
@@ -18634,7 +18658,11 @@
         {
           "level": 8,
           "q": "Who wrote Swann's Way?",
-          "a": "Marcel Proust (you'll nicely move forward one space if you said Dave!)"
+          "a": "Marcel Proust (you'll nicely move forward one space if you said Dave!)",
+          "special": {
+            "a": "Dave",
+            "move": 1
+          }
         },
         {
           "level": 9,
@@ -19627,7 +19655,11 @@
         {
           "level": 5,
           "q": "What is Émile Zola's best-known social novel?",
-          "a": "Germinal (quickly move back one space if you said Les Misérables)"
+          "a": "Germinal (quickly move back one space if you said Les Misérables)",
+          "special": {
+            "a": "Les Misérables",
+            "move": -1
+          }
         },
         {
           "level": 6,
@@ -21388,7 +21420,8 @@
         {
           "level": 10,
           "q": "Name the 101 Dalmatians.",
-          "a": "For having attempted question 10, move forward 5 spaces"
+          "a": "For having attempted question 10, move forward 5 spaces",
+          "always": 5
         }
       ]
     },
@@ -21526,7 +21559,11 @@
         {
           "level": 4,
           "q": "Give the name of the character played by Pierce Brosnan, whom she shares scenes with in the film The World Is Not Enough.",
-          "a": "James Bond (bonus of 2 extra spaces if you answered \"Bond, James Bond\")"
+          "a": "James Bond (bonus of 2 extra spaces if you answered \"Bond, James Bond\")",
+          "special": {
+            "a": "Bond, James Bond",
+            "move": 6
+          }
         },
         {
           "level": 5,
@@ -21541,7 +21578,11 @@
         {
           "level": 7,
           "q": "Which director gave her a quality role in Braveheart (or Cœur vaillant in Quebec French)?",
-          "a": "Mel Gibson (bonus of 4 extra spaces if you answered \"Gibson, Mel Gibson\")"
+          "a": "Mel Gibson (bonus of 4 extra spaces if you answered \"Gibson, Mel Gibson\")",
+          "special": {
+            "a": "Gibson, Mel Gibson",
+            "move": 11
+          }
         },
         {
           "level": 8,
@@ -22559,7 +22600,8 @@
         {
           "level": 9,
           "q": "Which 2002 film has an inflatable doll as its heroine?",
-          "a": "Monique (move back one space for every adult film title you name!)"
+          "a": "Monique (move back one space for every adult film title you name!)",
+          "count": true
         },
         {
           "level": 10,
@@ -23328,7 +23370,11 @@
         {
           "level": 6,
           "q": "Which song begins with \"J'ai du succès dans mes affaires, j'ai du succès dans mes amours. Je change souvent de secrétaire\"?",
-          "a": "Le blues du businessman (the team moves back only one space if it suggests J'aurais voulu être un artiste)"
+          "a": "Le blues du businessman (the team moves back only one space if it suggests J'aurais voulu être un artiste)",
+          "special": {
+            "a": "J'aurais voulu être un artiste",
+            "move": -1
+          }
         },
         {
           "level": 7,
@@ -25812,7 +25858,8 @@
         {
           "level": 10,
           "q": "What is the exact theme of the International Day of February 14? If you get it, you win the game.",
-          "a": "Awareness of congenital heart defects"
+          "a": "Awareness of congenital heart defects",
+          "wins": true
         }
       ]
     },
@@ -26372,7 +26419,8 @@
         {
           "level": 10,
           "q": "Give the Japanese word for toothpick. If you get it, you win the game.",
-          "a": "Tsumayōji"
+          "a": "Tsumayōji",
+          "wins": true
         }
       ]
     },
@@ -27604,7 +27652,11 @@
         {
           "level": 10,
           "q": "Name 1 of the 2 books written by Bernard Lizot on this subject. Bonus of 14 squares if you find both.",
-          "a": "Plaques de cheminées armoriées de l'Eure (Armorial fireplace plates of the Eure) and Les Plaques de cheminées anciennes (Antique fireplace plates)"
+          "a": "Plaques de cheminées armoriées de l'Eure (Armorial fireplace plates of the Eure) and Les Plaques de cheminées anciennes (Antique fireplace plates)",
+          "special": {
+            "a": "Both books",
+            "move": 24
+          }
         }
       ]
     },
@@ -30249,7 +30301,12 @@
         {
           "level": null,
           "q": "Name as many jobs as you can that include the word “master”.\n48 seconds maximum\nYou move forward one square per correct answer.",
-          "a": "Foreman (contremaître)\nMaster dog handler, lifeguard, brewer, chocolatier, craftsman, composter, trainer, tapenade-maker, tailor, clerk, cook, glassmaker, valet, sailmaker, artisan\nMaster of ceremonies, of lectures, of school, of boarding school, of crew, of the hotel, of the house, of ballet, of fishing, of forges, of riding, of works, of workshop;\nMaster of waters and forests, of the game, of the cavalry, of accounts, of camp\nMaster of coasting\nIf the team mentions Maître Gims, it will not move forward at all and will draw a penalty card on its next turn.\nOther answers are subject to the approval of more than half of the players"
+          "a": "Foreman (contremaître)\nMaster dog handler, lifeguard, brewer, chocolatier, craftsman, composter, trainer, tapenade-maker, tailor, clerk, cook, glassmaker, valet, sailmaker, artisan\nMaster of ceremonies, of lectures, of school, of boarding school, of crew, of the hotel, of the house, of ballet, of fishing, of forges, of riding, of works, of workshop;\nMaster of waters and forests, of the game, of the cavalry, of accounts, of camp\nMaster of coasting\nIf the team mentions Maître Gims, it will not move forward at all and will draw a penalty card on its next turn.\nOther answers are subject to the approval of more than half of the players",
+          "special": {
+            "a": "Maître Gims",
+            "move": 0,
+            "malus": true
+          }
         }
       ]
     },
@@ -32031,7 +32088,11 @@
         {
           "level": null,
           "q": "When we talk about a Sino-American alliance, which country does the term \"Sino\" refer to?",
-          "a": "China\n(If you answer India, move back one space)"
+          "a": "China\n(If you answer India, move back one space)",
+          "special": {
+            "a": "India",
+            "move": -1
+          }
         }
       ]
     },

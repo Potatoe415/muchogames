@@ -26,7 +26,7 @@ function validTeam(team, i, last) {
 
 // How far a card played under a Superbe rule got (bonus.js).
 function validRun(run) {
-  return run == null || (Array.isArray(run.used) && run.used.length <= 10 && run.used.every((level) => isInt(level, 1, 10)) && isInt(run.won, -6, 100) && (run.lost == null || isInt(run.lost, 0, 20)) && ['quick', 'swapped', 'missed'].every((key) => typeof run[key] === 'boolean'));
+  return run == null || (Array.isArray(run.used) && run.used.length <= 10 && run.used.every((level) => isInt(level, 1, 10)) && isInt(run.won, -6, 100) && (run.lost == null || isInt(run.lost, 0, 40)) && (run.malus == null || typeof run.malus === 'boolean') && ['quick', 'swapped', 'missed'].every((key) => typeof run[key] === 'boolean'));
 }
 
 // cards null: the deck is not loaded yet, the card index is not checked.
@@ -43,6 +43,7 @@ function validCard(card, cards, last) {
     // A typed answer and its verdict.
     (card.typed == null || (typeof card.typed === 'string' && card.typed.length <= 120)) &&
     (card.right == null || typeof card.right === 'boolean') &&
+    (card.special == null || typeof card.special === 'boolean') &&
     validRun(card.run) &&
     // A card played under a Superbe or Malus card's rule: that card's index.
     (card.bonus == null || (isInt(card.bonus, 0, cards ? cards.length - 1 : Infinity) && (!cards || RULE_THEMES.includes(cards[card.bonus].theme))))

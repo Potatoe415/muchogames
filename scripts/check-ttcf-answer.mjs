@@ -339,6 +339,25 @@ for (const [move, id, ...answers] of [
   [-2, "hurry", [6, false]]
 ])
   assert.equal(play(id, ["back"], ...answers).move, move, `back: ${id}`);
+// What a question's own text adds (`effect`), alone and under a rule.
+const effect = (id, answer, extra, run = newRun()) =>
+  settle(RULES[id] ?? {}, run, {
+    note: 10,
+    points: 10,
+    ...answer,
+    effect: extra
+  });
+const hit = { right: true };
+const miss = { right: false };
+assert.equal(effect("", hit, { wins: true }).win, true);
+assert.equal(effect("", miss, { wins: true }).win, false);
+assert.equal(effect("double", hit, { wins: true }).win, true);
+assert.equal(effect("jackpot", hit, { always: 5 }).win, false);
+assert.equal(effect("", miss, { lost: 1 }).move, -1);
+assert.equal(effect("", miss, { malus: true }).redraw, "Malus");
+// A malus promised by a first question is still owed at the end of the card.
+const promised = effect("double", miss, { malus: true }).run;
+assert.equal(effect("double", hit, {}, promised).redraw, "Malus");
 assert.deepEqual(openLevels({}, newRun(), ["levels"]), [1, 2, 3, 8, 9, 10]);
 assert.deepEqual(openLevels(RULES.hot, newRun()), [8, 9, 10]);
 assert.deepEqual(openLevels(RULES.jackpot, newRun()), [10]);
@@ -372,7 +391,11 @@ for (const pack of [
       readFileSync(new URL(`ttcf_data_${pack}${lang}.json`, decks), "utf8")
     ).cards.map(({ theme, questions }) => [
       theme,
-      ...questions.map(({ level }) => String(level))
+      ...questions.map(({ level, special, always, wins, missMalus, count }) => {
+        if (special) assert.ok(special.a && Number.isInteger(special.move));
+        const { move, malus } = special ?? {};
+        return [level, move, malus, always, wins, missMalus, count].join();
+      })
     ])
   );
   for (const other of others)
