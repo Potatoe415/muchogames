@@ -785,7 +785,12 @@ function renderCard() {
   // Lettered choices are on the buttons, not twice on the card (the subtitle keeps them: the buttons have none).
   if (choice?.stem) setText($('ttcf-card-question'), choice.stem, sub?.q);
   // Several lines (lists, clue ladders): aligned left, the block still centred.
-  for (const id of ['ttcf-card-question', 'ttcf-card-asked', 'ttcf-card-answer']) $(id).classList.toggle('is-lines', $(id).textContent.includes('\n'));
+  // A list of names has room for more columns when the card is full (is-tight).
+  for (const id of ['ttcf-card-question', 'ttcf-card-asked', 'ttcf-card-answer']) {
+    const lines = $(id).textContent.split('\n');
+    $(id).classList.toggle('is-lines', lines.length > 1);
+    $(id).classList.toggle('is-names', lines.length > 8 && lines.every((line) => line.length <= 40));
+  }
   $('ttcf-show-answer-btn').textContent = t(typing ? 'giveUp' : 'showAnswer');
   // Not on a touch screen: its keyboard would cover the question.
   if (typing && !choice && turned && window.matchMedia('(pointer: fine)').matches) $('ttcf-answer-input').focus({ preventScroll: true });
@@ -831,7 +836,7 @@ function renderAnswerText(q, opening, sub) {
 // the whole card is in sight, then again in two columns. Past that, it scrolls.
 function fitCard() {
   const el = $('ttcf-card-modal').querySelector('.modal-content');
-  for (const [tight, min] of [[false, 55], [true, 40]]) {
+  for (const [tight, min] of [[false, 55], [true, 20]]) {
     el.classList.toggle('is-tight', tight);
     for (let fit = 100; fit >= min; fit -= 5) {
       el.style.setProperty('--fit', fit / 100);

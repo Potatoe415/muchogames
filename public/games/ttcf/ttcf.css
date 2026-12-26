@@ -2112,12 +2112,17 @@ html.tv :focus {
   }
 
   .card-sub {
-    font-size: max(0.6rem, 0.65em);
+    /* The floor gives way too on the few cards that shrink below 0.4. */
+    font-size: max(min(0.6rem, var(--fit, 1) * 1.5rem), 0.65em);
   }
 
   /* Still too tall at the smallest size (a list of 15 answers): two columns. */
   .is-tight .card-text:is(:not(.card-asked), :has(.card-sub)) {
     columns: 2;
+  }
+
+  .is-tight .card-text.is-names {
+    columns: 4;
   }
 
   .is-tight .answer-label {
