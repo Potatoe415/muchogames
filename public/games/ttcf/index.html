@@ -144,6 +144,9 @@
         <button type="button" id="drawCardBtn" class="btn primary" data-id="ttcf-draw-card-btn" data-tv-focus data-i18n="draw">Tirer une carte</button>
         <button type="button" class="btn primary" data-id="ttcf-spin-btn" data-tv-focus data-i18n="spin" hidden>Lancer la roue</button>
       </div>
+
+      <!-- Whose turn it is, in large, for a moment. -->
+      <div class="turn-call" data-id="ttcf-turn-call" role="status" hidden></div>
     </section>
 
     <!-- Card Modal -->
@@ -232,7 +235,7 @@
         </div>
       </div>
       <!-- Under the card, so it does not turn with it. -->
-      <div class="timer-bar" data-id="ttcf-timer" hidden><div id="timerFill" class="timer-fill"></div></div>
+      <div class="timer-bar" data-id="ttcf-timer" hidden><div id="timerFill" class="timer-fill"></div><span class="timer-note" data-id="ttcf-timer-note" role="status" hidden></span></div>
       <!-- Bottom of the screen: the other two languages, to read the card in one of them. -->
       <div class="card-lang" role="group" aria-label="Langue" data-i18n-aria="language" data-id="ttcf-card-lang">
         <button class="card-lang-btn" data-lang="fr" data-id="ttcf-card-lang-fr" type="button" aria-label="Français"><img src="./assets/flags/fr.svg" alt="" draggable="false" /></button>
@@ -244,14 +247,23 @@
     <!-- Win Screen -->
     <section id="winScreen" class="screen" data-id="ttcf-win-screen" data-tv-screen hidden>
       <div class="setup-card win-card">
-        <div class="win-hero" aria-hidden="true">
-          <img class="win-medallion" src="./assets/medallions/gagner.webp" alt="" draggable="false" />
-          <img class="win-token" data-id="ttcf-winner-token" src="./assets/token-red.webp" alt="" draggable="false" />
+        <div class="win-main">
+          <div class="win-hero" aria-hidden="true">
+            <img class="win-medallion" src="./assets/medallions/gagner.webp" alt="" draggable="false" />
+            <img class="win-token" data-id="ttcf-winner-token" src="./assets/token-red.webp" alt="" draggable="false" />
+          </div>
+          <h2 id="winnerName" data-id="ttcf-winner-name"></h2>
+          <p data-i18n="won">A remporté la partie !</p>
         </div>
-        <h2 id="winnerName" data-id="ttcf-winner-name"></h2>
-        <p data-i18n="won">A remporté la partie !</p>
-        <button type="button" id="restartBtn" class="btn primary" data-id="ttcf-restart-btn" data-tv-focus data-i18n="newGame">Nouvelle partie</button>
-        <button type="button" id="menuBtn" class="btn secondary" data-id="ttcf-menu-button" data-tv-back data-i18n="menu">Menu du jeu</button>
+        <!-- Made by ttcf.js: every team's place, then the titles won. -->
+        <div class="win-results">
+          <ol class="win-ranking" data-id="ttcf-win-ranking" aria-label="Classement" data-i18n-aria="ranking"></ol>
+          <ul class="win-titles" data-id="ttcf-win-titles"></ul>
+        </div>
+        <div class="win-actions">
+          <button type="button" id="restartBtn" class="btn primary" data-id="ttcf-restart-btn" data-tv-focus data-i18n="newGame">Nouvelle partie</button>
+          <button type="button" id="menuBtn" class="btn secondary" data-id="ttcf-menu-button" data-tv-back data-i18n="menu">Menu du jeu</button>
+        </div>
       </div>
     </section>
   </main>

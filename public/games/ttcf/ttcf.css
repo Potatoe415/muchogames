@@ -1030,15 +1030,6 @@ html.tv :focus {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
   }
 
-  /* Win: the medallion left, the name and buttons right. */
-  .win-card > .win-hero {
-    grid-row: 1 / span 4;
-  }
-
-  .win-card > :not(.win-hero) {
-    grid-column: 2;
-  }
-
   .setup-title {
     font-size: 1.3rem;
   }
@@ -1079,16 +1070,16 @@ html.tv :focus {
   }
 
   .win-hero {
-    height: 6rem;
+    height: 4.2rem;
   }
 
   .win-medallion {
-    height: 5.5rem;
-    width: 5.5rem;
+    height: 4rem;
+    width: 4rem;
   }
 
   .win-token {
-    height: 4rem;
+    height: 3rem;
   }
 
   .turn-avatar {
@@ -1664,6 +1655,81 @@ html.tv :focus {
 
 /* A "less than 10 s" rule: gold while the answer still counts as fast. */
 .timer-fill.is-quick { background: #f2b70c; }
+/* While the question is read aloud, the timer waits. */
+.timer-fill.is-reading { background: var(--leaf); opacity: 0.45; }
+
+/* What the timer says (reading, time over), over its bar: no room taken from the card. */
+.timer-bar {
+  position: relative;
+}
+
+.timer-bar:has(.timer-note:not([hidden])) {
+  overflow: visible;
+}
+
+.timer-note {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.1rem 0.9rem;
+  border: 2px solid var(--leaf-dark);
+  border-radius: 999px;
+  background: var(--leaf);
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: bold;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.timer-note.is-over {
+  border-color: #8e2b27;
+  background: #c0403c;
+  font-size: 1.1rem;
+}
+
+/* Whose turn it is, in large over the board; an open card covers it. */
+.turn-call {
+  position: fixed;
+  inset: 0;
+  z-index: 800;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: rgba(40, 60, 25, 0.55);
+  pointer-events: none;
+  animation: ttcf-call 1.4s ease both;
+}
+
+.turn-call-token {
+  width: 8rem;
+  height: 8rem;
+  object-fit: contain;
+}
+
+.turn-call span {
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 0.4rem 1.6rem;
+  border: 3px solid var(--wood-dark);
+  border-radius: 1.6rem;
+  background: var(--wood);
+  color: var(--paper);
+  font-size: 2.2rem;
+  font-weight: bold;
+  line-height: 1.25;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+@keyframes ttcf-call {
+  0%, 100% { opacity: 0; }
+  12%, 80% { opacity: 1; }
+}
 
 /* Answer side: ↺ top left turns the card back to its question (and again). */
 .card-flip {
@@ -2219,5 +2285,178 @@ html.tv :focus {
   .answer-form,
   .answer-choice {
     margin-bottom: 0.4rem;
+  }
+}
+
+/* --- Win screen: the winner, every team's place, the titles. Landscape: the
+   winner and the buttons on the left, the results on the right. --- */
+.win-main,
+.win-actions,
+.win-results {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.win-ranking,
+.win-titles {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  text-align: left;
+}
+
+.win-titles:empty {
+  display: none;
+}
+
+/* Rank, acorn, name and place; what it is for in small under the name. */
+.win-row,
+.win-title {
+  display: grid;
+  grid-template-columns: 1.4rem auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: 0.5rem;
+  line-height: 1.25;
+}
+
+.win-row {
+  padding: 0.15rem 0.6rem;
+  border-radius: 10px;
+}
+
+.win-row.is-winner {
+  background: color-mix(in srgb, var(--theme-gagner) 45%, transparent);
+  font-weight: bold;
+}
+
+.win-title {
+  grid-template-columns: auto minmax(0, 1fr);
+  padding: 0.25rem 0.6rem;
+  border: 2px dashed var(--paper-edge);
+  border-radius: 10px;
+}
+
+.win-title strong {
+  color: var(--ink-superbe);
+}
+
+.win-rank,
+.win-row-token {
+  grid-row: 1 / span 2;
+}
+
+.win-row-token {
+  width: 2.2rem;
+  height: 2.2rem;
+  object-fit: contain;
+}
+
+.win-row-name,
+.win-row-why {
+  overflow-wrap: anywhere;
+}
+
+.win-row .win-row-why {
+  grid-column: 3 / -1;
+}
+
+.win-row-why {
+  color: var(--wood);
+  font-size: 0.8rem;
+  font-weight: normal;
+}
+
+@media (orientation: landscape) {
+  .setup-card.win-card {
+    display: grid;
+    grid-template: "main results" 1fr "actions results" auto / minmax(0, 2fr) minmax(0, 3fr);
+    width: min(100%, 52em);
+    gap: 0.6rem 1.25rem;
+  }
+
+  .win-card > .win-main {
+    grid-area: main;
+    align-self: end;
+  }
+
+  .win-card > .win-actions {
+    grid-area: actions;
+  }
+
+  .win-card > .win-results {
+    grid-area: results;
+    align-self: center;
+  }
+}
+
+/* Short screens: one line per team; what does not fit scrolls beside the winner
+   and the buttons, which stay in sight. */
+@media (orientation: landscape) and (max-height: 600px) {
+  .setup-card.win-card {
+    grid-template-rows: minmax(0, 1fr) auto;
+    overflow: hidden;
+  }
+
+  .win-card > .win-main {
+    gap: 0.2rem;
+  }
+
+  .win-card > .win-results {
+    max-height: 100%;
+    min-height: 0;
+    overflow-y: auto;
+  }
+
+  .win-row {
+    padding-block: 0.05rem;
+    grid-template-columns: 1.2rem auto minmax(0, 1fr) auto auto;
+  }
+
+  .win-row > :is(.win-rank, .win-row-token) {
+    grid-row: 1;
+  }
+
+  .win-row .win-row-why {
+    grid-area: 1 / 4;
+  }
+
+  .win-row-pos {
+    grid-area: 1 / 5;
+  }
+
+  .win-row-name {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .win-row-token {
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+
+  .win-title {
+    padding-block: 0;
+  }
+
+  .win-results,
+  .win-ranking,
+  .win-titles {
+    gap: 0.1rem;
+  }
+}
+
+/* Landscape phones: the name keeps the room of the right answers, a smaller medallion. */
+@media (orientation: landscape) and (max-height: 500px) {
+  .win-row .win-row-why {
+    display: none;
+  }
+
+  #winnerName {
+    margin: 0;
+    font-size: 1.4rem;
   }
 }

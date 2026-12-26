@@ -41,6 +41,9 @@ const SOUNDS = {
   right: () => [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568].forEach((freq, i) => tone(freq, 0.7, 0.2, i * 0.045, 'triangle')),
   // The same harp, three notes down.
   wrong: () => [392, 311, 262].forEach((freq, i) => tone(freq, 0.35, 0.3, i * 0.08, 'triangle')),
+  // The last seconds of the timer (left: how many), tick then tock; then its gong.
+  tick: (left) => tone(left % 2 ? 1175 : 880, 0.08, 0.35, 0, 'triangle'),
+  gong: () => [110, 220, 277, 415].forEach((freq, i) => tone(freq, 1.6 - i * 0.3, 0.4 / (i + 1))),
   win: () => {
     // Alone: it cuts the right answer's sound that led to it.
     openOutput();

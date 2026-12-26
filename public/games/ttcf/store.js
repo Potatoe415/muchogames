@@ -7,6 +7,7 @@ const SAVE_KEY = 'muchogames_ttcf_save';
 const MODE_KEY = 'muchogames_ttcf_mode';
 const SOUND_KEY = 'muchogames_ttcf_sound';
 const SUBTITLES_KEY = 'muchogames_ttcf_subtitles';
+const TEAMS_KEY = 'muchogames_ttcf_teams';
 const VERSION = 1;
 const MODES = ['board', 'wheel'];
 const STEPS = ['bonus', 'eval', 'question', 'answer'];
@@ -20,8 +21,15 @@ function validPenalties({ owed, curses, wins, out }) {
   return (owed == null || RULE_THEMES.includes(owed)) && (curses == null || (Array.isArray(curses) && curses.every((curse) => CURSES.includes(curse)))) && (wins == null || isInt(wins, 0, CURSED_WINS)) && (out == null || typeof out === 'boolean');
 }
 
+// The team's record for the win screen (stats.js).
+function validStats(stats) {
+  if (stats == null) return true;
+  const counts = [stats.asked, stats.right, stats.rated, stats.sum, ...Object.values(stats.themes ?? {})];
+  return Boolean(stats.themes) && counts.every((n) => isInt(n, 0, Infinity)) && (stats.flop == null || (isInt(stats.flop.note, 1, 10) && isInt(stats.flop.index, 0, Infinity)));
+}
+
 function validTeam(team, i, last) {
-  return team?.id === i && typeof team.name === 'string' && team.name.length <= 40 && isInt(team.pos, 0, last) && (team.level == null || typeof team.level === 'string') && validPenalties(team);
+  return team?.id === i && typeof team.name === 'string' && team.name.length <= 40 && isInt(team.pos, 0, last) && (team.level == null || typeof team.level === 'string') && validPenalties(team) && validStats(team.stats);
 }
 
 // How far a card played under a Superbe rule got (bonus.js).
@@ -39,6 +47,7 @@ function validCard(card, cards, last) {
     (card.note === null || isInt(card.note, 1, 10)) &&
     typeof card.opening === 'boolean' &&
     isInt(card.timeLeft, 0, 30) &&
+    (card.reading == null || isInt(card.reading, 0, 30)) &&
     isInt(card.move, -last, last) &&
     // A typed answer and its verdict.
     (card.typed == null || (typeof card.typed === 'string' && card.typed.length <= 120)) &&
@@ -144,6 +153,27 @@ export function storeMuted(muted) {
     localStorage.setItem(SOUND_KEY, muted ? 'off' : 'on');
   } catch {
     // Storage unavailable: the choice lasts for this visit.
+  }
+}
+
+// The dashboard's teams: how many, their names and levels ('' / null: not set).
+export function readTeams() {
+  try {
+    const { count, names, levels } = JSON.parse(localStorage.getItem(TEAMS_KEY));
+    if (!isInt(count, 1, MAX_TEAMS) || !Array.isArray(names) || !Array.isArray(levels)) return null;
+    const texts = (list) => list.slice(0, MAX_TEAMS).map((text) => (typeof text === 'string' ? text.slice(0, 40) : undefined));
+    return { count, names: texts(names), levels: texts(levels) };
+  } catch {
+    // Nothing saved, unreadable, or storage unavailable.
+    return null;
+  }
+}
+
+export function storeTeams({ count, names, levels }) {
+  try {
+    localStorage.setItem(TEAMS_KEY, JSON.stringify({ count, names, levels }));
+  } catch {
+    // Storage unavailable: the teams last for this visit.
   }
 }
 

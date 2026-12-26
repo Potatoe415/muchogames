@@ -11,6 +11,7 @@ import {
   settle
 } from "../public/games/ttcf/bonus.js";
 import { cardChoices, recallQuestion } from "../public/games/ttcf/choices.js";
+import { ranking, record, titles } from "../public/games/ttcf/stats.js";
 import { previousTurn, snapshot } from "../public/games/ttcf/store.js";
 
 const RIGHT = [
@@ -375,6 +376,50 @@ assert.deepEqual(previousTurn(match), {
   turn: null,
   undo: null
 });
+
+// Win screen: what a team did, the ranking (ties, eliminated last) and the titles.
+const answers = (...list) =>
+  list.reduce(
+    (stats, [theme, note, right, index]) =>
+      record(stats, { theme, note, right, index }),
+    null
+  );
+const teams = [
+  {
+    id: 0,
+    pos: 12,
+    stats: answers(["Mature", 9, false, 7], ["Mature", 5, true, 8])
+  },
+  { id: 1, pos: 30, out: true },
+  {
+    id: 2,
+    pos: 12,
+    stats: answers(["Plaisir", 2, true, 1], ["Plaisir", 4, true, 2])
+  },
+  { id: 3, pos: 10, stats: answers(["Scolaire", null, false, 3]) }
+];
+assert.deepEqual(
+  ranking(teams, 3).map(({ team, rank }) => [team.id, rank]),
+  [
+    [3, 1],
+    [0, 2],
+    [2, 2],
+    [1, 4]
+  ]
+);
+const won = titles(teams, ["Mature", "Plaisir", "Scolaire"]);
+assert.deepEqual(
+  won.map(({ id, team, score }) => [id, team.id, score]),
+  [
+    ["bold", 0, 7],
+    ["expert", 2, 2],
+    ["flop", 0, 9]
+  ]
+);
+assert.equal(won[1].theme, "Plaisir");
+assert.equal(won[2].index, 7);
+assert.deepEqual(titles([teams[0]], ["Mature"]), []);
+assert.deepEqual(titles([teams[1], teams[3]], ["Mature"]), []);
 
 // Subtitles and the card's flags read the same index in another language's deck.
 for (const pack of [

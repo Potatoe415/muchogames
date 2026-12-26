@@ -8,13 +8,19 @@ import { CURSED_BACK, CURSED_WINS, QUICK_SECONDS, RULES, SETBACK, newRun, openLe
 import { cardChoices, recallQuestion } from './choices.js';
 import { COPY, LANGS, THEME_LABELS, translate } from './i18n.js';
 import { bindKeyboard } from './keyboard.js';
-import { clearMatch, hasMatch, loadMatch, previousTurn, readMode, readMuted, readSubtitles, snapshot, storeMatch, storeMode, storeMuted, storeSubtitles } from './store.js';
+import { ranking, record, titles } from './stats.js';
+import { clearMatch, hasMatch, loadMatch, previousTurn, readMode, readMuted, readSubtitles, readTeams, snapshot, storeMatch, storeMode, storeMuted, storeSubtitles, storeTeams } from './store.js';
 import { createWheel } from './wheel.js';
 
 const GAME_ID = 'ttcf';
 const LANG_KEY = 'bergamots-lang';
 const MAX_TEAMS = 8;
 const TIMER_SECONDS = 30;
+// The timer waits while the question is read aloud: about 15 characters a second.
+const READ_SPEED = 15;
+const READ_SECONDS = { min: 3, max: 20 };
+// The last seconds of the timer are heard.
+const TICK_SECONDS = 5;
 // Typed answers: a miss shows the right answer this long, then the turn passes.
 const PASS_SECONDS = 6;
 // The card stays open this long for the sound of its verdict (audio.js).
@@ -77,6 +83,8 @@ const page = {
   levels: [],
   count: 2,
   match: null,
+  // { teams, winner } of the match just won, for the win screen.
+  results: null,
   timer: null,
   // { id, pos, to, stop() }: the token on its way; page.match already holds
   // the arrival (saved), this is display only.
@@ -117,6 +125,7 @@ async function setLanguage(lang) {
   if (page.lang !== lang) return;
   if (!$('ttcf-board-screen').hidden && page.match) renderMatch();
   else renderDashboard();
+  if (page.results) renderResults();
 }
 
 function applyLanguage() {
@@ -199,6 +208,15 @@ function setText(el, text, subtitle) {
 
 // --- Game Dashboard -------------------------------------------------------
 
+// The teams of the last visit come back on the dashboard.
+function restoreTeams() {
+  const saved = readTeams();
+  if (!saved) return;
+  page.count = saved.count;
+  page.names = saved.names;
+  page.levels = saved.levels.map((id) => (LEVELS.some((level) => level.id === id) ? id : undefined));
+}
+
 function renderTeamInputs() {
   const list = $('ttcf-teams-list');
   list.replaceChildren(
@@ -212,7 +230,10 @@ function renderTeamInputs() {
       input.placeholder = t('teamN', { n: i + 1 });
       input.setAttribute('aria-label', t('teamName', { n: i + 1 }));
       input.value = page.names[i] ?? '';
-      input.addEventListener('input', () => (page.names[i] = input.value));
+      input.addEventListener('input', () => {
+        page.names[i] = input.value;
+        storeTeams(page);
+      });
       input.addEventListener('keydown', leaveInputWithArrows);
       row.append(picture(TOKEN_ART[i], 'team-avatar'), input, levelSelect(i));
       return row;
@@ -231,7 +252,10 @@ function levelSelect(i) {
   select.setAttribute('aria-label', t('teamLevel', { n: i + 1 }));
   select.append(...LEVELS.map(({ id, icon, label }) => new Option(`${icon} ${t(label)}`, id)));
   select.value = page.levels[i] ?? LEVELS[0].id;
-  select.addEventListener('change', () => (page.levels[i] = select.value));
+  select.addEventListener('change', () => {
+    page.levels[i] = select.value;
+    storeTeams(page);
+  });
   return select;
 }
 
@@ -319,6 +343,8 @@ function renderDashboard() {
 function showScreen(name) {
   stopTimer();
   stopWalk(false);
+  $('ttcf-turn-call').hidden = true;
+  if (name !== 'win') page.results = null;
   $('ttcf-setup-screen').hidden = name !== 'dashboard';
   $('ttcf-board-screen').hidden = name !== 'board';
   $('ttcf-win-screen').hidden = name !== 'win';
@@ -401,6 +427,21 @@ function renderTurnBanner() {
     icon.dataset.id = `${id}-malus`;
     $(id).append(icon);
   }
+}
+
+// The next team's turn, in large over the board for a moment (it takes no press;
+// a card drawn meanwhile covers it). Alone, there is nobody to call.
+function callTurn() {
+  if (!page.match || page.match.teams.length === 1) return;
+  const team = playingTeam();
+  const call = $('ttcf-turn-call');
+  const label = document.createElement('span');
+  label.textContent = t('turnCall', { name: team.name });
+  call.replaceChildren(picture(TOKEN_ART[team.id], 'turn-call-token'), label);
+  // Hidden then measured: the animation starts over when a call is still on.
+  call.hidden = true;
+  void call.offsetWidth;
+  call.hidden = false;
 }
 
 function renderMatch() {
@@ -575,14 +616,15 @@ function drawCard(theme = turnTheme(spaceTheme(playingTeam().pos)), opening = fa
   // Some rules set the questions: no rating.
   const { order, together } = ruleOf({ bonus });
   const step = isRule ? 'bonus' : direct || order || together ? 'question' : 'eval';
-  page.match.card = { index, theme, step, note: order?.[0] ?? null, opening, timeLeft: timeFor({ bonus }), move: 0, bonus, run: null, typed: null, right: null, special: false };
+  page.match.card = { index, theme, step, note: order?.[0] ?? null, opening, timeLeft: timeFor({ bonus }), reading: 0, move: 0, bonus, run: null, typed: null, right: null, special: false };
   page.peek = false;
   $('ttcf-answer-input').value = '';
+  $('ttcf-turn-call').hidden = true;
   save();
   renderTurnBanner();
   renderCard();
   // The Débuter card has no 30 s timer.
-  if (step === 'question' && !opening) startTimer();
+  if (step === 'question' && !opening) startQuestion();
 }
 
 // A rule card names its theme (`imposed`, set in every language's deck), a few
@@ -1055,14 +1097,22 @@ function selectNote(note) {
   Object.assign(card, { note, step: 'question', timeLeft: timeFor(card) });
   save();
   renderCard();
-  startTimer();
+  startQuestion();
 }
 
 // Under a "less than 10 s" rule, still in time.
 const isQuick = (card) => Boolean(ruleOf(card).quick) && card.timeLeft > TIMER_SECONDS - QUICK_SECONDS;
 
 function paintTimer(card) {
-  document.getElementById('timerFill').classList.toggle('is-quick', card.step === 'question' && isQuick(card));
+  const asked = card.step === 'question';
+  const note = $('ttcf-timer-note');
+  const text = asked && card.reading ? t('timeReading') : asked && !card.timeLeft ? t('timeOver') : '';
+  // Said once by a screen reader, not every second.
+  if (note.textContent !== text) note.textContent = text;
+  note.hidden = !text;
+  note.classList.toggle('is-over', !card.reading);
+  document.getElementById('timerFill').classList.toggle('is-reading', asked && card.reading > 0);
+  document.getElementById('timerFill').classList.toggle('is-quick', asked && isQuick(card));
   const total = card.right === false ? PASS_SECONDS : timeFor(card);
   document.getElementById('timerFill').style.width = card.opening ? '100%' : `${Math.min(1, card.timeLeft / total) * 100}%`;
 }
@@ -1071,15 +1121,27 @@ function paintTimer(card) {
 // card, until the turn ends (not on Débuter, nor on a Superbe rule or a rating).
 const timed = (card) => Boolean(card && !card.opening && (card.step === 'question' || card.step === 'answer'));
 
+// A question just shown: time to read it, then its timer.
+function startQuestion() {
+  const card = page.match.card;
+  const { length } = cardQuestion(card)?.q ?? '';
+  card.reading = Math.min(READ_SECONDS.max, Math.max(READ_SECONDS.min, Math.ceil(length / READ_SPEED)));
+  paintTimer(card);
+  startTimer();
+}
+
 function startTimer() {
   stopTimer();
   page.timer = setInterval(() => {
     const card = page.match?.card;
     if (!timed(card) || card.timeLeft <= 0) return stopTimer();
-    card.timeLeft--;
+    if (card.reading) card.reading--;
+    else card.timeLeft--;
     paintTimer(card);
     if (card.right === false && card.timeLeft === 0) return finishQuestion(false);
     if (card.timeLeft === 0 && ruleOf(card).seconds && canType(card)) return timeUp(card);
+    // Silent once the answer shows: the bar goes on, nobody is searching any more.
+    if (card.step === 'question' && !card.reading && card.timeLeft <= TICK_SECONDS) play(card.timeLeft ? 'tick' : 'gong', card.timeLeft);
     save();
   }, 1000);
 }
@@ -1134,7 +1196,7 @@ function nextQuestion(card, run) {
   $('ttcf-answer-input').value = '';
   save();
   renderCard();
-  if (order) startTimer();
+  if (order) startQuestion();
 }
 
 function showAnswer() {
@@ -1143,6 +1205,7 @@ function showAnswer() {
   if (!card || card.step !== 'question') return;
   if (isQuick(card)) card.run = { ...runOf(card), quick: true };
   card.step = 'answer';
+  card.reading = 0;
   save();
   turnCard(renderCard);
 }
@@ -1212,6 +1275,11 @@ function finishQuestion(right) {
 
 function settleQuestion(card, right) {
   const result = outcome(card, right);
+  if (!card.opening) {
+    const team = playingTeam();
+    // Under a Superbe or malus rule the level is not a free choice.
+    team.stats = record(team.stats, { right, theme: page.cards[card.index].theme, note: card.bonus == null ? card.note : null, index: card.index });
+  }
   if (result.run) return nextQuestion(card, result.run);
   endTurn(result.move, result);
 }
@@ -1257,11 +1325,15 @@ function endTurn(moveBy, { others = 0, gives = null, redraw = null, out = false,
         renderMatch();
       },
       onStep: (n) => play('move', n),
-      onEnd: () => stopWalk(true)
+      onEnd: () => {
+        stopWalk(true);
+        callTurn();
+      }
     });
     return;
   }
   renderMatch();
+  callTurn();
 }
 
 // Options: the previous team plays again from where it was; its card, and the one
@@ -1288,17 +1360,64 @@ function stopWalk(render) {
 // A party game with several teams on one device: "started" only, no won
 // or lost (docs/PLATFORM_RULES.md section 4.4).
 function winMatch(team) {
-  const names = page.match.teams.map((t) => t.name);
-  page.levels = page.match.teams.map((t) => t.level);
+  const { teams } = page.match;
+  // A team without a name of its own leaves its field empty.
+  page.names = teams.map(({ name }, i) => (name === t('teamN', { n: i + 1 }) ? '' : name));
+  page.levels = teams.map(({ level }) => level);
+  page.count = teams.length;
+  storeTeams(page);
   page.match = null;
   clearMatch();
   window.MuchogamesMatch.finish();
-  page.names = names;
-  page.count = names.length;
   $('ttcf-winner-name').textContent = team.name;
   $('ttcf-winner-token').src = TOKEN_ART[team.id];
+  page.results = { teams, winner: team.id };
   showScreen('win');
+  renderResults();
+  renderTeamInputs();
   play('win');
+}
+
+// Win screen: every team's place, then the titles won along the match.
+function renderResults() {
+  const { teams, winner } = page.results;
+  const el = (tag, className, text = '') => {
+    const node = document.createElement(tag);
+    node.className = className;
+    node.textContent = text;
+    return node;
+  };
+  $('ttcf-win-ranking').replaceChildren(
+    ...ranking(teams, winner).map(({ team, rank }) => {
+      const row = el('li', 'win-row');
+      row.dataset.id = `ttcf-win-team-${team.id + 1}`;
+      row.classList.toggle('is-winner', team.id === winner);
+      const { right = 0, asked = 0 } = team.stats ?? {};
+      row.append(
+        el('span', 'win-rank', rank),
+        picture(TOKEN_ART[team.id], 'win-row-token'),
+        el('span', 'win-row-name', team.name),
+        el('span', 'win-row-pos', team.out ? t('eliminated') : `${team.pos}/${LAST}`),
+        el('span', 'win-row-why', t('rightCount', { n: right, total: asked }))
+      );
+      return row;
+    })
+  );
+  const labels = THEME_LABELS[page.lang];
+  const texts = {
+    bold: ({ team, score }) => [t('titleBold'), t('titleBoldWhy', { name: team.name, n: score.toLocaleString(page.lang, { maximumFractionDigits: 1 }) })],
+    expert: ({ team, theme, score }) => [t('titleExpert', { theme: labels[theme] }), t('titleExpertWhy', { name: team.name, n: score })],
+    flop: ({ team, index, score }) => [t('titleFlop'), t('titleFlopWhy', { name: team.name, n: score, subject: page.cards[index]?.subject ?? '' })]
+  };
+  $('ttcf-win-titles').replaceChildren(
+    ...titles(teams, THEMES).map((title) => {
+      const [name, why] = texts[title.id](title);
+      const item = el('li', 'win-title');
+      item.dataset.id = `ttcf-win-title-${title.id}`;
+      item.append(picture(TOKEN_ART[title.team.id], 'win-row-token'), el('strong', '', name), el('span', 'win-row-why', why));
+      return item;
+    })
+  );
 }
 
 // --- Wiring ---------------------------------------------------------------
@@ -1343,11 +1462,13 @@ function bindControls() {
   const actions = {
     'ttcf-add-team-btn': () => {
       page.count = Math.min(MAX_TEAMS, page.count + 1);
+      storeTeams(page);
       renderTeamInputs();
       $(`ttcf-team-name-${page.count}`)?.focus();
     },
     'ttcf-remove-team-btn': () => {
       page.count = Math.max(1, page.count - 1);
+      storeTeams(page);
       renderTeamInputs();
     },
     'ttcf-start-btn': () => startMatch(teamNames()),
@@ -1395,6 +1516,7 @@ function bindControls() {
   $('ttcf-typing-check').addEventListener('change', (event) => {
     page.typing = event.target.checked;
   });
+  $('ttcf-turn-call').addEventListener('animationend', (event) => (event.currentTarget.hidden = true));
   $('ttcf-answer-form').addEventListener('submit', submitAnswer);
   $('ttcf-answer-input').addEventListener('keydown', leaveInputWithArrows);
   Object.entries(actions).forEach(([id, fn]) => $(id).addEventListener('click', fn));
@@ -1435,6 +1557,7 @@ async function loadCards(lang) {
 
 async function init() {
   window.GameHeader?.initOptionsPanel(document.getElementById('settingsButton'), document.getElementById('settingsPanel'));
+  restoreTeams();
   bindControls();
   bindKeyboard(() => page.turning);
   bindLangMenu();
