@@ -30,11 +30,11 @@ Open_Questions:
 - `finish({ score })` without `won` reaches no shared profile: should high-score games report their score (L2)?
 - Scrabble: French ODS 9 list is Larousse/FISF copyright and "Scrabble" a Mattel/Hasbro trademark. Keep, or switch.
 - TV Back key: Android TV browsers may navigate back instead of sending a key to the page; then Back leaves to the hub (the match stays saved).
-- SkiFree, Chip's Challenge and Space Cadet assets are copyrighted; Memory's licensed-character themes, the "Sorciers" back and TTCF's PAW Patrol and Harry Potter badges are AI art of licensed characters (no platform rule since 0061).
+- SkiFree, Chip's Challenge and Space Cadet assets are copyrighted; Memory's licensed-character themes, the "Sorciers" back and TTCF's PAW Patrol and Harry Potter badges and Piou's 16 kids characters are AI art of licensed characters (no platform rule since 0061).
 
 Blockers:
 - Tranquil step: production still runs the old Vercel project.
 
 Recent_Changes:
 - 2026-12-26 TTCF reading time, ticks and gong, turn call, remembered teams, ranking and titles: browser-tested at 1280x720, 960x540, 740x360, 375x812 (8 teams, Resume, replayed turn); tick and gong not listened to by the owner yet. Before that, TTCF rules check and fixes, browser-tested (`public/games/ttcf/NOTES.md`). `npm run check` stops at `format:check` on `public/data/ttcf/ttcf_french_only.json`, unformatted since 4c3b59c, not touched.
-- 2026-12-26 Piou kids level: 17 characters (Piou, 8 sorcerers and 8 puppies cut from the owner's sheets by `scripts/piou_slice.py`), slower, wide gaps, ground and top of the screen do not end the match, own best score (`public/games/piou/NOTES.md`, `scripts/check-piou.mjs`).
+- 2026-12-26 Piou kids level: 17 characters (Piou, 8 Harry Potter and 8 PAW Patrol cut from the owner's sheets by `scripts/piou_slice.py`), slower, wide gaps, ground and top of the screen do not end the match, own best score (`public/games/piou/NOTES.md`, `scripts/check-piou.mjs`).

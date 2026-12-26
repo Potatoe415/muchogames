@@ -6,22 +6,22 @@ const IMAGE_SIZE = 2.7; // side of an image, in radii of the character
 
 export const CHARACTERS = [
   { id: "piou", name: "Piou", draw: drawBird, picture: piouPicture },
-  sprite("lune", "Lune"),
-  sprite("ondin", "Ondin"),
-  sprite("braise", "Braise"),
-  sprite("sylve", "Sylve"),
-  sprite("rayon", "Rayon"),
-  sprite("hibou", "Hibou"),
-  sprite("petale", "Pétale"),
-  sprite("girolle", "Girolle"),
-  sprite("biscotte", "Biscotte"),
-  sprite("nouka", "Nouka"),
-  sprite("pepin", "Pépin"),
-  sprite("plume", "Plume"),
-  sprite("mistral", "Mistral"),
-  sprite("ombrelle", "Ombrelle"),
-  sprite("origami", "Origami"),
-  sprite("zephyr", "Zéphyr")
+  sprite("harry", "Harry"),
+  sprite("hermione", "Hermione"),
+  sprite("ron", "Ron"),
+  sprite("drago", "Drago"),
+  sprite("luna", "Luna"),
+  sprite("ginny", "Ginny"),
+  sprite("neville", "Neville"),
+  sprite("cedric", "Cédric"),
+  sprite("chase", "Chase"),
+  sprite("marcus", "Marcus"),
+  sprite("stella", "Stella"),
+  sprite("ruben", "Ruben"),
+  sprite("rocky", "Rocky"),
+  sprite("zuma", "Zuma"),
+  sprite("everest", "Everest"),
+  sprite("tracker", "Tracker")
 ];
 
 function piouPicture() {
