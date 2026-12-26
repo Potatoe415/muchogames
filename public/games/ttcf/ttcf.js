@@ -64,6 +64,8 @@ const page = {
   hideFr: false,
   // Dashboard option: the answers are typed and checked (a match keeps its own).
   typing: false,
+  // The card whose Superbe or Malus rule is unfolded.
+  ruleOpen: null,
   names: [],
   levels: [],
   count: 2,
@@ -540,23 +542,33 @@ function bonusStatus(card) {
   return run.missed ? t('bonusTryAgain') : '';
 }
 
-// On the card played under a rule: the rule stays in sight, and so do the team's own penalties.
+// On the card played under a rule: the rule shows on demand (ⓘ), closed again on
+// the next card; how far it got and the team's own penalties stay in sight.
 function renderBonusRule(card) {
   const curses = card.opening || card.step === 'bonus' ? [] : (playingTeam().curses ?? []);
   $('ttcf-curses').hidden = !curses.length;
   $('ttcf-curses').textContent = curses.map((curse) => t(`curse_${curse}`, { n: playingTeam().wins ?? 0, total: CURSED_WINS })).join(' · ');
   const rule = $('ttcf-bonus-rule');
-  rule.hidden = card.bonus == null;
+  const info = $('ttcf-rule-info');
+  const open = card.bonus != null && page.ruleOpen === card;
+  info.hidden = card.bonus == null;
+  info.setAttribute('aria-expanded', String(open));
+  rule.hidden = !open;
+  $('ttcf-bonus-status').textContent = card.bonus == null ? '' : bonusStatus(card);
   if (card.bonus == null) return;
   const bonus = page.cards[card.bonus];
-  rule.classList.toggle('is-malus', bonus.theme === 'Malus');
+  for (const el of [info, rule]) el.classList.toggle('is-malus', bonus.theme === 'Malus');
   const title = document.createElement('strong');
   title.textContent = t('bonusRule', { theme: THEME_LABELS[page.lang][bonus.theme], subject: bonus.subject });
-  const status = document.createElement('strong');
-  status.className = 'bonus-status';
-  status.dataset.id = 'ttcf-bonus-status';
-  status.textContent = bonusStatus(card);
-  rule.replaceChildren(title, document.createTextNode(` ${bonus.questions[0].a || ''}`), status);
+  rule.replaceChildren(title, document.createTextNode(` ${bonus.questions[0].a || ''}`));
+}
+
+function toggleRule() {
+  const card = page.match?.card;
+  if (!card) return;
+  page.ruleOpen = page.ruleOpen === card ? null : card;
+  renderBonusRule(card);
+  fitCard();
 }
 
 function cardQuestion(card) {
@@ -1107,6 +1119,7 @@ function bindControls() {
     'ttcf-card-close': cancelCard,
     'ttcf-card-flip': flipBack,
     'ttcf-skip-btn': skipCard,
+    'ttcf-rule-info': toggleRule,
     'ttcf-swap-btn': swapQuestion,
     'ttcf-fail-btn': () => finishQuestion(false),
     'ttcf-success-btn': () => finishQuestion(true),

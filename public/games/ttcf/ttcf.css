@@ -1497,7 +1497,7 @@ html.tv :focus {
 }
 
 /* Superbe card: its theme (set or free) and rule, then a button per theme
-   it allows; the card played under it keeps the rule in a pink box. */
+   it allows; the card played under it shows the rule in a pink box (ⓘ). */
 .bonus-theme {
   margin: 0 0 0.5rem;
   font-size: 1.3rem;
@@ -1557,8 +1557,65 @@ html.tv :focus {
   color: var(--ink-superbe);
 }
 
+/* ⓘ left of the subject, in the rule's colours. */
+.card-heading:has(> .rule-info:not([hidden])) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.4rem;
+  margin-bottom: 0.4rem;
+}
+
+.card-heading > .rule-info:not([hidden]) ~ .card-subject {
+  margin: 0;
+}
+
+.rule-info {
+  --rule: var(--theme-superbe);
+  --rule-ink: var(--ink-superbe);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: max(2.2rem, 5dvh);
+  height: max(2.2rem, 5dvh);
+  padding: 0;
+  border: 2px solid var(--rule-ink);
+  border-radius: 50%;
+  background: var(--rule);
+  color: var(--rule-ink);
+  cursor: pointer;
+}
+
+.rule-info.is-malus {
+  --rule: var(--theme-malus);
+  --rule-ink: var(--ink-malus);
+}
+
+.rule-info[aria-expanded="true"] {
+  background: var(--rule-ink);
+  color: #fff;
+}
+
+.rule-info[hidden] { display: none; }
+
+/* A finger-sized target around the small disc. */
+.rule-info::after {
+  content: "";
+  position: absolute;
+  inset: -0.35rem;
+}
+
+.rule-info svg {
+  width: 65%;
+  height: 65%;
+}
+
 .bonus-status {
-  display: block;
+  grid-column: 1 / -1;
+  margin: 0.2rem 0 0;
+  color: var(--theme-ink);
+  font-size: 0.9rem;
+  font-weight: bold;
 }
 
 .bonus-status:empty { display: none; }
@@ -1900,7 +1957,8 @@ html.tv :focus {
     font-size: calc(var(--fit, 1) * 1.8rem);
   }
 
-  .bonus-rule {
+  .bonus-rule,
+  .bonus-status {
     font-size: calc(var(--fit, 1) * 1.3rem);
   }
 
