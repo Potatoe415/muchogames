@@ -9,27 +9,48 @@
 export const HEIGHT = 100;
 export const GROUND = 88; // top of the ground strip
 export const BIRD_X = 16; // the bird never moves sideways (its centre)
-export const BIRD_R = 2.6;
 export const PIPE_W = 11.3;
-export const GAP = 21.8;
-const GRAVITY = 218; // units / s²
-const FLAP = -65; // vertical speed right after a flap
-const MAX_FALL = 65;
-const SPEED = 28; // pipes scroll, units / s
-const SPACING = 32; // distance between two pipes
-const MARGIN = 17.5; // a gap never comes closer than this to sky or ground
 export const CEILING = -10.4; // highest the top of the bird may be to flap
 const DYING = 0.9; // seconds of fall after a hit, before the end card
 
+// normal = the original's values above. kids = slower, floatier, wide gaps,
+// and the ground and the top of the screen just stop the character.
+export const LEVELS = {
+  normal: {
+    radius: 2.6, // collision circle
+    drawn: 2.6, // radius on screen
+    gap: 21.8,
+    gravity: 218, // units / s²
+    flap: -65, // vertical speed right after a flap
+    maxFall: 65,
+    speed: 28, // pipes scroll, units / s
+    spacing: 32, // distance between two pipes
+    margin: 17.5, // a gap never comes closer than this to sky or ground
+    softEdges: false
+  },
+  kids: {
+    radius: 3.2,
+    drawn: 4.4, // bigger than the circle: near misses are forgiven
+    gap: 38,
+    gravity: 110,
+    flap: -44,
+    maxFall: 36,
+    speed: 18,
+    spacing: 46,
+    margin: 14,
+    softEdges: true
+  }
+};
 
-export function randomGap(rng = Math.random) {
-  const low = MARGIN + GAP / 2;
-  const high = GROUND - MARGIN - GAP / 2;
+export function randomGap(rng, { margin, gap }) {
+  const low = margin + gap / 2;
+  const high = GROUND - margin - gap / 2;
   return low + rng() * (high - low);
 }
 
-export function newState(width) {
+export function newState(width, level) {
   return {
+    level, // key of LEVELS
     phase: "ready", // ready (frozen, waits for a flap) | play | over
     width,
     y: HEIGHT * 0.42,
@@ -44,41 +65,45 @@ export function newState(width) {
 
 const clamp = (v, low, high) => Math.max(low, Math.min(v, high));
 
-function circleHitsRect(x, y, x0, y0, x1, y1) {
+function circleHitsRect(x, y, r, x0, y0, x1, y1) {
   const dx = x - clamp(x, x0, x1);
   const dy = y - clamp(y, y0, y1);
-  return dx * dx + dy * dy < BIRD_R * BIRD_R;
+  return dx * dx + dy * dy < r * r;
 }
 
 // A pipe is two rectangles (above and below its gap).
-export function hitsPipe(x, y, pipe) {
+export function hitsPipe(x, y, pipe, { radius, gap }) {
   const right = pipe.x + PIPE_W;
-  const top = pipe.gap - GAP / 2;
-  const bottom = pipe.gap + GAP / 2;
+  const top = pipe.gap - gap / 2;
+  const bottom = pipe.gap + gap / 2;
   return (
-    circleHitsRect(x, y, pipe.x, -HEIGHT, right, top) ||
-    circleHitsRect(x, y, pipe.x, bottom, right, GROUND)
+    circleHitsRect(x, y, radius, pipe.x, -HEIGHT, right, top) ||
+    circleHitsRect(x, y, radius, pipe.x, bottom, right, GROUND)
   );
 }
 
 export function collides(state) {
-  if (state.y + BIRD_R >= GROUND) return true;
-  return state.pipes.some((pipe) => hitsPipe(BIRD_X, state.y, pipe));
+  const rules = LEVELS[state.level];
+  if (!rules.softEdges && state.y + rules.radius >= GROUND) return true;
+  return state.pipes.some((pipe) => hitsPipe(BIRD_X, state.y, pipe, rules));
 }
 
 class Engine {
-  constructor(width, saved, rng) {
+  constructor(width, level, saved, rng) {
     this.rng = rng;
     this.events = [];
-    this.state = saved ? { ...saved, width, phase: "ready" } : newState(width);
+    this.state = saved
+      ? { ...saved, width, phase: "ready" }
+      : newState(width, level);
+    this.rules = LEVELS[this.state.level];
   }
 
   flap() {
     const s = this.state;
     if (s.phase === "over") return;
     s.phase = "play";
-    if (s.y - BIRD_R <= CEILING) return;
-    s.vy = FLAP;
+    if (s.y - this.rules.radius <= CEILING) return;
+    s.vy = this.rules.flap;
     this.events.push("flap");
   }
 
@@ -93,14 +118,15 @@ class Engine {
 
   scroll(dt) {
     const s = this.state;
-    const step = SPEED * dt;
+    const step = this.rules.speed * dt;
     s.dist += step;
     s.nextIn -= step;
     s.pipes.forEach((pipe) => (pipe.x -= step));
     s.pipes = s.pipes.filter((pipe) => pipe.x + PIPE_W > -2);
     if (s.nextIn <= 0) {
-      s.pipes.push({ x: s.width + 2, gap: randomGap(this.rng), scored: false });
-      s.nextIn += SPACING;
+      const gap = randomGap(this.rng, this.rules);
+      s.pipes.push({ x: s.width + 2, gap, scored: false });
+      s.nextIn += this.rules.spacing;
     }
     s.pipes
       .filter((pipe) => !pipe.scored && pipe.x + PIPE_W < BIRD_X)
@@ -113,8 +139,13 @@ class Engine {
 
   fall(dt) {
     const s = this.state;
-    s.vy = Math.min(MAX_FALL, s.vy + GRAVITY * dt);
+    const { gravity, maxFall, radius, drawn, softEdges } = this.rules;
+    s.vy = Math.min(maxFall, s.vy + gravity * dt);
     s.y += s.vy * dt;
+    if (!softEdges) return;
+    const y = clamp(s.y, drawn, GROUND - radius);
+    if (y !== s.y) s.vy = 0;
+    s.y = y;
   }
 
   tick(dt) {
@@ -135,7 +166,7 @@ class Engine {
     if (s.dying >= DYING) return;
     s.dying += dt;
     this.fall(dt);
-    s.y = Math.min(s.y, GROUND - BIRD_R);
+    s.y = Math.min(s.y, GROUND - this.rules.radius);
     if (s.dying >= DYING) this.events.push("end");
   }
 
@@ -150,5 +181,9 @@ class Engine {
   }
 }
 
-export const createEngine = ({ width, saved = null, rng = Math.random }) =>
-  new Engine(width, saved, rng);
+export const createEngine = ({
+  width,
+  level = "normal",
+  saved = null,
+  rng = Math.random
+}) => new Engine(width, level, saved, rng);

@@ -1,6 +1,6 @@
-// Hand-drawn shapes on a 2D context in world units (see engine.js): the
-// bird, a pipe, a cloud. No image files, so it stays sharp at any size.
-import { BIRD_R, GAP, GROUND, PIPE_W } from "./engine.js";
+// Hand-drawn shapes on a 2D context in world units (see engine.js): Piou
+// (the other characters are in characters.js), a pipe, a cloud. No image files, so it stays sharp at any size.
+import { GROUND, PIPE_W } from "./engine.js";
 
 const BIRD = {
   body: "#5fb8f2",
@@ -12,7 +12,7 @@ const BIRD = {
 };
 const PIPE = { fill: "#e0705a", shade: "#b9503d", light: "#f39a84" };
 
-function ellipse(ctx, x, y, rx, ry, color) {
+export function ellipse(ctx, x, y, rx, ry, color) {
   ctx.fillStyle = color;
   ctx.beginPath();
   ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
@@ -41,19 +41,14 @@ function drawFace(ctx, r) {
   ctx.fill();
 }
 
-// `tilt` in radians (nose up < 0), `flap` = wing raised.
-export function drawBird(ctx, x, y, tilt, flap) {
-  const r = BIRD_R;
-  ctx.save();
-  ctx.translate(x, y);
-  ctx.rotate(tilt);
+// Centred on the origin, radius `r`; `flap` = wing raised.
+export function drawBird(ctx, r, flap) {
   ellipse(ctx, -r * 0.95, -r * 0.1, r * 0.35, r * 0.2, BIRD.wing);
   ellipse(ctx, 0, 0, r * 1.08, r, BIRD.body);
   ellipse(ctx, r * 0.1, r * 0.4, r * 0.72, r * 0.5, BIRD.belly);
   ellipse(ctx, 0, -r * 0.95, r * 0.18, r * 0.28, BIRD.wing);
   drawFace(ctx, r);
   drawWing(ctx, r, flap);
-  ctx.restore();
 }
 
 function drawColumn(ctx, x, y0, y1) {
@@ -71,9 +66,9 @@ function drawColumn(ctx, x, y0, y1) {
   ctx.fillRect(x + 0.4, capY + 0.8, PIPE_W - 0.8, 1.2);
 }
 
-export function drawPipe(ctx, pipe) {
-  drawColumn(ctx, pipe.x, -10, pipe.gap - GAP / 2);
-  drawColumn(ctx, pipe.x, pipe.gap + GAP / 2, GROUND);
+export function drawPipe(ctx, pipe, gap) {
+  drawColumn(ctx, pipe.x, -10, pipe.gap - gap / 2);
+  drawColumn(ctx, pipe.x, pipe.gap + gap / 2, GROUND);
 }
 
 export function drawCloud(ctx, x, y, size) {

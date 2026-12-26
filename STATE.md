@@ -15,7 +15,7 @@ Next:
 - Tranquil still expects `?avatar=` (shows no picture now): teach it `?mascot=` (proposed as its own task). PRODUCT/SECURITY/PLATFORM_RULES/ARCHITECTURE now describe mascots (owner OK 2026-11-21).
 - Owner: share a game link (e.g. `/games/chess/`) in a chat app: the preview shows the game's title, description and thumbnail. Search Console: watch indexing over the coming weeks.
 - Owner: TTCF board on a phone: open and close a card, watch a token walk: the tiles keep their size, the button just vanishes and comes back. Not run in a browser, only the checks.
-- Owner: play Piou on a phone and desktop: tighter, faster, closer pipes than before (original difficulty); say if it feels right.
+- Owner: play Piou on a phone and desktop: Normal (original difficulty), then the kids level with a child (speed, gap, characters). Owner sends the character sheets; then slice them and draw the images in `characters.js` instead of the canvas shapes.
 - Owner: TTCF on a phone: with FR on, the EN and ES flags at the bottom of the screen switch the card text at once (question, answer, Superbe rule), timer keeps running. Also: a Superbe space (or wheel slice) shows the rule + theme buttons, then a card of that theme with the rule above it; timer bar under the card, still running on the answer side; Voir la réponse turns the card, ↺ turns it back. Not run in a browser, only `npm run check`.
 - Owner: TTCF on a phone, first open with a match saved: no acorn row flash, Resume greyed for a moment then usable; start a match: all acorns on D under the Débuter card.
 - Owner: play 4 en ligne (`/games/connectfour/`) vs Bot facile and Bot normal, and player vs player, on a phone (portrait + landscape), desktop and the TV (`?tv=1` once): bot pause, Normal's strength, mode buttons; Easy Frog the same (`/games/easyfrog/index.html?tv=1` once) — see `docs/BACKLOG.md` Now.
@@ -37,4 +37,4 @@ Blockers:
 
 Recent_Changes:
 - 2026-12-26 TTCF rules check and fixes, browser-tested (`public/games/ttcf/NOTES.md`). `npm run check` stops at `format:check` on `public/data/ttcf/ttcf_french_only.json`, unformatted since 4c3b59c, not touched.
-- 2026-12-26 TTCF subtitles (`setSubtitles`, `.card-sub`), browser-tested at 1280x720, 960x540 and 375x812: question, answer, lists, malus, Superbe rule, language switch, Resume after a reload.
+- 2026-12-26 Piou kids level: 9 characters to choose from, slower, wide gaps, ground and top of the screen do not end the match, own best score (`public/games/piou/NOTES.md`, `scripts/check-piou.mjs`).

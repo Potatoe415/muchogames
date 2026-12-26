@@ -2,6 +2,8 @@
 // lifecycle (docs/PLATFORM_RULES.md). The match itself lives in game.js and
 // is destroyed whenever the page is left or a new match starts.
 import { createAudio } from "./audio.js";
+import { CHARACTERS, characterButton } from "./characters.js";
+import { LEVELS } from "./engine.js";
 import { createGame } from "./game.js";
 import { LANGS, rulesHtml, translate, translateCount } from "./i18n.js";
 import * as prefs from "./prefs.js";
@@ -16,6 +18,10 @@ const stored = prefs.loadPrefs();
 const page = {
   ...stored,
   lang: LANGS.includes(stored.lang) ? stored.lang : "fr",
+  level: Object.hasOwn(LEVELS, stored.level) ? stored.level : "normal",
+  character: CHARACTERS.some(({ id }) => id === stored.character)
+    ? stored.character
+    : "piou",
   audio: createAudio(),
   game: null,
   hud: null,
@@ -31,8 +37,26 @@ page.audio.setMuted(page.muted);
 const t = (key, vars) => translate(page.lang, key, vars);
 const tn = (key, n, vars) => translateCount(page.lang, key, n, vars);
 
+// The normal level is always played with Piou.
+const characterOf = (level) => (level === "kids" ? page.character : "piou");
+const characterName = () =>
+  CHARACTERS.find(({ id }) => id === characterOf(page.level)).name;
+
+function markPressed(selector, isChosen) {
+  document.querySelectorAll(selector).forEach((button) => {
+    const chosen = isChosen(button.dataset);
+    button.classList.toggle("active", chosen);
+    button.setAttribute("aria-pressed", String(chosen));
+  });
+}
+
 function renderStart() {
-  $("piou-start-best").textContent = tn("startBest", page.best, page);
+  const best = page.best[page.level];
+  $("piou-start-best").textContent = tn("startBest", best, { best });
+  $("piou-start-screen").dataset.startLevel = page.level;
+  $("piou-character-select").hidden = page.level !== "kids";
+  markPressed("[data-level]", (d) => d.level === page.level);
+  markPressed("[data-character]", (d) => d.character === page.character);
   const resume = $("piou-resume-button");
   resume.hidden = !page.saved;
   if (!page.saved) return;
@@ -50,7 +74,7 @@ function renderEnd() {
   $("piou-end-score").textContent = tn("endScore", s.score, s);
   $("piou-end-best").textContent = page.newBest
     ? t("newBest")
-    : tn("bestLine", page.best, page);
+    : tn("bestLine", s.best, s);
 }
 
 // "Tap to play" while the bird waits for its first flap (or after a pause).
@@ -66,16 +90,12 @@ function renderHud() {
 function applyLanguage() {
   document.documentElement.lang = page.lang;
   document.querySelectorAll("[data-i18n]").forEach((node) => {
-    node.textContent = t(node.dataset.i18n);
+    node.textContent = t(node.dataset.i18n, { name: characterName() });
   });
   document.querySelectorAll("[data-i18n-aria]").forEach((node) => {
     node.setAttribute("aria-label", t(node.dataset.i18nAria));
   });
-  document.querySelectorAll("[data-lang]").forEach((button) => {
-    const chosen = button.dataset.lang === page.lang;
-    button.classList.toggle("active", chosen);
-    button.setAttribute("aria-pressed", String(chosen));
-  });
+  markPressed("[data-lang]", (d) => d.lang === page.lang);
   $("piou-rules-content").innerHTML = rulesHtml(page.lang);
   const sound = $("piou-sound-toggle");
   sound.textContent = t(page.muted ? "off" : "on");
@@ -109,12 +129,13 @@ function saveMatch() {
 }
 
 function onEnd({ score }) {
-  page.summary = { score };
-  page.newBest = score > page.best;
+  const { level } = page;
+  page.newBest = score > page.best[level];
   if (page.newBest) {
-    page.best = score;
-    prefs.saveBest(score);
+    page.best[level] = score;
+    prefs.saveBest(level, score);
   }
+  page.summary = { score, best: page.best[level] };
   clearMatch();
   page.saved = null;
   window.MuchogamesMatch.finish({ score });
@@ -140,6 +161,8 @@ function mountGame(saved) {
     area: $("piou-play-area"),
     canvas: $("piou-canvas"),
     audio: page.audio,
+    level: page.level,
+    character: characterOf(page.level),
     saved,
     canPlay,
     onHud,
@@ -166,6 +189,7 @@ function resumeMatch() {
   page.audio.unlock();
   window.MuchogamesTv?.play();
   window.MuchogamesMatch.resume(GAME_ID);
+  setLevel(saved.level);
   mountGame(saved);
 }
 
@@ -216,6 +240,31 @@ function setLanguage(lang) {
   applyLanguage();
 }
 
+// Both only on the start screen: a match keeps its level and character.
+function setLevel(level) {
+  page.level = level;
+  prefs.saveLevel(level);
+  applyLanguage();
+}
+
+function setCharacter(id) {
+  page.character = id;
+  prefs.saveCharacter(id);
+  applyLanguage();
+}
+
+function bindStart() {
+  $("piou-character-select").append(...CHARACTERS.map(characterButton));
+  document.querySelectorAll("[data-level]").forEach((button) => {
+    button.addEventListener("click", () => setLevel(button.dataset.level));
+  });
+  document.querySelectorAll("[data-character]").forEach((button) => {
+    button.addEventListener("click", () =>
+      setCharacter(button.dataset.character)
+    );
+  });
+}
+
 function bindControls() {
   document.querySelectorAll("[data-lang]").forEach((button) => {
     button.addEventListener("click", () => setLanguage(button.dataset.lang));
@@ -243,6 +292,7 @@ function bindPage() {
   });
 }
 
+bindStart();
 bindControls();
 bindPage();
 applyLanguage();

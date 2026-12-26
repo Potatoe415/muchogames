@@ -31,6 +31,56 @@
   color: #4a5a70;
 }
 
+.pi-levels {
+  justify-content: center;
+  margin-top: 0.9em;
+}
+
+.pi-levels .pi-chip {
+  min-width: 6em;
+}
+
+/* The kids level shows its characters instead of the logo. */
+.pi-start[data-start-level="kids"] .pi-logo {
+  display: none;
+}
+
+.pi-characters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(3.6em, 1fr));
+  gap: 0.4em;
+  margin-top: 0.7em;
+}
+
+.pi-character {
+  min-width: 0;
+  padding: 0.2em 0;
+  border: 3px solid transparent;
+  border-radius: 0.8em;
+  background: #e3f6ff;
+  color: #1b2433;
+  font: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.pi-character canvas {
+  display: block;
+  width: 3em;
+  height: 3em;
+  margin: 0 auto;
+}
+
+.pi-character span {
+  font-size: 0.7em;
+  font-weight: 700;
+}
+
+.pi-character.active {
+  border-color: #ff9f1c;
+  background: #fff3df;
+}
+
 .pi-resume {
   display: flex !important;
   flex-direction: column;
@@ -205,6 +255,26 @@
   .pi-start .pi-card > .pi-button {
     grid-column: 2;
     grid-row: span 2;
+  }
+
+  /* Pictures only (the name stays in aria-label), so both rows fit. */
+  .pi-characters {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 0.3em;
+    margin-top: 0.4em;
+  }
+
+  .pi-character canvas {
+    width: 2.3em;
+    height: 2.3em;
+  }
+
+  .pi-character span {
+    display: none;
+  }
+
+  .pi-levels {
+    margin-top: 0;
   }
 
   .pi-score {

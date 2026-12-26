@@ -10,10 +10,12 @@ const FLAP_KEYS = new Set([" ", "ArrowUp", "w", "W"]);
 const CONTROLS = "button, a, input, select, textarea, summary";
 
 class Game {
-  constructor({ area, canvas, audio, saved, canPlay, onHud, onEnd }) {
+  constructor(parts) {
+    const { area, canvas, audio, level, character, saved } = parts;
+    const { canPlay, onHud, onEnd } = parts;
     Object.assign(this, { area, audio, canPlay, onHud, onEnd });
-    this.view = createView(canvas);
-    this.engine = createEngine({ width: this.view.width, saved });
+    this.view = createView(canvas, character);
+    this.engine = createEngine({ width: this.view.width, level, saved });
     this.frame = 0;
     this.last = 0;
     this.sinceSave = 0;

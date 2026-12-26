@@ -1,8 +1,9 @@
 // Canvas drawing: sky, parallax clouds, pipes, scrolling ground, the bird.
 // The canvas fills its host; the world is HEIGHT units tall and as wide as
 // the host's aspect ratio allows (`width` in engine units).
-import { drawBird, drawCloud, drawPipe } from "./art.js";
-import { BIRD_X, GROUND, HEIGHT } from "./engine.js";
+import { drawCloud, drawPipe } from "./art.js";
+import { drawCharacter } from "./characters.js";
+import { BIRD_X, GROUND, HEIGHT, LEVELS } from "./engine.js";
 
 const CLOUDS = [
   { x: 10, y: 16, size: 4 },
@@ -14,7 +15,8 @@ const CLOUDS = [
 const CLOUD_LOOP = 220;
 
 class View {
-  constructor(canvas) {
+  constructor(canvas, character) {
+    this.character = character;
     this.canvas = canvas;
     this.ctx = canvas.getContext("2d");
     this.width = HEIGHT;
@@ -67,15 +69,19 @@ class View {
 
   render(state) {
     const { ctx } = this;
+    const { gap, drawn } = LEVELS[state.level];
     ctx.setTransform(this.scale, 0, 0, this.scale, 0, 0);
     this.sky();
     this.clouds(state.dist);
-    state.pipes.forEach((pipe) => drawPipe(ctx, pipe));
+    state.pipes.forEach((pipe) => drawPipe(ctx, pipe, gap));
     this.ground(state.dist);
     const tilt = Math.max(-0.45, Math.min(1.3, state.vy / 50));
     const bob = state.phase === "ready" ? Math.sin(performance.now() / 220) : 0;
-    drawBird(ctx, BIRD_X, state.y + bob, tilt, state.vy < 0);
+    ctx.translate(BIRD_X, state.y + bob);
+    ctx.rotate(tilt);
+    drawCharacter(ctx, this.character, drawn, state.vy < 0);
   }
 }
 
-export const createView = (canvas) => new View(canvas);
+export const createView = (canvas, character) =>
+  new View(canvas, character);

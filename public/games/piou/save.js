@@ -2,7 +2,7 @@
 // back resumes it (bird height and speed, pipes, score, scroll). A resumed
 // match comes back frozen until the next flap. Everything read back is
 // validated.
-import { GROUND, HEIGHT } from "./engine.js";
+import { GROUND, HEIGHT, LEVELS } from "./engine.js";
 
 const SAVE_KEY = "piou-current";
 const VERSION = 1;
@@ -18,8 +18,8 @@ const isPipe = (p) =>
 
 // `match` is game.snapshot(): the engine state.
 export function encodeMatch(match) {
-  const { y, vy, pipes, nextIn, score, dist } = match;
-  return JSON.stringify({ v: VERSION, y, vy, pipes, nextIn, score, dist });
+  const { level, y, vy, pipes, nextIn, score, dist } = match;
+  return JSON.stringify({ v: VERSION, level, y, vy, pipes, nextIn, score, dist });
 }
 
 // Returns the saved match, or null when the save is unusable.
@@ -30,8 +30,11 @@ export function decodeMatch(text) {
   } catch {
     return null;
   }
+  // Saves from before the kids level have no `level`.
+  const level = d?.level ?? "normal";
   const valid =
     d?.v === VERSION &&
+    Object.hasOwn(LEVELS, level) &&
     isNum(d.y, -HEIGHT, HEIGHT) &&
     isNum(d.vy, -500, 500) &&
     Array.isArray(d.pipes) &&
@@ -43,6 +46,7 @@ export function decodeMatch(text) {
     isNum(d.dist, 0, 1e9);
   if (!valid) return null;
   return {
+    level,
     phase: "ready",
     y: d.y,
     vy: 0,
