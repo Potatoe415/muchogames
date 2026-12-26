@@ -1790,20 +1790,25 @@ html.tv :focus {
   list-style: none;
 }
 
+/* The name in small under the acorn, on as many lines as it needs. */
 .team-moves-row {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto auto;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.3rem 0.5rem;
   color: var(--ink);
   font-weight: bold;
 }
 
+.team-moves-row > :not(.starter-token, .team-moves-name) {
+  grid-row: 1 / span 2;
+}
+
 .team-moves-name {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  grid-area: 2 / 1;
+  font-size: 0.85rem;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
 }
 
 .team-moves-pos {
@@ -1812,7 +1817,6 @@ html.tv :focus {
 }
 
 .team-moves-row .btn {
-  flex: none;
   width: 2.75rem;
   padding: 0;
 }
