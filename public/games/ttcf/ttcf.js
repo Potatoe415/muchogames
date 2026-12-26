@@ -3,7 +3,7 @@
 // step (store.js), so leaving by any route brings it back from the dashboard.
 import { isRightAnswer } from './answer.js';
 import { LAST, THEMES, TOKEN_ART, medallionArt, picture, renderBoard, spaceTheme, themeClass, walkToken } from './board.js';
-import { CURSED_WINS, QUICK_SECONDS, RULES, SETBACK, newRun, openLevels, roundsOf, settle } from './bonus.js';
+import { CURSED_BACK, CURSED_WINS, QUICK_SECONDS, RULES, SETBACK, newRun, openLevels, roundsOf, settle } from './bonus.js';
 import { cardChoices } from './choices.js';
 import { COPY, LANGS, THEME_LABELS, translate } from './i18n.js';
 import { clearMatch, hasMatch, loadMatch, readMode, storeMatch, storeMode } from './store.js';
@@ -513,10 +513,11 @@ function pickPenalty(i) {
   const { curse, move } = rule.options[i];
   const team = playingTeam();
   if (curse) team.curses = [...new Set([...(team.curses ?? []), curse])];
+  // Paid at once: skipping or closing the card that follows does not take it back.
+  if (move) team.pos = Math.max(0, team.pos + move);
   if (!rule.then) return endTurn(rule.move);
   drawCard(rule.then, false, card.index);
-  if (move) page.match.card.run = { ...newRun(), won: move };
-  save();
+  renderMatch();
 }
 
 function playBonus(theme) {
@@ -534,7 +535,7 @@ const outcome = (card, right) => settle(ruleOf(card), runOf(card), { right, note
 function bonusStatus(card) {
   const rule = ruleOf(card);
   const run = runOf(card);
-  if (roundsOf(rule) > 1) return t(rule.all ? 'bonusRoundAll' : 'bonusRound', { n: run.used.length + 1, total: roundsOf(rule), won: run.won });
+  if (roundsOf(rule) > 1) return t(rule.all ? 'bonusRoundAll' : 'bonusRound', { n: run.used.length + 1, total: roundsOf(rule), won: run.won - (run.lost ?? 0) });
   if (rule.retry && run.used.length) return t('bonusRetry');
   return run.missed ? t('bonusTryAgain') : '';
 }
@@ -729,7 +730,7 @@ function renderAnswerButtons(card) {
   else if (card.bonus != null) {
     fail.textContent = bonusFail(outcome(card, false));
     success.textContent = bonusSuccess(outcome(card, true));
-  } else if (missed) fail.textContent = t('nextTurn');
+  } else if (missed && !cursed('back')) fail.textContent = t('nextTurn');
   else if (card.theme === 'Gagner') {
     const { move } = outcome(card, false);
     const n = (playingTeam().wins ?? 0) + 1;
@@ -742,9 +743,9 @@ function renderAnswerButtons(card) {
 }
 
 function bonusFail({ run, redraw, move, out }) {
-  if (run) return t('failNext');
+  if (run) return t(cursed('back') ? 'failNextBack' : 'failNext', { n: CURSED_BACK });
   if (out) return t('failOut');
-  if (redraw) return t('failOwed', { theme: THEME_LABELS[page.lang][redraw] });
+  if (redraw) return t(move < 0 ? 'failOwedBack' : 'failOwed', { theme: THEME_LABELS[page.lang][redraw], n: -move });
   if (move < 0) return t('failBack', { n: -move });
   return move ? t('failTotal', { n: move }) : t('fail');
 }

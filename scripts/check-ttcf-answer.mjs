@@ -300,6 +300,18 @@ for (const [move, extra, id, ...answers] of [
   assert.deepEqual(end, { ...expected, ...extra }, id + answers.join());
 }
 assert.equal(settle({}, newRun(), { right: false, curses: ["back"] }).move, -2);
+// Under the `back` curse every miss costs 2 spaces, whatever its place in the card.
+for (const [move, id, ...answers] of [
+  [1, "double", [5, false], [3, true]],
+  [1, "double", [3, true], [5, false]],
+  [-9, "double", [5, false], [3, false]],
+  [1, "hot", [9, false], [3, true]],
+  [-4, "hot", [9, false], [3, false]],
+  [-3, "hotSeat", [10, false], [9, false], [1, true]],
+  [-12, "elite", ...elite(false, false, false, false, false)],
+  [-2, "hurry", [6, false]]
+])
+  assert.equal(play(id, ["back"], ...answers).move, move, `back: ${id}`);
 assert.deepEqual(openLevels({}, newRun(), ["levels"]), [1, 2, 3, 8, 9, 10]);
 assert.deepEqual(openLevels(RULES.hot, newRun()), [8, 9, 10]);
 assert.deepEqual(openLevels(RULES.jackpot, newRun()), [10]);

@@ -55,9 +55,10 @@ export const CURSES = ['levels', 'wins', 'mature', 'back'];
 export const CURSED_WINS = 3;
 export const CURSED_BACK = 2;
 
-// used: levels already asked; won: spaces won so far; quick: answered in time;
+// used: levels already asked; won: spaces won so far; lost: spaces lost to the
+// `back` curse, one miss after the other; quick: answered in time;
 // swapped: the question was changed; missed: a first wrong answer was forgiven.
-export const newRun = () => ({ used: [], won: 0, quick: false, swapped: false, missed: false });
+export const newRun = () => ({ used: [], won: 0, lost: 0, quick: false, swapped: false, missed: false });
 
 export const roundsOf = (rule) => rule.order?.length ?? rule.rounds ?? 1;
 
@@ -73,14 +74,15 @@ export function settle(rule, run, { right, note, points, curses = [] }) {
   const used = [...run.used, note];
   const gain = right ? (rule.gain?.(points, run.quick) ?? points) : 0;
   const won = run.won + gain;
+  const lost = (run.lost ?? 0) + (!right && curses.includes('back') ? CURSED_BACK : 0);
   const more = rule.retry ? first && !right : used.length < roundsOf(rule) && (right || !rule.all);
-  if (more) return { gain, run: { ...newRun(), used, won } };
+  if (more) return { gain, run: { ...newRun(), used, won, lost } };
   const lowest = right ? Math.min(...used) : 0;
   const move = rule.all ? lowest : won || rule.none || 0;
   return {
     gain: rule.all ? lowest : gain,
     win: Boolean(right && first && rule.wins),
-    move: move - (!right && curses.includes('back') ? CURSED_BACK : 0),
+    move: move - lost,
     others: right && rule.pushes?.(points) ? -SETBACK : 0,
     gives: (right && rule.gives) || null,
     redraw: (!right && rule.redraw) || null,

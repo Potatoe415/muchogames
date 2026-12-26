@@ -24,7 +24,7 @@ function validTeam(team, i, last) {
 
 // How far a card played under a Superbe rule got (bonus.js).
 function validRun(run) {
-  return run == null || (Array.isArray(run.used) && run.used.length <= 10 && run.used.every((level) => isInt(level, 1, 10)) && isInt(run.won, -6, 100) && ['quick', 'swapped', 'missed'].every((key) => typeof run[key] === 'boolean'));
+  return run == null || (Array.isArray(run.used) && run.used.length <= 10 && run.used.every((level) => isInt(level, 1, 10)) && isInt(run.won, -6, 100) && (run.lost == null || isInt(run.lost, 0, 20)) && ['quick', 'swapped', 'missed'].every((key) => typeof run[key] === 'boolean'));
 }
 
 // cards null: the deck is not loaded yet, the card index is not checked.
