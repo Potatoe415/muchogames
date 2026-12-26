@@ -729,8 +729,9 @@ body:has(.modal:not([hidden], .is-opening)) :is(.nav-title, .board-header) {
   width: 100%;
 }
 
-.validation-buttons button {
-  flex: 1;
+/* As wide as their label, side by side in the middle. */
+.validation-buttons {
+  justify-content: center;
 }
 
 .manual-move-ui {
