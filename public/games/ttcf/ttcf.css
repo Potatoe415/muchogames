@@ -93,6 +93,18 @@ body {
   gap: 0.75rem;
 }
 
+/* Dashboard, bottom left, in the free margin under the card. */
+.game-version {
+  position: fixed;
+  bottom: max(10px, env(safe-area-inset-bottom, 0px));
+  left: max(12px, env(safe-area-inset-left, 0px));
+  color: var(--paper);
+  font-size: 0.7rem;
+  opacity: 0.85;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+  pointer-events: none;
+}
+
 /* Parchment panels with a dashed vine border. */
 .setup-card,
 .modal-content {
