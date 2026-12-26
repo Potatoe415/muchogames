@@ -1967,6 +1967,13 @@ html.tv :focus {
     font-size: calc(var(--fit, 1) * 1.8rem);
   }
 
+  /* Air on both sides of the answer, so long lines stay near the middle (not in
+     two columns: the longest lists need the whole width). */
+  .modal-content:not(.is-tight) #answerStep .card-text {
+    max-width: 75%;
+    margin-inline: auto;
+  }
+
   .card-text.card-asked,
   .bonus-rule,
   .bonus-status {
