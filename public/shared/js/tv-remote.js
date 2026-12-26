@@ -85,6 +85,9 @@
 
   function isShown(el) {
     if (!el || el.disabled || el.closest("[hidden]")) return false;
+    // In a closed <details> or hidden by CSS: it has a size, but takes no focus.
+    if (el.closest("details:not([open]) > :not(summary)")) return false;
+    if (getComputedStyle(el).visibility !== "visible") return false;
     var rect = el.getBoundingClientRect();
     return rect.width > 0 && rect.height > 0;
   }

@@ -1,6 +1,7 @@
 // Game logic for TTCF: Game Dashboard (teams, resume), board, card dialog,
 // win screen. The whole match lives in page.match and is saved after every
 // step (store.js), so leaving by any route brings it back from the dashboard.
+import './compat.js';
 import { isRightAnswer } from './answer.js';
 import { play, setMuted, unlock } from './audio.js';
 import { LAST, THEMES, TOKEN_ART, medallionArt, picture, renderBoard, spaceTheme, themeClass, walkToken } from './board.js';
@@ -789,6 +790,8 @@ function renderCard() {
   spin.classList.toggle('is-off', off);
   draw.disabled = off;
   spin.disabled = off || Boolean(page.spinning);
+  // During a walk the remote's focus waits on the board: with the button off it would land on Quit.
+  $('ttcf-board-track').toggleAttribute('data-tv-focus', Boolean(page.walk));
   if (!card) {
     page.peek = false;
     page.face = null;
@@ -857,7 +860,8 @@ function renderCard() {
   $('ttcf-skip-btn').hidden = !canSkip(card);
   fitCard();
   // A new step: the focus moves to its main button (TV remote).
-  setTimeout(() => window.MuchogamesTv?.focusScreen(), 0);
+  // Not while the card turns: edge-on, its buttons have no width and the focus would land on Quit.
+  setTimeout(() => page.turning || window.MuchogamesTv?.focusScreen(), 0);
 }
 
 // The answer side recalls the question, so the card needs no turning back; each
@@ -1355,6 +1359,7 @@ function stopWalk(render) {
   page.walk.stop();
   page.walk = null;
   if (render && page.match) renderMatch();
+  if (document.activeElement === $('ttcf-board-track')) window.MuchogamesTv?.focusScreen();
 }
 
 // A party game with several teams on one device: "started" only, no won

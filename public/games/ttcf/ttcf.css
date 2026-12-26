@@ -389,6 +389,13 @@ body:has(.modal:not([hidden], .is-opening)) :is(.nav-title, .board-header) {
   visibility: hidden;
 }
 
+/* TV browsers up to 2023: the title would show through the team's sign. */
+@supports not selector(:has(a)) {
+  .nav-title {
+    visibility: hidden;
+  }
+}
+
 /* 43 spaces: 7 x 7 in portrait, 11 x 4 in landscape. The space size is the
    largest that fits the free area in both directions. */
 .board-area {
@@ -951,7 +958,7 @@ body:has(.modal:not([hidden])) .lang-switch {
 }
 
 :focus-visible,
-html.tv :focus {
+html.tv :focus:not(.board-track) {
   outline: max(3px, 0.4dvh) solid #ff7a00;
   outline-offset: max(2px, 0.3dvh);
 }
@@ -2099,8 +2106,13 @@ html.tv :focus {
    fits without a scroll (--fit, set by fitCard in ttcf.js). */
 @media (orientation: landscape) and (min-width: 960px) and (min-height: 500px) {
   .modal-content,
-  .modal-content:has(.is-pictures:not([hidden])),
   .timer-bar {
+    width: 100%;
+    max-width: none;
+  }
+
+  /* Apart: a TV browser without :has() drops the whole rule it is in. */
+  .modal-content:has(.is-pictures:not([hidden])) {
     width: 100%;
     max-width: none;
   }
@@ -2408,6 +2420,8 @@ html.tv :focus {
     max-height: 100%;
     min-height: 0;
     overflow-y: auto;
+    /* Rounding alone would show a scrollbar. */
+    padding-block: 1px;
   }
 
   .win-row {

@@ -447,4 +447,22 @@ for (const pack of [
     assert.deepEqual(other, fr, `${pack}: same cards in every language`);
 }
 
+// What compat.js brings to older TV browsers must do as the real ones.
+{
+  const cases = () => [
+    [1, 2, 3].at(-1),
+    [1, 2, 3].at(0),
+    [1, 2, 3].findLast((n) => n < 3),
+    [].findLast(Boolean),
+    [1, 2, 3].findLastIndex((n) => n > 5),
+    structuredClone({ a: [1, { b: null }] })
+  ];
+  const real = cases();
+  for (const name of ["at", "findLast", "findLastIndex"])
+    delete Array.prototype[name];
+  delete globalThis.structuredClone;
+  await import("../public/games/ttcf/compat.js");
+  assert.deepEqual(cases(), real, "compat.js");
+}
+
 console.log(`ttcf typed answers: ${count} card answers OK`);

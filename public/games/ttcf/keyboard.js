@@ -28,6 +28,19 @@ function isElsewhere(target) {
   return [...document.querySelectorAll('[aria-modal="true"]')].some((el) => inSight(el) && !el.closest('[data-id="ttcf-card-modal"]'));
 }
 
+// Android, also when the browser poses as a PC: navigator.platform still names the chip.
+const onAndroid = () => /Android/i.test(navigator.userAgent) || /^Linux (?:arm|aarch)/i.test(navigator.platform);
+
+// TV Bro and most browsers installed on an Android TV pose as a tablet or a PC, so tv-remote.js
+// leaves the remote off. There, an arrow key outside a text field is a remote: it turns it on.
+function wakeRemote(event) {
+  const tv = window.MuchogamesTv;
+  if (!tv || tv.isOn() || !/^Arrow/.test(event.key) || !onAndroid() || event.target.matches?.('input, textarea')) return;
+  event.preventDefault();
+  document.documentElement.classList.add('tv');
+  tv.focusScreen();
+}
+
 // isBusy: the card is turning over, its buttons are those of the side going away.
 export function bindKeyboard(isBusy) {
   // Control acts when released, and only if pressed alone: Ctrl + C, Ctrl + click or AltGr are no miss.
@@ -45,6 +58,7 @@ export function bindKeyboard(isBusy) {
   };
   for (const type of ['pointerdown', 'wheel', 'blur']) window.addEventListener(type, () => (controlAlone = false), { passive: true });
   window.addEventListener('pointerdown', () => (tabbed = false), { passive: true });
+  window.addEventListener('keydown', wakeRemote, true);
   document.addEventListener('keydown', (event) => {
     if (event.key === 'Tab') tabbed = true;
     if (event.key === 'Control') {
@@ -56,7 +70,8 @@ export function bindKeyboard(isBusy) {
     // A control reached with Tab or a TV remote keeps its own Enter and Space.
     const isPress = ['Space', 'Enter', 'NumpadEnter'].includes(event.code);
     if (isPress && (window.MuchogamesTv?.isOn() || (tabbed && event.target.matches?.('button, a, summary')))) return;
-    press(event.code, event);
+    // The digits of a remote may come without a place.
+    press(event.code || `Digit${event.key}`, event);
   });
   document.addEventListener('keyup', (event) => {
     if (event.key !== 'Control' || !controlAlone) return;
