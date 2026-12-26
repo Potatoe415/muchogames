@@ -2003,7 +2003,48 @@ html.tv :focus {
 
   .modal-content {
     grid-column: 1 / -1;
+    align-self: stretch;
     margin: 0;
+  }
+
+  /* The same full height for every card: buttons at the bottom, the free room
+     shared between the question, the answer and them. */
+  .card-body > :is(#bonusStep, #evaluationStep, #questionStep, #answerStep):not([hidden]) {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .is-opening .card-body > #questionStep:not([hidden]) {
+    flex: none;
+  }
+
+  #evaluationStep {
+    justify-content: center;
+  }
+
+  .eval-grid {
+    width: 100%;
+  }
+
+  :is(#bonusStep, #questionStep) > .card-text {
+    margin-block: auto;
+    padding-bottom: 1rem;
+  }
+
+  #answerStep > .answer-label,
+  .is-tight #answerStep > #cardAnswer,
+  .is-opening #answerStep > #cardAnswer {
+    margin-top: auto;
+  }
+
+  #questionStep > .btn {
+    align-self: center;
+  }
+
+  /* Badges: their button at the bottom too. */
+  #questionStep:has(> .is-pictures:not([hidden])) {
+    grid-template-rows: 1fr auto;
   }
 
   .card-lang {
@@ -2018,6 +2059,14 @@ html.tv :focus {
 
   .is-tight .answer-label {
     display: none;
+  }
+
+  .is-tight #questionStep > .card-text {
+    padding-bottom: 0.2rem;
+  }
+
+  .is-tight .answer-choice.is-list {
+    gap: 0.4rem;
   }
 
   .answer-choice .btn {
@@ -2042,9 +2091,16 @@ html.tv :focus {
     width: auto;
   }
 
-  /* "Passer la question" in the corner, on the line of the step's button. */
-  .card-body:has(> #questionStep:not([hidden])):has(> .card-skip:not([hidden])) {
+  /* "Passer la question" and "Changer de question" in the corners, on the line
+     of the step's button. */
+  .card-body {
     position: relative;
+  }
+
+  #questionStep > [data-id="ttcf-swap-btn"] {
+    position: absolute;
+    left: 1rem;
+    bottom: 1rem;
   }
 
   #questionStep:not([hidden]) ~ .btn.card-skip {
@@ -2070,6 +2126,7 @@ html.tv :focus {
     padding-block: 0.4rem 0.6rem;
   }
 
+  #questionStep > [data-id="ttcf-swap-btn"],
   #questionStep:not([hidden]) ~ .btn.card-skip {
     bottom: 0.6rem;
   }

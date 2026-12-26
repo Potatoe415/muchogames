@@ -54,6 +54,10 @@
             <div class="pack-list" data-id="ttcf-pack-list" hidden></div>
           </details>
         </div>
+        <!-- During a match only; off until a turn has ended. -->
+        <div class="options-panel-section" data-id="ttcf-options-turn" hidden>
+          <button type="button" class="btn secondary full-width" data-options-close data-id="ttcf-undo-btn" data-i18n="undoTurn" disabled>Faire rejouer l’équipe précédente</button>
+        </div>
         <details class="options-panel-section" data-id="ttcf-options-categories">
           <summary class="options-panel-section-title" data-i18n="categories">Catégories</summary>
           <div class="rules-modal-content" data-id="ttcf-categories-content" data-i18n-html="categoriesBody"></div>

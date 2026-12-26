@@ -11,6 +11,7 @@ import {
   settle
 } from "../public/games/ttcf/bonus.js";
 import { cardChoices, recallQuestion } from "../public/games/ttcf/choices.js";
+import { previousTurn, snapshot } from "../public/games/ttcf/store.js";
 
 const RIGHT = [
   ["ATHENES", "Athènes"],
@@ -341,5 +342,19 @@ for (const [move, id, ...answers] of [
 assert.deepEqual(openLevels({}, newRun(), ["levels"]), [1, 2, 3, 8, 9, 10]);
 assert.deepEqual(openLevels(RULES.hot, newRun()), [8, 9, 10]);
 assert.deepEqual(openLevels(RULES.jackpot, newRun()), [10]);
+
+// Replay the previous team: its turn's start comes back, once, whatever moved since.
+const match = { teams: [{ pos: 4 }, { pos: 9 }], cur: 0, seen: [1, 2] };
+match.undo = snapshot(match);
+Object.assign(match.teams[0], { pos: 10, owed: "Malus" });
+Object.assign(match, { cur: 1, card: { index: 2 }, turn: snapshot(match) });
+assert.deepEqual(previousTurn(match), {
+  teams: [{ pos: 4 }, { pos: 9 }],
+  cur: 0,
+  seen: [1, 2],
+  card: null,
+  turn: null,
+  undo: null
+});
 
 console.log(`ttcf typed answers: ${count} card answers OK`);

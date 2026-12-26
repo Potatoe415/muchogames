@@ -6,7 +6,7 @@ import { LAST, THEMES, TOKEN_ART, medallionArt, picture, renderBoard, spaceTheme
 import { CURSED_BACK, CURSED_WINS, QUICK_SECONDS, RULES, SETBACK, newRun, openLevels, roundsOf, settle } from './bonus.js';
 import { cardChoices, recallQuestion } from './choices.js';
 import { COPY, LANGS, THEME_LABELS, translate } from './i18n.js';
-import { clearMatch, hasMatch, loadMatch, readMode, storeMatch, storeMode } from './store.js';
+import { clearMatch, hasMatch, loadMatch, previousTurn, readMode, snapshot, storeMatch, storeMode } from './store.js';
 import { createWheel } from './wheel.js';
 
 const GAME_ID = 'ttcf';
@@ -265,6 +265,7 @@ function showScreen(name) {
   $('ttcf-quit-button').hidden = name !== 'board';
   if (name !== 'board') $('ttcf-card-modal').hidden = true;
   $('ttcf-options-match').hidden = name === 'board';
+  $('ttcf-options-turn').hidden = name !== 'board';
   if (name !== 'board') renderDashboard();
 }
 
@@ -342,6 +343,7 @@ function renderTurnBanner() {
 }
 
 function renderMatch() {
+  $('ttcf-undo-btn').disabled = !page.match.undo;
   renderTurnBanner();
   const wheel = page.match.mode === 'wheel';
   $('ttcf-board-screen').classList.toggle('is-wheel', wheel);
@@ -433,6 +435,8 @@ function pointsOf(card) {
 
 // bonus: the Superbe or Malus card whose rule this card is played under.
 function drawCard(theme = turnTheme(spaceTheme(playingTeam().pos)), opening = false, bonus = null) {
+  // The turn's first card: later ones (skipped, under a rule) keep that start.
+  if (!opening) page.match.turn ??= snapshot(page.match);
   // Base cards, plus the packs of this match (a match keeps the packs it started with).
   // A children's team draws from its own deck only.
   const kids = kidDeck(opening);
@@ -1019,6 +1023,8 @@ function endTurn(moveBy, { others = 0, gives = null, redraw = null, out = false 
   const { opening, theme } = match.card;
   stopTimer();
   match.card = null;
+  match.undo = match.turn ?? null;
+  match.turn = null;
   const team = match.teams[match.cur];
   const from = team.pos;
   // Just dismissed the Débuter card: the first team now plays.
@@ -1052,6 +1058,18 @@ function endTurn(moveBy, { others = 0, gives = null, redraw = null, out = false 
     });
     return;
   }
+  renderMatch();
+}
+
+// Options: the previous team plays again from where it was; its card, and the one
+// that may be open since, are cancelled.
+function undoTurn() {
+  if (!page.match?.undo) return;
+  stopTimer();
+  stopWalk(false);
+  // A new object: a wheel still turning then draws nothing (playSpin).
+  page.match = previousTurn(page.match);
+  save();
   renderMatch();
 }
 
@@ -1131,6 +1149,7 @@ function bindControls() {
     'ttcf-start-btn': () => startMatch(teamNames()),
     'ttcf-resume-button': resumeMatch,
     'ttcf-quit-button': quitMatch,
+    'ttcf-undo-btn': undoTurn,
     'ttcf-draw-card-btn': () => page.match && !page.match.card && !page.walk && drawCard(),
     'ttcf-spin-btn': spinWheel,
     'ttcf-mode-board': () => setMode('board'),

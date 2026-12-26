@@ -47,6 +47,17 @@ function validCard(card, cards, last) {
   );
 }
 
+// The match as a turn finds it: what « replay the previous team » goes back to.
+export const snapshot = ({ teams, cur }) => structuredClone({ teams, cur });
+
+// One turn back, once: nothing is left to undo until another turn ends. The cards
+// drawn stay in `seen`, so the team that plays again gets a new one.
+export const previousTurn = (match) => ({ ...match, ...match.undo, card: null, turn: null, undo: null });
+
+function validSnapshot(turn, count, last) {
+  return turn == null || (Array.isArray(turn.teams) && turn.teams.length === count && turn.teams.every((team, i) => validTeam(team, i, last)) && isInt(turn.cur, 0, count - 1) && !turn.teams[turn.cur].out);
+}
+
 function isValidMatch(match, cards, last) {
   const teams = match?.teams;
   return (
@@ -62,6 +73,7 @@ function isValidMatch(match, cards, last) {
     teams.every((team, i) => validTeam(team, i, last)) &&
     isInt(match.cur, 0, teams.length - 1) &&
     !teams[match.cur].out &&
+    [match.turn, match.undo].every((turn) => validSnapshot(turn, teams.length, last)) &&
     validCard(match.card, cards, last)
   );
 }
