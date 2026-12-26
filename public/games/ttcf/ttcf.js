@@ -648,6 +648,8 @@ function renderCard() {
   renderChoices(choice);
   // Lettered choices are on the buttons, not twice on the card.
   if (choice?.stem) $('ttcf-card-question').textContent = choice.stem;
+  // Several lines (lists, clue ladders): aligned left, the block still centred.
+  for (const id of ['ttcf-card-question', 'ttcf-card-answer']) $(id).classList.toggle('is-lines', $(id).textContent.includes('\n'));
   $('ttcf-show-answer-btn').textContent = t(typing ? 'giveUp' : 'showAnswer');
   // Not on a touch screen: its keyboard would cover the question.
   if (typing && !choice && turned && window.matchMedia('(pointer: fine)').matches) $('ttcf-answer-input').focus({ preventScroll: true });

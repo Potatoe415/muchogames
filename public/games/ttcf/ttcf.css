@@ -715,6 +715,13 @@ body:has(.modal:not([hidden], .is-opening)) :is(.nav-title, .board-header) {
   white-space: pre-wrap;
 }
 
+.card-text.is-lines {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  text-align: left;
+}
+
 .answer-label {
   margin: 0;
   color: var(--wood);
