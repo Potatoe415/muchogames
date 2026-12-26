@@ -16,8 +16,8 @@ const MAX_TEAMS = 8;
 const TIMER_SECONDS = 30;
 // Typed answers: a miss shows the right answer this long, then the turn passes.
 const PASS_SECONDS = 6;
-// The card stays open this long for the right answer's sound (audio.js).
-const RIGHT_MS = 900;
+// The card stays open this long for the sound of its verdict (audio.js).
+const VERDICT_MS = { right: 900, wrong: 450 };
 // Extension packs: deck file ids, the globe on the card header, the label key.
 const PACKS = [
   { id: 'latino', icon: '🌎', label: 'packLatino' },
@@ -909,6 +909,7 @@ function askAnswer() {
 }
 
 function judge(card, typed, right) {
+  play(right ? 'right' : 'wrong');
   // "Deuxième chance": the first wrong answer only says so.
   if (!right && typed && ruleOf(card).secondAnswer && !runOf(card).missed) {
     card.run = { ...runOf(card), missed: true };
@@ -918,7 +919,6 @@ function judge(card, typed, right) {
     return renderCard();
   }
   Object.assign(card, { typed, right });
-  if (right) play('right');
   if (!right) card.timeLeft = PASS_SECONDS;
   showAnswer();
   if (!right) startTimer();
@@ -1064,12 +1064,12 @@ function changeMove(step) {
   save();
 }
 
-// A right answer: its sound first, on the open card, then what it brings. The
-// card takes no press meanwhile. Sound off: no wait.
-function afterRight(next) {
+// A right or wrong answer: its sound first, on the open card, then what it
+// brings. The card takes no press meanwhile. Sound off: no wait.
+function afterSound(name, next) {
   const modal = $('ttcf-card-modal');
   if (modal.inert) return;
-  if (!play('right')) return next();
+  if (!play(name)) return next();
   const { card } = page.match;
   stopTimer();
   modal.inert = true;
@@ -1077,7 +1077,7 @@ function afterRight(next) {
     modal.inert = false;
     // Unless the match was left, or the turn replayed, in between.
     if (page.match?.card === card) next();
-  }, RIGHT_MS);
+  }, VERDICT_MS[name]);
 }
 
 // Raté / Trouvé: the end of the turn, or the card's next question under a Superbe or Malus rule.
@@ -1085,7 +1085,7 @@ function finishQuestion(right) {
   const card = page.match?.card;
   if (!card) return;
   // A checked answer already played its sound.
-  if (right && !card.opening && card.right == null) afterRight(() => settleQuestion(card, right));
+  if (!card.opening && card.right == null) afterSound(right ? 'right' : 'wrong', () => settleQuestion(card, right));
   else settleQuestion(card, right);
 }
 
@@ -1249,7 +1249,7 @@ function bindControls() {
     'ttcf-move-more': () => changeMove(1),
     'ttcf-move-confirm': () => {
       const move = page.match?.card?.move ?? 0;
-      if (move > 0) afterRight(() => endTurn(move));
+      if (move > 0) afterSound('right', () => endTurn(move));
       else endTurn(move);
     },
     'ttcf-restart-btn': () => startMatch(teamNames()),

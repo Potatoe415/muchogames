@@ -1,5 +1,5 @@
-// The game's three sounds, synthesized (Web Audio API, no files), picked by the
-// owner on 2026-12-26. The context is created on the first press (unlock).
+// The game's sounds, synthesized (Web Audio API, no files), picked by the owner
+// on 2026-12-26 (`wrong` came after). The context is created on the first press (unlock).
 const MASTER_VOLUME = 0.6;
 const ATTACK = 0.005;
 // One note per space of a walk; a longer walk stays on the last one.
@@ -39,6 +39,8 @@ const SOUNDS = {
   // step: which space of the walk, from 0.
   move: (step) => marimba(SCALE[Math.min(step, SCALE.length - 1)]),
   right: () => [523, 587, 659, 784, 880, 1047, 1175, 1319, 1568].forEach((freq, i) => tone(freq, 0.7, 0.2, i * 0.045, 'triangle')),
+  // The same harp, three notes down.
+  wrong: () => [392, 311, 262].forEach((freq, i) => tone(freq, 0.35, 0.3, i * 0.08, 'triangle')),
   win: () => {
     // Alone: it cuts the right answer's sound that led to it.
     openOutput();
