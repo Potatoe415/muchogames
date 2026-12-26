@@ -1766,6 +1766,57 @@ html.tv :focus {
   object-fit: contain;
 }
 
+/* --- Options, during a match: each team moved by hand. --- */
+.team-moves {
+  margin-top: 0.75rem;
+}
+
+.team-moves summary {
+  display: block;
+  text-align: center;
+  list-style: none;
+}
+
+.team-moves summary::-webkit-details-marker {
+  display: none;
+}
+
+.team-moves-list {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.5rem;
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.team-moves-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--ink);
+  font-weight: bold;
+}
+
+.team-moves-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.team-moves-pos {
+  min-width: 4rem;
+  text-align: center;
+}
+
+.team-moves-row .btn {
+  flex: none;
+  width: 2.75rem;
+  padding: 0;
+}
+
 /* --- Extensions block in the options panel: collapsed until opened. --- */
 .ext-box {
   margin-top: 0.75rem;

@@ -355,9 +355,64 @@ function renderMatch() {
       onFling: (landing) => playSpin(landing),
       onPick: (theme) => drawCard(turnTheme(theme))
     });
-    renderScores();
-  } else renderBoard({ match: page.match, walk: page.walk, t, labels: THEME_LABELS[page.lang] });
+  }
+  renderPlaces();
+  renderTeamMoves();
   renderCard();
+}
+
+// Where every team is: the board's tokens, or the scores beside the wheel.
+function renderPlaces() {
+  if (page.match.mode === 'wheel') renderScores();
+  else renderBoard({ match: page.match, walk: page.walk, t, labels: THEME_LABELS[page.lang] });
+}
+
+// Options: each team's place, with − and + to correct it by hand.
+function renderTeamMoves() {
+  const list = $('ttcf-team-moves-list');
+  // A walk may end while the panel is open: the button in use keeps the focus.
+  const focused = list.contains(document.activeElement) && document.activeElement.dataset.id;
+  list.replaceChildren(
+    ...page.match.teams
+      .filter((team) => !team.out)
+      .map((team) => {
+        const row = document.createElement('li');
+        row.className = 'team-moves-row';
+        const name = document.createElement('span');
+        name.className = 'team-moves-name';
+        name.textContent = team.name;
+        const pos = document.createElement('output');
+        pos.className = 'team-moves-pos';
+        pos.dataset.id = `ttcf-team-pos-${team.id + 1}`;
+        pos.textContent = `${team.pos}/${LAST}`;
+        const button = (sign, step, label, id) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'btn secondary';
+          btn.dataset.id = `ttcf-team-${id}-${team.id + 1}`;
+          btn.textContent = sign;
+          btn.setAttribute('aria-label', t(label, { name: team.name }));
+          btn.addEventListener('click', () => moveTeam(team.id, step));
+          return btn;
+        };
+        row.append(picture(TOKEN_ART[team.id], 'starter-token'), name, button('−', -1, 'moveTeamBack', 'back'), pos, button('+', 1, 'moveTeamOn', 'on'));
+        return row;
+      })
+  );
+  if (focused) $(focused)?.focus();
+}
+
+// By hand, outside any turn: the turn goes on, its card too.
+function moveTeam(id, step) {
+  stopWalk(true);
+  const { teams, turn } = page.match;
+  const pos = Math.min(LAST, Math.max(0, teams[id].pos + step));
+  // Also in the start of the turn being played, or replaying it later would lose the correction.
+  if (turn) turn.teams[id].pos = Math.min(LAST, Math.max(0, turn.teams[id].pos + pos - teams[id].pos));
+  teams[id].pos = pos;
+  save();
+  renderPlaces();
+  $(`ttcf-team-pos-${id + 1}`).textContent = `${pos}/${LAST}`;
 }
 
 // Wheel mode: each team's acorn and how far it got (the same 42 steps).
