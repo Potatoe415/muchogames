@@ -1436,6 +1436,12 @@ html.tv :focus {
   cursor: grab;
 }
 
+/* A double tap on a segment must not select the names under it. */
+.wheel-area {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
 .wheel:active {
   cursor: grabbing;
 }

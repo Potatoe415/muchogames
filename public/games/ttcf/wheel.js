@@ -55,6 +55,7 @@ function drawSegments(svg, themeClass) {
 // A swipe faster than MIN_FLING (degrees per ms) spins the wheel; its
 // speed (capped at MAX_FLING) sets how long and how far it turns.
 const MIN_FLING = 0.25;
+const DOUBLE_TAP_MS = 400;
 const MAX_FLING = 3;
 const DRAG_START_PX = 8;
 
@@ -63,8 +64,9 @@ const themeAt = (angle) => WHEEL_THEMES[Math.round(norm(-angle) / SEGMENT) % WHE
 
 // el: the rotating element. spin() turns it from the button; a swipe on it
 // calls onFling(promise) with the same result. Both resolve with the theme
-// under the pointer once the wheel stops.
-export function createWheel(el, themeClass, { canSpin = () => true, onFling = () => {} } = {}) {
+// under the pointer once the wheel stops. A double tap (or double click) on a
+// segment calls onPick(theme) without spinning.
+export function createWheel(el, themeClass, { canSpin = () => true, onFling = () => {}, onPick = () => {} } = {}) {
   const svg = svgNode('svg', { viewBox: '-100 -100 200 200', 'aria-hidden': 'true' });
   drawSegments(svg, themeClass);
   el.replaceChildren(svg);
@@ -103,6 +105,7 @@ export function createWheel(el, themeClass, { canSpin = () => true, onFling = ()
   // Drag: the wheel follows the finger around its centre; the speed of the
   // last ~100 ms decides the fling on release.
   let drag = null;
+  let tap = null;
   const pointerAngle = (event) => {
     const box = el.getBoundingClientRect();
     const x = event.clientX - (box.left + box.width / 2);
@@ -133,7 +136,15 @@ export function createWheel(el, themeClass, { canSpin = () => true, onFling = ()
     if (!drag || event.pointerId !== drag.id) return;
     const { samples, start, turned, moved } = drag;
     drag = null;
-    if (!moved) return;
+    if (!moved) {
+      // Not `dblclick`: touch browsers do not all send it.
+      if (event.type !== 'pointerup') return;
+      const theme = themeAt(angle - pointerAngle(event));
+      const double = tap?.theme === theme && event.timeStamp - tap.t < DOUBLE_TAP_MS;
+      tap = double ? null : { theme, t: event.timeStamp };
+      if (double) onPick(theme);
+      return;
+    }
     angle = norm(start + turned);
     const first = samples[0];
     const last = samples[samples.length - 1];

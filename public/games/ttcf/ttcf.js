@@ -337,7 +337,8 @@ function renderMatch() {
   if (wheel) {
     page.wheel ??= createWheel($('ttcf-wheel'), themeClass, {
       canSpin: () => Boolean(page.match && !cardOwed() && !page.match.card && !page.walk && !page.spinning),
-      onFling: (landing) => playSpin(landing)
+      onFling: (landing) => playSpin(landing),
+      onPick: (theme) => drawCard(turnTheme(theme))
     });
     renderScores();
   } else renderBoard({ match: page.match, walk: page.walk, t, labels: THEME_LABELS[page.lang] });
