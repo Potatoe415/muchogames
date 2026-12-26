@@ -2175,7 +2175,8 @@
         {
           "level": null,
           "q": "Tema a elegir",
-          "a": "¡Si la respuesta es correcta, avanzas el doble de casillas!"
+          "a": "¡Si la respuesta es correcta, avanzas el doble de casillas!",
+          "rule": "twice"
         }
       ]
     },
@@ -2186,7 +2187,8 @@
         {
           "level": null,
           "q": "Tema a elegir",
-          "a": "Si te equivocas, puedes dar una segunda respuesta."
+          "a": "Si te equivocas, puedes dar una segunda respuesta.",
+          "rule": "second"
         }
       ]
     },
@@ -2197,7 +2199,8 @@
         {
           "level": null,
           "q": "Tema a elegir",
-          "a": "Si aciertas en menos de 10 segundos, avanzas 3 casillas más."
+          "a": "Si aciertas en menos de 10 segundos, avanzas 3 casillas más.",
+          "rule": "faster"
         }
       ]
     },

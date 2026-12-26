@@ -4,6 +4,12 @@ import assert from "node:assert/strict";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 
 import { isRightAnswer, yesNoCard } from "../public/games/ttcf/answer.js";
+import {
+  RULES,
+  newRun,
+  openLevels,
+  settle
+} from "../public/games/ttcf/bonus.js";
 import { cardChoices } from "../public/games/ttcf/choices.js";
 
 const RIGHT = [
@@ -210,4 +216,61 @@ for (const id of ["enfants3", "enfants6"]) {
   for (const theme of [...themes.split(" "), "Débuter"])
     assert.ok(fr.includes(theme), `${id}: ${theme}`);
 }
+// Superbe rules: every card names one, and each brings what it says.
+for (const id of ["", "enfants3_", "enfants6_"])
+  for (const lang of ["fr", "en", "es"]) {
+    const file = new URL(`ttcf_data_${id}${lang}.json`, decks);
+    for (const { theme, subject, questions } of JSON.parse(readFileSync(file))
+      .cards)
+      if (theme === "Superbe")
+        assert.ok(RULES[questions[0].rule], `${id}${lang}: rule of ${subject}`);
+  }
+// answers: [level, right, quick] one after the other on the same card.
+function play(id, ...answers) {
+  let run = newRun();
+  for (const [i, [note, right, quick = false]] of answers.entries()) {
+    assert.ok(
+      openLevels(RULES[id], run).includes(note),
+      `${id}: level ${note}`
+    );
+    const out = settle(
+      RULES[id],
+      { ...run, quick },
+      { right, note, points: note }
+    );
+    assert.equal(Boolean(out.run), i < answers.length - 1, `${id}: goes on`);
+    if (!out.run) return [out.move, out.others, out.redraw, out.win];
+    run = out.run;
+  }
+}
+const ten = Array.from({ length: 10 }, (_, i) => [i + 1, i < 7]);
+for (const [move, others, redraw, win, ...played] of [
+  [7, 0, false, false, "again", [7, true]],
+  [0, 0, true, false, "again", [7, false]],
+  [12, 0, false, false, "double", [7, true], [5, true]],
+  [5, 0, false, false, "double", [7, false], [5, true]],
+  [7, 0, false, false, "double", [7, true], [5, false]],
+  [-5, 0, false, false, "double", [7, false], [5, false]],
+  [8, 0, false, false, "fast", [4, true, true]],
+  [4, 0, false, false, "fast", [4, true]],
+  [4, -5, false, false, "gift", [4, true]],
+  [0, 0, true, false, "gift", [4, false]],
+  [7, 0, false, false, "total", ...ten],
+  [12, 0, false, false, "strong", [6, true]],
+  [5, 0, false, false, "strong", [5, true]],
+  [9, 0, false, false, "hot", [9, true]],
+  [3, 0, false, false, "hot", [9, false], [3, true]],
+  [0, 0, true, false, "hot", [9, false], [3, false]],
+  [6, -5, false, false, "correct", [6, true]],
+  [5, 0, false, false, "correct", [5, true]],
+  [10, 0, false, true, "jackpot", [10, true]],
+  [4, 0, false, false, "jackpot", [10, false], [4, true]],
+  [0, 0, true, false, "jackpot", [10, false], [4, false]],
+  [10, 0, false, false, "twice", [5, true]],
+  [9, 0, false, false, "faster", [6, true, true]]
+])
+  assert.deepEqual(play(...played), [move, others, redraw, win], played.join());
+assert.deepEqual(openLevels(RULES.hot, newRun()), [8, 9, 10]);
+assert.deepEqual(openLevels(RULES.jackpot, newRun()), [10]);
+
 console.log(`ttcf typed answers: ${count} card answers OK`);

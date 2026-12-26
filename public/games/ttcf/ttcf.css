@@ -1472,6 +1472,15 @@ html.tv :focus {
   color: var(--ink-superbe);
 }
 
+.bonus-status {
+  display: block;
+}
+
+.bonus-status:empty { display: none; }
+
+/* A "less than 10 s" rule: gold while the answer still counts as fast. */
+.timer-fill.is-quick { background: #f2b70c; }
+
 /* Answer side: ↺ top left turns the card back to its question (and again). */
 .card-flip {
   right: auto;
@@ -1483,14 +1492,22 @@ html.tv :focus {
   display: none;
 }
 
+/* An icon alone, round like ✕ and ↺. */
 .btn.card-skip {
+  --btn: var(--wood);
+  --btn-edge: var(--wood-dark);
   align-self: center;
+  display: grid;
+  place-items: center;
+  width: max(2.75rem, 5.5dvh);
+  height: max(2.75rem, 5.5dvh);
   margin-top: 0.75rem;
-  background: transparent;
-  border: 2px dashed var(--wood);
-  box-shadow: none;
-  color: var(--wood);
-  text-shadow: none;
+  padding: 0;
+}
+
+.card-skip svg {
+  width: 55%;
+  height: 55%;
 }
 
 /* Landscape phones: "Passer la question" beside the step's own button, so
@@ -1510,10 +1527,10 @@ html.tv :focus {
   .card-body > .btn.card-skip {
     grid-column: 2;
     grid-row: 3;
+    width: 2.4rem;
+    height: 2.4rem;
+    min-height: 0;
     margin: 0;
-    min-height: 2.4rem;
-    padding: 0.25rem 0.9rem;
-    font-size: 0.85rem;
   }
 
   .card-body:has(> .card-skip:not([hidden])) > #questionStep,

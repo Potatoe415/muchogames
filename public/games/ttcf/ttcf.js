@@ -3,6 +3,7 @@
 // step (store.js), so leaving by any route brings it back from the dashboard.
 import { isRightAnswer } from './answer.js';
 import { LAST, THEMES, TOKEN_ART, medallionArt, picture, renderBoard, spaceTheme, themeClass, walkToken } from './board.js';
+import { QUICK_SECONDS, RULES, SETBACK, newRun, openLevels, settle } from './bonus.js';
 import { cardChoices } from './choices.js';
 import { COPY, LANGS, THEME_LABELS, translate } from './i18n.js';
 import { clearMatch, hasMatch, loadMatch, readMode, storeMatch, storeMode } from './store.js';
@@ -332,7 +333,7 @@ function renderMatch() {
   $('ttcf-wheel-area').hidden = !wheel;
   if (wheel) {
     page.wheel ??= createWheel($('ttcf-wheel'), themeClass, {
-      canSpin: () => Boolean(page.match && !page.match.card && !page.walk && !page.spinning),
+      canSpin: () => Boolean(page.match && !superbeDue() && !page.match.card && !page.walk && !page.spinning),
       onFling: (landing) => playSpin(landing)
     });
     renderScores();
@@ -367,7 +368,7 @@ function renderScores() {
 // the team reached the end). Not saved until it lands: a reload mid-spin
 // just shows the wheel again.
 function spinWheel() {
-  if (!page.match || page.match.card || page.walk || page.spinning || page.wheel.isBusy()) return;
+  if (!page.match || superbeDue() || page.match.card || page.walk || page.spinning || page.wheel.isBusy()) return;
   playSpin(page.wheel.spin(reducedMotion()));
 }
 
@@ -384,6 +385,12 @@ async function playSpin(landing) {
   drawCard(team.pos >= LAST ? 'Gagner' : theme);
 }
 
+// A miss under some Superbe rules: this turn starts with a new Superbe card.
+function superbeDue() {
+  const team = page.match.teams[page.match.cur];
+  return Boolean(team.superbe) && team.pos < LAST;
+}
+
 // The children's deck this card comes from, if any. The Débuter card is read by
 // everyone: one children's team is enough to take it from their deck.
 function kidDeck(opening) {
@@ -398,7 +405,7 @@ function pointsOf(card) {
 }
 
 // bonus: the Superbe card whose rule this card is played under.
-function drawCard(theme = spaceTheme(page.match.teams[page.match.cur].pos), opening = false, bonus = null) {
+function drawCard(theme = superbeDue() ? 'Superbe' : spaceTheme(page.match.teams[page.match.cur].pos), opening = false, bonus = null) {
   // A skipped card is not drawn again straight away.
   const previous = page.match.card?.index;
   // Base cards, plus the packs of this match (a match keeps the packs it started with).
@@ -413,10 +420,10 @@ function drawCard(theme = spaceTheme(page.match.teams[page.match.cur].pos), open
     : active[Math.floor(Math.random() * active.length)].index;
   const superbe = page.cards[index].theme === 'Superbe';
   const direct = opening || (SPECIAL_THEMES.includes(theme) && !superbe) || !page.cards[index].questions[0].level;
-  const step = superbe ? 'bonus' : direct ? 'question' : 'eval';
-  page.match.card = { index, theme, step, note: null, opening, timeLeft: TIMER_SECONDS, move: 0, bonus, typed: null, right: null };
-  // Under a Superbe rule, a children's card (no rating step) starts at its fixed count.
-  if (bonus != null && step === 'question') page.match.card.move = pointsOf(page.match.card);
+  // "Total" asks the 10 questions in order: no rating.
+  const { inOrder } = ruleOf({ bonus });
+  const step = superbe ? 'bonus' : direct || inOrder ? 'question' : 'eval';
+  page.match.card = { index, theme, step, note: inOrder ? 1 : null, opening, timeLeft: TIMER_SECONDS, move: 0, bonus, run: null, typed: null, right: null };
   page.peek = false;
   $('ttcf-answer-input').value = '';
   save();
@@ -458,6 +465,19 @@ function playBonus(theme) {
   drawCard(theme, false, card.index);
 }
 
+// The Superbe rule a card is played under ({} for none), and how far it got.
+const ruleOf = ({ bonus }) => (bonus == null ? {} : RULES[page.cards[bonus].questions[0].rule] ?? {});
+const runOf = (card) => card.run ?? newRun();
+const outcome = (card, right) => settle(ruleOf(card), runOf(card), { right, note: card.note, points: pointsOf(card) });
+
+function bonusStatus(card) {
+  const rule = ruleOf(card);
+  const run = runOf(card);
+  if (rule.rounds) return t('bonusRound', { n: run.used.length + 1, total: rule.rounds, won: run.won });
+  if (rule.retry && run.used.length) return t('bonusRetry');
+  return run.missed ? t('bonusTryAgain') : '';
+}
+
 // On the card played under a Superbe rule: the rule stays in sight.
 function renderBonusRule(card) {
   const rule = $('ttcf-bonus-rule');
@@ -466,7 +486,11 @@ function renderBonusRule(card) {
   const bonus = page.cards[card.bonus];
   const title = document.createElement('strong');
   title.textContent = t('bonusRule', { subject: bonus.subject });
-  rule.replaceChildren(title, document.createTextNode(` ${bonus.questions[0].a || ''}`));
+  const status = document.createElement('strong');
+  status.className = 'bonus-status';
+  status.dataset.id = 'ttcf-bonus-status';
+  status.textContent = bonusStatus(card);
+  rule.replaceChildren(title, document.createTextNode(` ${bonus.questions[0].a || ''}`), status);
 }
 
 function cardQuestion(card) {
@@ -474,16 +498,18 @@ function cardQuestion(card) {
   return card.note === null ? questions[0] : questions.find((q) => parseInt(q.level, 10) === card.note);
 }
 
-// The rating step: 1 to 10, or a children's level's three difficulties.
-function renderBets(bets) {
-  $('ttcf-eval-text').textContent = t(bets ? 'betPick' : 'howMuch');
+// The rating step: 1 to 10 (fewer under some Superbe rules), or a children's level's three difficulties.
+function renderBets(bets, card) {
+  const rule = ruleOf(card);
+  const levels = openLevels(rule, runOf(card));
+  $('ttcf-eval-text').textContent = t(bets ? 'betPick' : rule.rounds || levels.length < 10 ? 'pickQuestion' : 'howMuch');
   const grid = $('ttcf-eval-grid');
   grid.classList.toggle('is-bets', Boolean(bets));
   [...grid.children].forEach((button, i) => {
     const note = i + 1;
-    button.hidden = Boolean(bets) && !bets[note];
+    button.hidden = bets ? !bets[note] : !levels.includes(note);
     button.textContent = bets?.[note] ? t(bets[note], { n: note }) : note;
-    button.toggleAttribute('data-tv-focus', note === (bets ? 3 : 1));
+    button.toggleAttribute('data-tv-focus', note === (bets ? 3 : levels[0]));
   });
 }
 
@@ -496,8 +522,11 @@ function renderCard() {
   const off = Boolean(card || page.walk);
   const draw = $('ttcf-draw-card-btn');
   const spin = $('ttcf-spin-btn');
-  draw.hidden = wheel;
-  spin.hidden = !wheel;
+  // A Superbe card is owed: drawn at once, the wheel does not spin for it.
+  const due = superbeDue();
+  draw.textContent = t(due ? 'drawSuperbe' : 'draw');
+  draw.hidden = wheel && !due;
+  spin.hidden = !wheel || due;
   draw.classList.toggle('is-off', off);
   spin.classList.toggle('is-off', off);
   draw.disabled = off;
@@ -518,7 +547,7 @@ function renderCard() {
   $('ttcf-card-subject').textContent = data.subject || '';
   const q = cardQuestion(card);
   const bets = KID_LEVELS.find(({ id }) => id === data.pack)?.bets;
-  renderBets(bets);
+  renderBets(bets, card);
   $('ttcf-selected-note').textContent = card.note ? t(bets?.[card.note] ?? 'level', { n: card.note }) : THEME_LABELS[page.lang][card.theme] || card.theme;
   $('ttcf-card-question').textContent = q ? q.q : t('noQuestion');
   $('ttcf-card-answer').textContent = q ? q.a : t('noAnswer');
@@ -552,14 +581,15 @@ function renderCard() {
   $('ttcf-show-answer-btn').textContent = t(typing ? 'giveUp' : 'showAnswer');
   // Not on a touch screen: its keyboard would cover the question.
   if (typing && !choice && turned && window.matchMedia('(pointer: fine)').matches) $('ttcf-answer-input').focus({ preventScroll: true });
+  $('ttcf-swap-btn').hidden = step !== 'question' || !canSwap(card);
   $('ttcf-card-flip').hidden = !flippable;
   $('ttcf-timer').hidden = !timed(card);
   paintTimer(card);
   if (face === 'answer') renderAnswerButtons(card);
-  // Until the answer shows, the question can be skipped or cancelled.
+  // Until the answer shows, the question can be cancelled.
   const open = !card.opening && step !== 'answer';
   $('ttcf-card-close').hidden = !open;
-  $('ttcf-skip-btn').hidden = !open;
+  $('ttcf-skip-btn').hidden = !canSkip(card);
   fitCard();
   // A new step: the focus moves to its main button (TV remote).
   setTimeout(() => window.MuchogamesTv?.focusScreen(), 0);
@@ -610,10 +640,10 @@ function renderStarterPicker(card) {
 
 function renderAnswerButtons(card) {
   renderStarterPicker(card);
-  // Challenge and Superbe rules move by their own count: set with + and −.
+  // A Challenge moves by its own count: set with + and −.
   // A checked miss moves nobody, whatever the rule.
   const missed = card.right === false;
-  const manual = !missed && (card.bonus != null || SPECIAL_THEMES.includes(card.theme)) && card.theme !== 'Gagner' && !card.opening;
+  const manual = !missed && SPECIAL_THEMES.includes(card.theme) && card.theme !== 'Gagner' && !card.opening;
   $('ttcf-manual-move').hidden = !manual;
   document.getElementById('validationButtons').hidden = manual;
   $('ttcf-move-value').textContent = String(card.move);
@@ -624,7 +654,10 @@ function renderAnswerButtons(card) {
   success.hidden = missed;
   fail.toggleAttribute('data-tv-focus', missed);
   if (card.opening) success.textContent = t(page.match.mode === 'wheel' ? 'toWheel' : 'toBoard');
-  else if (missed) fail.textContent = t('nextTurn');
+  else if (card.bonus != null) {
+    fail.textContent = bonusFail(outcome(card, false));
+    success.textContent = bonusSuccess(outcome(card, true));
+  } else if (missed) fail.textContent = t('nextTurn');
   else if (card.theme === 'Gagner') {
     fail.textContent = t('failStay');
     success.textContent = t('successWin');
@@ -632,6 +665,18 @@ function renderAnswerButtons(card) {
     fail.textContent = t('fail');
     success.textContent = t('success', { n: pointsOf(card) });
   }
+}
+
+function bonusFail({ run, redraw, move }) {
+  if (run) return t('failNext');
+  if (redraw) return t('failSuperbe');
+  if (move < 0) return t('failBack', { n: -move });
+  return move ? t('failTotal', { n: move }) : t('fail');
+}
+
+function bonusSuccess({ win, others, gain }) {
+  if (win) return t('successWin');
+  return t(others && page.match.teams.length > 1 ? 'successPush' : 'success', { n: gain, back: SETBACK });
 }
 
 // --- Typed answer ---
@@ -691,6 +736,14 @@ function askAnswer() {
 }
 
 function judge(card, typed, right) {
+  // "Deuxième chance": the first wrong answer only says so.
+  if (!right && typed && ruleOf(card).secondAnswer && !runOf(card).missed) {
+    card.run = { ...runOf(card), missed: true };
+    $('ttcf-answer-input').value = '';
+    page.face = null;
+    save();
+    return renderCard();
+  }
   Object.assign(card, { typed, right });
   if (!right) card.timeLeft = PASS_SECONDS;
   showAnswer();
@@ -708,14 +761,17 @@ function renderVerdict(card) {
 function selectNote(note) {
   const card = page.match?.card;
   if (!card || card.step !== 'eval') return;
-  // Under a Superbe rule the move starts at the rating, then + and −.
-  Object.assign(card, { note, step: 'question', timeLeft: TIMER_SECONDS, move: card.bonus != null ? note : card.move });
+  Object.assign(card, { note, step: 'question', timeLeft: TIMER_SECONDS });
   save();
   renderCard();
   startTimer();
 }
 
+// Under a "less than 10 s" rule, still in time.
+const isQuick = (card) => Boolean(ruleOf(card).quick) && card.timeLeft > TIMER_SECONDS - QUICK_SECONDS;
+
 function paintTimer(card) {
+  document.getElementById('timerFill').classList.toggle('is-quick', card.step === 'question' && isQuick(card));
   const total = card.right === false ? PASS_SECONDS : TIMER_SECONDS;
   document.getElementById('timerFill').style.width = card.opening ? '100%' : `${Math.min(1, card.timeLeft / total) * 100}%`;
 }
@@ -731,7 +787,7 @@ function startTimer() {
     if (!timed(card) || card.timeLeft <= 0) return stopTimer();
     card.timeLeft--;
     paintTimer(card);
-    if (card.right === false && card.timeLeft === 0) return endTurn(0);
+    if (card.right === false && card.timeLeft === 0) return finishQuestion(false);
     save();
   }, 1000);
 }
@@ -752,17 +808,43 @@ function cancelCard() {
 }
 
 // "Passer la question": another card of the same theme, same team.
+// Also on a card turned back from its answer, unless a checked answer already settled it.
+// Not once a Superbe rule moved on to another question of the card.
+const canSkip = (card) => !card.opening && !card.run?.used.length && (card.step !== 'answer' || (page.peek && card.right == null));
+
 function skipCard() {
   const card = page.match?.card;
-  if (!card || card.opening || card.step === 'answer') return;
+  if (!card || !canSkip(card)) return;
   stopTimer();
   drawCard(card.theme, false, card.bonus ?? null);
+}
+
+// "Encore une fois": another question on the same subject, once.
+const canSwap = (card) => Boolean(ruleOf(card).swap) && !runOf(card).swapped;
+
+function swapQuestion() {
+  const card = page.match?.card;
+  if (!card || card.step !== 'question' || !canSwap(card)) return;
+  nextQuestion(card, { ...runOf(card), used: [card.note], swapped: true });
+}
+
+// The same card goes on with another question: rated again, or the next one in order.
+function nextQuestion(card, run) {
+  const { inOrder } = ruleOf(card);
+  stopTimer();
+  Object.assign(card, { run, note: inOrder ? run.used.length + 1 : null, step: inOrder ? 'question' : 'eval', timeLeft: TIMER_SECONDS, typed: null, right: null });
+  page.peek = false;
+  $('ttcf-answer-input').value = '';
+  save();
+  renderCard();
+  if (inOrder) startTimer();
 }
 
 function showAnswer() {
   const card = page.match?.card;
   if (page.peek) return flipBack();
   if (!card || card.step !== 'question') return;
+  if (isQuick(card)) card.run = { ...runOf(card), quick: true };
   card.step = 'answer';
   save();
   turnCard(renderCard);
@@ -806,7 +888,18 @@ function changeMove(step) {
   save();
 }
 
-function endTurn(moveBy) {
+// Raté / Trouvé: the end of the turn, or the card's next question under a Superbe rule.
+function finishQuestion(right) {
+  const card = page.match?.card;
+  if (!card) return;
+  const { run, win, move, others, redraw } = outcome(card, right);
+  if (run) return nextQuestion(card, run);
+  if (win) return winMatch(page.match.teams[page.match.cur]);
+  endTurn(move, others, redraw);
+}
+
+// others: spaces the other teams move (back). redraw: a Superbe card next turn.
+function endTurn(moveBy, others = 0, redraw = false) {
   const match = page.match;
   if (!match?.card) return;
   const { opening } = match.card;
@@ -817,6 +910,10 @@ function endTurn(moveBy) {
   // Just dismissed the Débuter card: the first team now plays.
   if (!opening && team.pos >= LAST && moveBy > 0) return winMatch(team);
   if (!opening && team.pos < LAST) team.pos = Math.min(LAST, Math.max(0, team.pos + moveBy));
+  if (!opening) {
+    team.superbe = redraw;
+    for (const other of match.teams) if (other !== team) other.pos = Math.max(0, other.pos + others);
+  }
   if (!opening) match.cur = (match.cur + 1) % match.teams.length;
   save();
   if (team.pos !== from && !reducedMotion() && match.mode !== 'wheel') {
@@ -893,8 +990,9 @@ function bindControls() {
     'ttcf-card-close': cancelCard,
     'ttcf-card-flip': flipBack,
     'ttcf-skip-btn': skipCard,
-    'ttcf-fail-btn': () => endTurn(0),
-    'ttcf-success-btn': () => page.match?.card && endTurn(pointsOf(page.match.card)),
+    'ttcf-swap-btn': swapQuestion,
+    'ttcf-fail-btn': () => finishQuestion(false),
+    'ttcf-success-btn': () => finishQuestion(true),
     'ttcf-move-less': () => changeMove(-1),
     'ttcf-move-more': () => changeMove(1),
     'ttcf-move-confirm': () => endTurn(page.match?.card?.move ?? 0),

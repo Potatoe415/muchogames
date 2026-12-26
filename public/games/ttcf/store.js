@@ -11,7 +11,12 @@ const MAX_TEAMS = 8;
 const isInt = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
 
 function validTeam(team, i, last) {
-  return team?.id === i && typeof team.name === 'string' && team.name.length <= 40 && isInt(team.pos, 0, last) && (team.level == null || typeof team.level === 'string');
+  return team?.id === i && typeof team.name === 'string' && team.name.length <= 40 && isInt(team.pos, 0, last) && (team.level == null || typeof team.level === 'string') && (team.superbe == null || typeof team.superbe === 'boolean');
+}
+
+// How far a card played under a Superbe rule got (bonus.js).
+function validRun(run) {
+  return run == null || (Array.isArray(run.used) && run.used.length <= 10 && run.used.every((level) => isInt(level, 1, 10)) && isInt(run.won, 0, 100) && ['quick', 'swapped', 'missed'].every((key) => typeof run[key] === 'boolean'));
 }
 
 // cards null: the deck is not loaded yet, the card index is not checked.
@@ -28,6 +33,7 @@ function validCard(card, cards, last) {
     // A typed answer and its verdict.
     (card.typed == null || (typeof card.typed === 'string' && card.typed.length <= 120)) &&
     (card.right == null || typeof card.right === 'boolean') &&
+    validRun(card.run) &&
     // A card played under a Superbe card's rule: that card's index.
     (card.bonus == null || (isInt(card.bonus, 0, cards ? cards.length - 1 : Infinity) && (!cards || cards[card.bonus].theme === 'Superbe')))
   );

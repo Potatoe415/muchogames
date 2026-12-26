@@ -2175,7 +2175,8 @@
         {
           "level": null,
           "q": "Theme of your choice",
-          "a": "If the answer is right, you move twice as many spaces!"
+          "a": "If the answer is right, you move twice as many spaces!",
+          "rule": "twice"
         }
       ]
     },
@@ -2186,7 +2187,8 @@
         {
           "level": null,
           "q": "Theme of your choice",
-          "a": "If you get it wrong, you may give a second answer."
+          "a": "If you get it wrong, you may give a second answer.",
+          "rule": "second"
         }
       ]
     },
@@ -2197,7 +2199,8 @@
         {
           "level": null,
           "q": "Theme of your choice",
-          "a": "If you answer right in under 10 seconds, you move 3 more spaces."
+          "a": "If you answer right in under 10 seconds, you move 3 more spaces.",
+          "rule": "faster"
         }
       ]
     },

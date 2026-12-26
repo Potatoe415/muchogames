@@ -3480,7 +3480,8 @@
         {
           "level": null,
           "q": "Choix du Thème libre",
-          "a": "Si la réponse est bonne, tu avances de 10 cases au lieu de 5 !"
+          "a": "Si la réponse est bonne, tu avances de 10 cases au lieu de 5 !",
+          "rule": "twice"
         }
       ]
     },
@@ -3491,7 +3492,8 @@
         {
           "level": null,
           "q": "Choix du Thème libre",
-          "a": "Si tu te trompes, tu as le droit de donner une deuxième réponse."
+          "a": "Si tu te trompes, tu as le droit de donner une deuxième réponse.",
+          "rule": "second"
         }
       ]
     },
@@ -3502,7 +3504,8 @@
         {
           "level": null,
           "q": "Choix du Thème libre",
-          "a": "Demande de l'aide à qui tu veux. Si la réponse est bonne, tu avances de 5 cases."
+          "a": "Demande de l'aide à qui tu veux. Si la réponse est bonne, tu avances de 5 cases.",
+          "rule": "help"
         }
       ]
     },

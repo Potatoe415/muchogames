@@ -161,6 +161,7 @@
             <!-- True / false and multiple-choice cards: buttons (made by ttcf.js) instead of the field. -->
             <div class="answer-choice" data-id="ttcf-answer-choice" role="group" aria-label="Ta réponse" data-i18n-aria="yourAnswer" hidden></div>
             <button type="button" id="showAnswerBtn" class="btn secondary" data-id="ttcf-show-answer-btn" data-tv-focus>Voir la réponse</button>
+            <button type="button" class="btn secondary" data-id="ttcf-swap-btn" data-i18n="swapQuestion" hidden>Changer de question (1 fois)</button>
           </div>
 
           <div id="answerStep" hidden data-id="ttcf-answer-step">
@@ -188,7 +189,9 @@
             </div>
           </div>
 
-          <button type="button" class="btn card-skip" data-id="ttcf-skip-btn" data-i18n="skip" hidden>Passer la question</button>
+          <button type="button" class="btn card-skip" data-id="ttcf-skip-btn" aria-label="Passer la question" data-i18n-aria="skip" hidden>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 5l10 7-10 7z"/><path d="M19 5v14"/></svg>
+          </button>
         </div>
       </div>
       <!-- Under the card, so it does not turn with it. -->

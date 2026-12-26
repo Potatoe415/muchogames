@@ -32614,7 +32614,8 @@
         {
           "level": null,
           "q": "Tema Scolaire impuesto",
-          "a": "El equipo se autoevalúa sobre 10 en el tema. Si la pregunta propuesta no gusta al equipo, podrá cambiarla una vez por otra del mismo tema.\nEn caso de respuesta incorrecta, el equipo robará una nueva carta \"Es estupendo\" en el siguiente turno.",
+          "a": "Evalúate del 1 al 10 en el tema. Si la pregunta no te gusta, puedes cambiarla una vez por otra del mismo tema. Fallo: nueva carta Soberbio en el próximo turno.",
+          "rule": "again",
           "imposed": "Scolaire"
         }
       ]
@@ -32626,7 +32627,8 @@
         {
           "level": null,
           "q": "Tema libre a elegir",
-          "a": "2 preguntas a elegir sobre el mismo tema. Los puntos se acumulan si hay respuestas correctas.\nSi no hay ninguna respuesta correcta, el equipo retrocederá hasta la casilla \"No va nada bien\" más cercana."
+          "a": "Responde a 2 preguntas a tu elección sobre el mismo tema: sus puntos se suman. Ninguna respuesta correcta: retrocedes 5 casillas.",
+          "rule": "double"
         }
       ]
     },
@@ -32637,7 +32639,8 @@
         {
           "level": null,
           "q": "Tema Mature impuesto",
-          "a": "Si el equipo responde correctamente en menos de 10 segundos, los puntos se duplicarán.\nSi se superan los 10 segundos, esquema clásico del juego.\nEn caso de respuesta incorrecta, el equipo robará una nueva carta \"Es estupendo\" en el siguiente turno.",
+          "a": "Acierta en menos de 10 segundos (barra dorada): tus puntos se duplican. Después, puntos normales. Fallo: nueva carta Soberbio en el próximo turno.",
+          "rule": "fast",
           "imposed": "Mature"
         }
       ]
@@ -32649,7 +32652,8 @@
         {
           "level": null,
           "q": "Tema libre a elegir",
-          "a": "Si la respuesta es correcta, el equipo avanza tantas casillas como su nota autoevaluada y reparte una carta \"No va nada bien\" a cada equipo rival (para usarla en su siguiente turno).\nEn caso de respuesta incorrecta, el equipo robará una nueva carta \"Es estupendo\" en el siguiente turno."
+          "a": "Respuesta correcta: avanzas tu nota y cada equipo rival retrocede 5 casillas. Fallo: nueva carta Soberbio en el próximo turno.",
+          "rule": "gift"
         }
       ]
     },
@@ -32660,7 +32664,8 @@
         {
           "level": null,
           "q": "Tema libre a elegir",
-          "a": "Responde a las 10 preguntas del tema robado.\nAvanzarás una casilla por cada respuesta correcta."
+          "a": "Responde a las 10 preguntas del tema. Avanzas una casilla por respuesta correcta.",
+          "rule": "total"
         }
       ]
     },
@@ -32671,7 +32676,8 @@
         {
           "level": null,
           "q": "Tema Mature impuesto",
-          "a": "Responde a las 10 preguntas del tema robado.\nAvanzarás una casilla por cada respuesta correcta.",
+          "a": "Responde a las 10 preguntas del tema. Avanzas una casilla por respuesta correcta.",
+          "rule": "total",
           "imposed": "Mature"
         }
       ]
@@ -32683,7 +32689,8 @@
         {
           "level": null,
           "q": "Tema Mature impuesto",
-          "a": "Puntos duplicados si se responde correctamente a una pregunta de nivel igual o superior a 6/10.\nSi eliges una pregunta inferior a 6/10, esquema clásico del juego.\nEn caso de respuesta incorrecta, el equipo robará una nueva carta \"Es estupendo\" en el siguiente turno.",
+          "a": "A partir del nivel 6, una respuesta correcta duplica tus puntos. Por debajo, puntos normales. Fallo: nueva carta Soberbio en el próximo turno.",
+          "rule": "strong",
           "imposed": "Mature"
         }
       ]
@@ -32695,7 +32702,8 @@
         {
           "level": null,
           "q": "Tema libre a elegir",
-          "a": "Una vez conocido el tema, el equipo intenta responder a una pregunta 8, 9 o 10. En caso de respuesta incorrecta, el equipo tendrá derecho a elegir la pregunta que quiera sobre el mismo tema.\nSi responde mal a la segunda pregunta, el equipo robará una nueva carta \"Es estupendo\" en el siguiente turno."
+          "a": "Descubre el tema y responde a la pregunta 8, 9 o 10. Fallo: eliges otra pregunta, de cualquier nivel, del mismo tema. Otro fallo: nueva carta Soberbio en el próximo turno.",
+          "rule": "hot"
         }
       ]
     },
@@ -32706,7 +32714,8 @@
         {
           "level": null,
           "q": "Tema Scolaire impuesto",
-          "a": "Si el equipo responde correctamente a una pregunta superior a 5/10, avanza ese número de casillas, como de costumbre. Los demás equipos retroceden entonces hasta la casilla \"No va nada bien\" más cercana.\nEn caso de respuesta incorrecta, el equipo robará una nueva carta \"Es estupendo\" en el siguiente turno.\nSi se elige una pregunta igual o inferior a 5/10, esquema clásico del juego.",
+          "a": "Respuesta correcta en el nivel 6 o más: avanzas tu nota y los demás equipos retroceden 5 casillas. En el nivel 5 o menos, puntos normales. Fallo: nueva carta Soberbio en el próximo turno.",
+          "rule": "correct",
           "imposed": "Scolaire"
         }
       ]
@@ -32718,7 +32727,8 @@
         {
           "level": null,
           "q": "Tema libre a elegir",
-          "a": "Responde a la pregunta 10 y gana la partida.\nEn caso de respuesta incorrecta, el equipo podrá elegir otra pregunta del mismo tema y avanzar ese número de casillas, como de costumbre.\nSi vuelve a fallar, el equipo robará una nueva carta \"Es estupendo\" en el siguiente turno."
+          "a": "¡Responde a la pregunta 10 y gana la partida! Fallo: eliges otra pregunta del mismo tema para avanzar. Otro fallo: nueva carta Soberbio en el próximo turno.",
+          "rule": "jackpot"
         }
       ]
     },

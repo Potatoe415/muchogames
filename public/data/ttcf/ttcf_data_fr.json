@@ -32614,7 +32614,8 @@
         {
           "level": null,
           "q": "Thème Scolaire imposé",
-          "a": "L'équipe s'auto-évalue sur 10 sur le sujet. Si la question proposée ne plaît pas à l'équipe, elle pourra changer de question sur le même sujet une fois.\nEn cas de mauvaise réponse, l'équipe tirera une nouvelle carte \"C'est superbe\" au prochain tour.",
+          "a": "Note-toi de 1 à 10 sur le sujet. Si la question ne te plaît pas, tu peux en changer une fois, sur le même sujet. Raté : nouvelle carte Superbe au prochain tour.",
+          "rule": "again",
           "imposed": "Scolaire"
         }
       ]
@@ -32626,7 +32627,8 @@
         {
           "level": null,
           "q": "Choix du Thème libre",
-          "a": "2 questions au choix posées sur le même sujet. Cumul des points en cas de bonnes réponses.\nSi aucune bonne réponse, l'équipe reculera jusqu'à la case \"Ça va pas du tout\" la plus proche."
+          "a": "Réponds à 2 questions de ton choix sur le même sujet : leurs points s'additionnent. Aucune bonne réponse : tu recules de 5 cases.",
+          "rule": "double"
         }
       ]
     },
@@ -32637,7 +32639,8 @@
         {
           "level": null,
           "q": "Thème Mature imposé",
-          "a": "Si l'équipe répond correctement en moins de 10 secondes, les points seront alors doublés.\nEn cas de dépassement des 10 secondes, schéma classique du jeu.\nEn cas de mauvaise réponse, l'équipe tirera une nouvelle carte \"C'est superbe\" au prochain tour.",
+          "a": "Réponds juste en moins de 10 secondes (barre dorée) : tes points sont doublés. Après, points normaux. Raté : nouvelle carte Superbe au prochain tour.",
+          "rule": "fast",
           "imposed": "Mature"
         }
       ]
@@ -32649,7 +32652,8 @@
         {
           "level": null,
           "q": "Choix du Thème libre",
-          "a": "En cas de bonne réponse, l'équipe avance de sa note auto-évaluée et distribue une carte \"Ça va pas du tout\" à chaque équipe adverse (à utiliser dès leur prochain tour).\nEn cas de mauvaise réponse, l'équipe tirera une nouvelle carte \"C'est superbe\" au prochain tour."
+          "a": "Bonne réponse : tu avances de ta note et chaque équipe adverse recule de 5 cases. Raté : nouvelle carte Superbe au prochain tour.",
+          "rule": "gift"
         }
       ]
     },
@@ -32660,7 +32664,8 @@
         {
           "level": null,
           "q": "Choix du Thème libre",
-          "a": "Réponds aux 10 questions du sujet tiré.\nTu avanceras d'une case par bonne réponse."
+          "a": "Réponds aux 10 questions du sujet. Tu avances d'une case par bonne réponse.",
+          "rule": "total"
         }
       ]
     },
@@ -32671,7 +32676,8 @@
         {
           "level": null,
           "q": "Thème Mature imposé",
-          "a": "Réponds aux 10 questions du sujet tiré.\nTu avanceras d'une case par bonne réponse.",
+          "a": "Réponds aux 10 questions du sujet. Tu avances d'une case par bonne réponse.",
+          "rule": "total",
           "imposed": "Mature"
         }
       ]
@@ -32683,7 +32689,8 @@
         {
           "level": null,
           "q": "Thème Mature imposé",
-          "a": "Points doublés si réponse correcte à une question supérieure ou égale à 6/10.\nEn cas de choix d'une question inférieure à 6/10, schéma classique du jeu.\nEn cas de mauvaise réponse, l'équipe tirera une nouvelle carte \"C'est superbe\" au prochain tour.",
+          "a": "À partir du niveau 6, une bonne réponse double tes points. En dessous, points normaux. Raté : nouvelle carte Superbe au prochain tour.",
+          "rule": "strong",
           "imposed": "Mature"
         }
       ]
@@ -32695,7 +32702,8 @@
         {
           "level": null,
           "q": "Choix du Thème libre",
-          "a": "Après connaissance du sujet, l'équipe tente de répondre à une question 8, 9 ou 10. En cas de mauvaise réponse, l'équipe aura le droit de choisir la question qu'elle souhaite sur le même sujet.\nEn cas de mauvaise réponse à la seconde question, l'équipe tirera une nouvelle carte \"C'est superbe\" au prochain tour."
+          "a": "Découvre le sujet, puis réponds à la question 8, 9 ou 10. Raté : tu choisis une autre question, de n'importe quel niveau, sur le même sujet. Encore raté : nouvelle carte Superbe au prochain tour.",
+          "rule": "hot"
         }
       ]
     },
@@ -32706,7 +32714,8 @@
         {
           "level": null,
           "q": "Thème Scolaire imposé",
-          "a": "En cas de réponse correcte à une question supérieure à 5/10, l'équipe avance d'autant de cases, comme d'habitude. Les autres équipes reculeront alors jusqu'à la case \"Ça va pas du tout\" la plus proche.\nEn cas de mauvaise réponse, l'équipe tirera une nouvelle carte \"C'est superbe\" au prochain tour.\nEn cas de choix d'une question inférieure ou égale à 5/10, schéma classique du jeu.",
+          "a": "Bonne réponse au niveau 6 ou plus : tu avances de ta note et les autres équipes reculent de 5 cases. Au niveau 5 ou moins, points normaux. Raté : nouvelle carte Superbe au prochain tour.",
+          "rule": "correct",
           "imposed": "Scolaire"
         }
       ]
@@ -32718,7 +32727,8 @@
         {
           "level": null,
           "q": "Choix du Thème libre",
-          "a": "Réponds à la question 10 et gagne la partie.\nEn cas de mauvaise réponse, l'équipe pourra choisir une autre question sur le même sujet et avancer d'autant de cases, comme d'habitude.\nEn cas de nouvelle mauvaise réponse, l'équipe tirera une nouvelle carte \"C'est superbe\" au prochain tour."
+          "a": "Réponds à la question 10 et gagne la partie ! Raté : tu choisis une autre question sur le même sujet pour avancer. Encore raté : nouvelle carte Superbe au prochain tour.",
+          "rule": "jackpot"
         }
       ]
     },

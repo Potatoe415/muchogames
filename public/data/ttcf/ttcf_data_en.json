@@ -32614,7 +32614,8 @@
         {
           "level": null,
           "q": "Imposed Scolaire theme",
-          "a": "The team rates itself out of 10 on the topic. If the team doesn't like the proposed question, it may change the question on the same topic once.\nIn case of a wrong answer, the team will draw a new \"It's superb\" card on the next turn.",
+          "a": "Rate yourself from 1 to 10 on the subject. If you don't like the question, you may change it once, on the same subject. Missed: a new Superb card next turn.",
+          "rule": "again",
           "imposed": "Scolaire"
         }
       ]
@@ -32626,7 +32627,8 @@
         {
           "level": null,
           "q": "Free choice of theme",
-          "a": "2 questions of your choice on the same topic. Points add up for correct answers.\nIf neither answer is correct, the team moves back to the nearest \"Not good at all\" space."
+          "a": "Answer 2 questions of your choice on the same subject: their points add up. No right answer: you move back 5 spaces.",
+          "rule": "double"
         }
       ]
     },
@@ -32637,7 +32639,8 @@
         {
           "level": null,
           "q": "Imposed Mature theme",
-          "a": "If the team answers correctly in under 10 seconds, the points are doubled.\nIf it takes more than 10 seconds, the usual game rules apply.\nIn case of a wrong answer, the team will draw a new \"It's superb\" card on the next turn.",
+          "a": "Answer right in under 10 seconds (gold bar): your points are doubled. After that, normal points. Missed: a new Superb card next turn.",
+          "rule": "fast",
           "imposed": "Mature"
         }
       ]
@@ -32649,7 +32652,8 @@
         {
           "level": null,
           "q": "Free choice of theme",
-          "a": "With a correct answer, the team moves forward by its self-rated score and hands a \"Not good at all\" card to each opposing team (to be used on their very next turn).\nIn case of a wrong answer, the team will draw a new \"It's superb\" card on the next turn."
+          "a": "Right answer: you move by your rating and every other team moves back 5 spaces. Missed: a new Superb card next turn.",
+          "rule": "gift"
         }
       ]
     },
@@ -32660,7 +32664,8 @@
         {
           "level": null,
           "q": "Free choice of theme",
-          "a": "Answer the 10 questions of the drawn topic.\nYou move forward one space per correct answer."
+          "a": "Answer the 10 questions on the subject. You move one space per right answer.",
+          "rule": "total"
         }
       ]
     },
@@ -32671,7 +32676,8 @@
         {
           "level": null,
           "q": "Imposed Mature theme",
-          "a": "Answer the 10 questions of the drawn topic.\nYou move forward one space per correct answer.",
+          "a": "Answer the 10 questions on the subject. You move one space per right answer.",
+          "rule": "total",
           "imposed": "Mature"
         }
       ]
@@ -32683,7 +32689,8 @@
         {
           "level": null,
           "q": "Imposed Mature theme",
-          "a": "Points doubled for a correct answer to a question rated 6/10 or higher.\nIf you choose a question below 6/10, the usual game rules apply.\nIn case of a wrong answer, the team will draw a new \"It's superb\" card on the next turn.",
+          "a": "From level 6 up, a right answer doubles your points. Below that, normal points. Missed: a new Superb card next turn.",
+          "rule": "strong",
           "imposed": "Mature"
         }
       ]
@@ -32695,7 +32702,8 @@
         {
           "level": null,
           "q": "Free choice of theme",
-          "a": "Once the topic is known, the team tries to answer a question 8, 9 or 10. In case of a wrong answer, the team may choose any question it wants on the same topic.\nIn case of a wrong answer to the second question, the team will draw a new \"It's superb\" card on the next turn."
+          "a": "See the subject, then answer question 8, 9 or 10. Missed: pick another question, of any level, on the same subject. Missed again: a new Superb card next turn.",
+          "rule": "hot"
         }
       ]
     },
@@ -32706,7 +32714,8 @@
         {
           "level": null,
           "q": "Imposed Scolaire theme",
-          "a": "If the team answers correctly a question rated above 5/10, it moves forward that many spaces, as usual. The other teams then move back to the nearest \"Not good at all\" space.\nIn case of a wrong answer, the team will draw a new \"It's superb\" card on the next turn.\nIf a question rated 5/10 or lower is chosen, the usual game rules apply.",
+          "a": "Right answer at level 6 or more: you move by your rating and the other teams move back 5 spaces. At level 5 or less, normal points. Missed: a new Superb card next turn.",
+          "rule": "correct",
           "imposed": "Scolaire"
         }
       ]
@@ -32718,7 +32727,8 @@
         {
           "level": null,
           "q": "Free choice of theme",
-          "a": "Answer question 10 and win the game.\nIn case of a wrong answer, the team may choose another question on the same topic and move forward that many spaces, as usual.\nIn case of another wrong answer, the team will draw a new \"It's superb\" card on the next turn."
+          "a": "Answer question 10 and win the match! Missed: pick another question on the same subject to move forward. Missed again: a new Superb card next turn.",
+          "rule": "jackpot"
         }
       ]
     },

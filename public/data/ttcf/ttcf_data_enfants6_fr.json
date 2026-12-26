@@ -2175,7 +2175,8 @@
         {
           "level": null,
           "q": "Choix du Thème libre",
-          "a": "Si la réponse est bonne, tu avances de deux fois plus de cases !"
+          "a": "Si la réponse est bonne, tu avances de deux fois plus de cases !",
+          "rule": "twice"
         }
       ]
     },
@@ -2186,7 +2187,8 @@
         {
           "level": null,
           "q": "Choix du Thème libre",
-          "a": "Si tu te trompes, tu as le droit de donner une deuxième réponse."
+          "a": "Si tu te trompes, tu as le droit de donner une deuxième réponse.",
+          "rule": "second"
         }
       ]
     },
@@ -2197,7 +2199,8 @@
         {
           "level": null,
           "q": "Choix du Thème libre",
-          "a": "Si tu réponds juste en moins de 10 secondes, tu avances de 3 cases en plus."
+          "a": "Si tu réponds juste en moins de 10 secondes, tu avances de 3 cases en plus.",
+          "rule": "faster"
         }
       ]
     },

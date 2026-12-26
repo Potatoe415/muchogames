@@ -3480,7 +3480,8 @@
         {
           "level": null,
           "q": "Tema a elegir",
-          "a": "¡Si la respuesta es correcta, avanzas 10 casillas en vez de 5!"
+          "a": "¡Si la respuesta es correcta, avanzas 10 casillas en vez de 5!",
+          "rule": "twice"
         }
       ]
     },
@@ -3491,7 +3492,8 @@
         {
           "level": null,
           "q": "Tema a elegir",
-          "a": "Si te equivocas, puedes dar una segunda respuesta."
+          "a": "Si te equivocas, puedes dar una segunda respuesta.",
+          "rule": "second"
         }
       ]
     },
@@ -3502,7 +3504,8 @@
         {
           "level": null,
           "q": "Tema a elegir",
-          "a": "Pide ayuda a quien quieras. Si la respuesta es correcta, avanzas 5 casillas."
+          "a": "Pide ayuda a quien quieras. Si la respuesta es correcta, avanzas 5 casillas.",
+          "rule": "help"
         }
       ]
     },
