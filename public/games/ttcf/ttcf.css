@@ -359,6 +359,20 @@ body {
   display: none;
 }
 
+/* The malus icon takes room: a narrow phone keeps the whole team name. */
+@media (max-width: 480px) {
+  .card-turn p:has([data-id$="-malus"]) {
+    gap: 0.25rem;
+    padding-right: 0.3rem;
+    font-size: 1rem;
+  }
+
+  .card-turn p:has([data-id$="-malus"]) .turn-avatar {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+}
+
 body:has(.modal:not([hidden], .is-opening)) :is(.nav-title, .board-header) {
   visibility: hidden;
 }

@@ -316,15 +316,26 @@ function quitMatch() {
   showScreen('dashboard');
 }
 
+// A card under a « Ça va pas du tout » rule, its own face or the one played under it.
+const isMalus = (card) => card.theme === 'Malus' || (card.bonus != null && page.cards[card.bonus].theme === 'Malus');
+
 function renderTurnBanner() {
   const { teams, cur } = page.match;
   // While a token walks, the banner still shows the team that moves.
   const turn = page.walk?.id ?? cur;
+  // This turn is a malus one: owed, or the open card is one.
+  const { card } = page.match;
+  const malus = !page.walk && !card?.opening && (teams[turn].owed === 'Malus' || Boolean(card && isMalus(card)));
   // On the board, and above the card that covers it.
   for (const id of ['ttcf-turn-indicator', 'ttcf-card-turn']) {
     const label = document.createElement('span');
     label.textContent = t('turnOf', { name: teams[turn].name });
     $(id).replaceChildren(picture(TOKEN_ART[turn], 'turn-avatar'), label);
+    if (!malus) continue;
+    const icon = picture('./assets/medallions/malus.webp', 'turn-avatar');
+    icon.alt = THEME_LABELS[page.lang].Malus;
+    icon.dataset.id = `${id}-malus`;
+    $(id).append(icon);
   }
 }
 
@@ -446,6 +457,7 @@ function drawCard(theme = turnTheme(spaceTheme(playingTeam().pos)), opening = fa
   page.peek = false;
   $('ttcf-answer-input').value = '';
   save();
+  renderTurnBanner();
   renderCard();
   // The Débuter card has no 30 s timer.
   if (step === 'question' && !opening) startTimer();
@@ -867,7 +879,7 @@ function cancelCard() {
   if (!card || card.opening || card.step === 'answer') return;
   stopTimer();
   // No way around a malus: the next card is one too.
-  if (card.theme === 'Malus' || (card.bonus != null && page.cards[card.bonus].theme === 'Malus')) playingTeam().owed = 'Malus';
+  if (isMalus(card)) playingTeam().owed = 'Malus';
   page.match.card = null;
   save();
   renderMatch();
