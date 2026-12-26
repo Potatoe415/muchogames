@@ -7,6 +7,7 @@ import { LAST, THEMES, TOKEN_ART, medallionArt, picture, renderBoard, spaceTheme
 import { CURSED_BACK, CURSED_WINS, QUICK_SECONDS, RULES, SETBACK, newRun, openLevels, roundsOf, settle } from './bonus.js';
 import { cardChoices, recallQuestion } from './choices.js';
 import { COPY, LANGS, THEME_LABELS, translate } from './i18n.js';
+import { bindKeyboard } from './keyboard.js';
 import { clearMatch, hasMatch, loadMatch, previousTurn, readMode, readMuted, readSubtitles, snapshot, storeMatch, storeMode, storeMuted, storeSubtitles } from './store.js';
 import { createWheel } from './wheel.js';
 
@@ -1384,6 +1385,7 @@ async function loadCards(lang) {
 async function init() {
   window.GameHeader?.initOptionsPanel(document.getElementById('settingsButton'), document.getElementById('settingsPanel'));
   bindControls();
+  bindKeyboard(() => page.turning);
   bindLangMenu();
   window.addEventListener('pagehide', save);
   window.addEventListener('resize', fitCard);
