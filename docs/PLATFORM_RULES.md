@@ -363,9 +363,11 @@ from 2026-11-02; existing games are brought to it one by one by the owner.
   before any `await`: it asks for fullscreen and a screen wake lock
   (refusals ignored). Millionaire uses it too and keeps only its zoomed
   layout in its own `tv.js`.
-- TV behaviour turns on from `?tv=1` (`?tv=0` off, remembered per game) or
-  a TV user agent. The layout never depends on it: it follows the screen
-  size.
+- TV behaviour turns on from `?tv=1` (`?tv=0` off, remembered per game), a
+  TV user agent, or the first arrow key on an Android device, unless
+  `?tv=0` was asked (TV Bro poses as a tablet, decision 0068). It can so
+  turn on after load: read `MuchogamesTv.isOn()` when needed, never once at
+  startup. The layout never depends on it: it follows the screen size.
 - Not statically checkable: verify in the browser at 960×540, 1920×1080
   and 3840×2160 with the keyboard arrows, Enter and Escape only, then on a
   real TV.
