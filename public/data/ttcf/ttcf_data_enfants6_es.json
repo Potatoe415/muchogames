@@ -2236,6 +2236,426 @@
           "a": "En caso de empate, empieza el más joven."
         }
       ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Los números",
+      "questions": [
+        {
+          "level": 3,
+          "q": "¿Cuánto es 9 + 6?",
+          "a": "15"
+        },
+        {
+          "level": 6,
+          "q": "¿Cuánto es 45 − 18?",
+          "a": "27"
+        },
+        {
+          "level": 9,
+          "q": "¿Cuánto es 8 × 9?",
+          "a": "72"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "La gramática",
+      "questions": [
+        {
+          "level": 3,
+          "q": "¿Cuál es el plural de «pez»?",
+          "a": "Peces"
+        },
+        {
+          "level": 6,
+          "q": "¿Cuál es el femenino de «león»?",
+          "a": "Leona"
+        },
+        {
+          "level": 9,
+          "q": "En «La niña pequeña canta», ¿cuál es el adjetivo?",
+          "a": "Pequeña"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "La geografía",
+      "questions": [
+        {
+          "level": 3,
+          "q": "¿Cuál es la capital de Italia?",
+          "a": "Roma"
+        },
+        {
+          "level": 6,
+          "q": "¿Qué río pasa por París?",
+          "a": "El Sena"
+        },
+        {
+          "level": 9,
+          "q": "¿Cuál es la capital de Japón?",
+          "a": "Tokio"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "La geometría",
+      "questions": [
+        {
+          "level": 3,
+          "q": "¿Cuántos lados tiene un rectángulo?",
+          "a": "4"
+        },
+        {
+          "level": 6,
+          "q": "¿Cuántos lados tiene un pentágono?",
+          "a": "5"
+        },
+        {
+          "level": 9,
+          "q": "¿Cuántas caras tiene un cubo?",
+          "a": "6"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Las medidas",
+      "questions": [
+        {
+          "level": 3,
+          "q": "¿Cuántos centímetros hay en un metro?",
+          "a": "100"
+        },
+        {
+          "level": 6,
+          "q": "¿Cuántos gramos hay en un kilo?",
+          "a": "1000"
+        },
+        {
+          "level": 9,
+          "q": "¿Cuántos segundos hay en 3 minutos?",
+          "a": "180"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La salud",
+      "questions": [
+        {
+          "level": 3,
+          "q": "¿A quién vas a ver para curar una caries?",
+          "a": "Al dentista"
+        },
+        {
+          "level": 6,
+          "q": "¿Con qué se mide la fiebre?",
+          "a": "Con un termómetro"
+        },
+        {
+          "level": 9,
+          "q": "¿Qué foto especial permite ver los huesos?",
+          "a": "Una radiografía"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La seguridad",
+      "questions": [
+        {
+          "level": 3,
+          "q": "¿De qué color es el muñeco cuando los peatones pueden cruzar?",
+          "a": "Verde"
+        },
+        {
+          "level": 6,
+          "q": "¿Qué número de emergencias funciona en toda Europa?",
+          "a": "112"
+        },
+        {
+          "level": 9,
+          "q": "¿Por qué lado de la carretera se conduce en Inglaterra?",
+          "a": "Por la izquierda"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "En el jardín",
+      "questions": [
+        {
+          "level": 3,
+          "q": "¿Qué se planta en la tierra para que crezca una flor?",
+          "a": "Una semilla (o un bulbo)"
+        },
+        {
+          "level": 6,
+          "q": "¿En qué árbol crecen las manzanas?",
+          "a": "En el manzano"
+        },
+        {
+          "level": 9,
+          "q": "¿Con qué fruta se hace el vino?",
+          "a": "Con la uva"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La compra",
+      "questions": [
+        {
+          "level": 3,
+          "q": "¿Qué tendero vende la carne?",
+          "a": "El carnicero"
+        },
+        {
+          "level": 6,
+          "q": "Compras 2 helados de 3 euros cada uno. ¿Cuánto pagas?",
+          "a": "6 euros"
+        },
+        {
+          "level": 9,
+          "q": "Tienes 20 euros y gastas 13. ¿Cuánto te queda?",
+          "a": "7 euros"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "El hogar y el correo",
+      "questions": [
+        {
+          "level": 3,
+          "q": "¿Qué se pega en un sobre antes de enviarlo?",
+          "a": "Un sello"
+        },
+        {
+          "level": 6,
+          "q": "¿En qué aparato se hornean los pasteles?",
+          "a": "En el horno"
+        },
+        {
+          "level": 9,
+          "q": "¿Cómo se llama quien instala cables y enchufes?",
+          "a": "Electricista"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Los superhéroes",
+      "questions": [
+        {
+          "level": 3,
+          "q": "¿Qué superhéroe lleva un murciélago en el traje?",
+          "a": "Batman"
+        },
+        {
+          "level": 6,
+          "q": "¿Qué superhéroe se vuelve enorme y verde cuando se enfada?",
+          "a": "Hulk"
+        },
+        {
+          "level": 9,
+          "q": "¿Cómo se llama el martillo de Thor: Mjolnir o Excalibur?",
+          "a": "Mjolnir"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Películas de animación",
+      "questions": [
+        {
+          "level": 3,
+          "q": "¿De qué color es el ogro Shrek?",
+          "a": "Verde"
+        },
+        {
+          "level": 6,
+          "q": "¿Cómo se llama el panda de Kung Fu Panda?",
+          "a": "Po"
+        },
+        {
+          "level": 9,
+          "q": "En Aladdín, ¿quién sale de la lámpara mágica?",
+          "a": "El Genio"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Deportes y juegos",
+      "questions": [
+        {
+          "level": 3,
+          "q": "¿Con qué se golpea la pelota en tenis?",
+          "a": "Con una raqueta"
+        },
+        {
+          "level": 6,
+          "q": "En ajedrez, ¿qué pieza se mueve en forma de L?",
+          "a": "El caballo"
+        },
+        {
+          "level": 9,
+          "q": "¿Cuántos jugadores de un equipo de baloncesto hay en la cancha?",
+          "a": "5"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Cuentos famosos",
+      "questions": [
+        {
+          "level": 3,
+          "q": "¿Quién se come a la abuela de Caperucita Roja?",
+          "a": "El lobo"
+        },
+        {
+          "level": 6,
+          "q": "¿Qué gato de cuento lleva botas?",
+          "a": "El Gato con Botas"
+        },
+        {
+          "level": 9,
+          "q": "¿Qué deja Pulgarcito la primera vez para volver a casa?",
+          "a": "Piedrecitas (o piedras)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La música",
+      "questions": [
+        {
+          "level": 3,
+          "q": "¿En cuál se sopla: la flauta o el tambor?",
+          "a": "La flauta"
+        },
+        {
+          "level": 6,
+          "q": "¿Cuántas cuerdas tiene un violín?",
+          "a": "4"
+        },
+        {
+          "level": 9,
+          "q": "¿Qué instrumento con fuelle se apoya en el pecho: el acordeón o el arpa?",
+          "a": "El acordeón"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Animales sorprendentes",
+      "questions": [
+        {
+          "level": 3,
+          "q": "¿Qué animal tiene melena y ruge?",
+          "a": "El león"
+        },
+        {
+          "level": 6,
+          "q": "¿Qué animal construye presas en los ríos?",
+          "a": "El castor"
+        },
+        {
+          "level": 9,
+          "q": "¿Qué animal muy lento vive colgado boca abajo de las ramas?",
+          "a": "El perezoso"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "El mar",
+      "questions": [
+        {
+          "level": 3,
+          "q": "¿Qué animal marino tiene cinco brazos y nombre de astro?",
+          "a": "La estrella de mar"
+        },
+        {
+          "level": 6,
+          "q": "¿Qué pez grande asoma la aleta y tiene muchos dientes?",
+          "a": "El tiburón"
+        },
+        {
+          "level": 9,
+          "q": "¿Qué mamífero marino tiene un largo colmillo como un unicornio?",
+          "a": "El narval"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Verdadero o falso",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Verdadero o falso: los peces tienen plumas.",
+          "a": "Falso"
+        },
+        {
+          "level": 6,
+          "q": "Verdadero o falso: el Sol sale por el este.",
+          "a": "Verdadero"
+        },
+        {
+          "level": 9,
+          "q": "Verdadero o falso: los elefantes pueden saltar.",
+          "a": "Falso"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Adivinanzas",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Tengo agujas y doy la hora. ¿Qué soy?",
+          "a": "Un reloj"
+        },
+        {
+          "level": 6,
+          "q": "Tengo páginas y cuento historias. ¿Qué soy?",
+          "a": "Un libro"
+        },
+        {
+          "level": 9,
+          "q": "Cuanto más seco, más me mojo. ¿Qué soy?",
+          "a": "Una toalla"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Cielo y subsuelo",
+      "questions": [
+        {
+          "level": 3,
+          "q": "¿Qué nave lleva a los astronautas al espacio?",
+          "a": "Un cohete"
+        },
+        {
+          "level": 6,
+          "q": "¿Qué animalito cava túneles y deja montoncitos en el jardín?",
+          "a": "El topo"
+        },
+        {
+          "level": 9,
+          "q": "¿Cómo se llama la montaña que echa lava?",
+          "a": "Un volcán"
+        }
+      ]
     }
   ]
 }

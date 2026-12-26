@@ -3541,6 +3541,226 @@
           "a": "Tout le monde rugit en même temps, puis on vote."
         }
       ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Petits savants",
+      "questions": [
+        {
+          "level": null,
+          "q": "Combien de pattes a un chat ?",
+          "a": "4"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Petits savants",
+      "questions": [
+        {
+          "level": null,
+          "q": "De quelle couleur est un citron ?",
+          "a": "Jaune"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Petits savants",
+      "questions": [
+        {
+          "level": null,
+          "q": "Combien de roues a une voiture ?",
+          "a": "4"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Petits savants",
+      "questions": [
+        {
+          "level": null,
+          "q": "De quelle couleur est une grenouille ?",
+          "a": "Verte"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Petits savants",
+      "questions": [
+        {
+          "level": null,
+          "q": "Combien d'oreilles as-tu ?",
+          "a": "2"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Comme les grands",
+      "questions": [
+        {
+          "level": null,
+          "q": "Avec quoi se sèche-t-on après le bain ?",
+          "a": "Une serviette"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Comme les grands",
+      "questions": [
+        {
+          "level": null,
+          "q": "Que met-on pour dormir ?",
+          "a": "Un pyjama"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Comme les grands",
+      "questions": [
+        {
+          "level": null,
+          "q": "Dans quoi boit-on de l'eau ?",
+          "a": "Un verre"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Comme les grands",
+      "questions": [
+        {
+          "level": null,
+          "q": "Que met-on sur ses mains quand il fait très froid ?",
+          "a": "Des gants (ou des moufles)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Comme les grands",
+      "questions": [
+        {
+          "level": null,
+          "q": "Où jette-t-on un papier sale ?",
+          "a": "À la poubelle"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Pour s'amuser",
+      "questions": [
+        {
+          "level": null,
+          "q": "Avec quoi dessine-t-on de toutes les couleurs ?",
+          "a": "Des crayons (ou des feutres)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Pour s'amuser",
+      "questions": [
+        {
+          "level": null,
+          "q": "Sur quoi pédale-t-on pour avancer ?",
+          "a": "Un vélo"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Pour s'amuser",
+      "questions": [
+        {
+          "level": null,
+          "q": "Où nage-t-on avec des brassards ?",
+          "a": "À la piscine (ou à la mer)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Pour s'amuser",
+      "questions": [
+        {
+          "level": null,
+          "q": "Que fabrique-t-on avec de la neige, avec une carotte pour le nez ?",
+          "a": "Un bonhomme de neige"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Pour s'amuser",
+      "questions": [
+        {
+          "level": null,
+          "q": "Que lit-on avec toi avant de dormir ?",
+          "a": "Une histoire (ou un livre)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Drôles de questions",
+      "questions": [
+        {
+          "level": null,
+          "q": "Est-ce qu'une vache peut conduire un bus ?",
+          "a": "Non"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Drôles de questions",
+      "questions": [
+        {
+          "level": null,
+          "q": "Met-on ses chaussettes sur les oreilles ?",
+          "a": "Non (aux pieds)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Drôles de questions",
+      "questions": [
+        {
+          "level": null,
+          "q": "Qu'est-ce qui est le plus petit : une fourmi ou un cheval ?",
+          "a": "Une fourmi"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Drôles de questions",
+      "questions": [
+        {
+          "level": null,
+          "q": "Quel animal dit « cot cot » ?",
+          "a": "La poule"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Drôles de questions",
+      "questions": [
+        {
+          "level": null,
+          "q": "La glace au soleil, est-ce qu'elle fond ou est-ce qu'elle gèle ?",
+          "a": "Elle fond"
+        }
+      ]
     }
   ]
 }

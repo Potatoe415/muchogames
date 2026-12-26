@@ -2236,6 +2236,426 @@
           "a": "En cas d'égalité, c'est le plus jeune qui commence."
         }
       ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Les nombres",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Combien font 9 + 6 ?",
+          "a": "15"
+        },
+        {
+          "level": 6,
+          "q": "Combien font 45 − 18 ?",
+          "a": "27"
+        },
+        {
+          "level": 9,
+          "q": "Combien font 8 × 9 ?",
+          "a": "72"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "La grammaire",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Quel est le pluriel de « un animal » ?",
+          "a": "Des animaux"
+        },
+        {
+          "level": 6,
+          "q": "Quel est le féminin de « lion » ?",
+          "a": "Lionne"
+        },
+        {
+          "level": 9,
+          "q": "Dans « La petite fille chante », quel mot est l'adjectif ?",
+          "a": "Petite"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "La géographie",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Quelle est la capitale de l'Italie ?",
+          "a": "Rome"
+        },
+        {
+          "level": 6,
+          "q": "Quel fleuve traverse Paris ?",
+          "a": "La Seine"
+        },
+        {
+          "level": 9,
+          "q": "Quelle est la capitale du Japon ?",
+          "a": "Tokyo"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "La géométrie",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Combien de côtés a un rectangle ?",
+          "a": "4"
+        },
+        {
+          "level": 6,
+          "q": "Combien de côtés a un pentagone ?",
+          "a": "5"
+        },
+        {
+          "level": 9,
+          "q": "Combien de faces a un cube ?",
+          "a": "6"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Les mesures",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Combien de centimètres y a-t-il dans un mètre ?",
+          "a": "100"
+        },
+        {
+          "level": 6,
+          "q": "Combien de grammes y a-t-il dans un kilo ?",
+          "a": "1000"
+        },
+        {
+          "level": 9,
+          "q": "Combien de secondes y a-t-il dans 3 minutes ?",
+          "a": "180"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La santé",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Chez qui va-t-on pour soigner une carie ?",
+          "a": "Le dentiste"
+        },
+        {
+          "level": 6,
+          "q": "Avec quel objet mesure-t-on la fièvre ?",
+          "a": "Un thermomètre"
+        },
+        {
+          "level": 9,
+          "q": "Quelle photo spéciale permet de voir les os ?",
+          "a": "Une radio (ou une radiographie)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "La sécurité",
+      "questions": [
+        {
+          "level": 3,
+          "q": "De quelle couleur est le bonhomme quand les piétons peuvent traverser ?",
+          "a": "Vert"
+        },
+        {
+          "level": 6,
+          "q": "En France, quel numéro appelle les pompiers ?",
+          "a": "18 (ou 112)"
+        },
+        {
+          "level": 9,
+          "q": "Sur quel côté de la route roule-t-on en Angleterre ?",
+          "a": "À gauche"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Au jardin",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Que plante-t-on dans la terre pour faire pousser une fleur ?",
+          "a": "Une graine (ou un bulbe)"
+        },
+        {
+          "level": 6,
+          "q": "Sur quel arbre poussent les pommes ?",
+          "a": "Le pommier"
+        },
+        {
+          "level": 9,
+          "q": "Avec quel fruit fait-on le vin ?",
+          "a": "Le raisin"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Les courses",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Chez quel commerçant achète-t-on la viande ?",
+          "a": "Le boucher"
+        },
+        {
+          "level": 6,
+          "q": "Tu achètes 2 glaces à 3 euros chacune. Combien paies-tu ?",
+          "a": "6 euros"
+        },
+        {
+          "level": 9,
+          "q": "Tu as 20 euros et tu dépenses 13 euros. Combien te reste-t-il ?",
+          "a": "7 euros"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Le courrier et la maison",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Que colle-t-on sur une enveloppe avant de la poster ?",
+          "a": "Un timbre"
+        },
+        {
+          "level": 6,
+          "q": "Quel appareil fait cuire les gâteaux ?",
+          "a": "Le four"
+        },
+        {
+          "level": 9,
+          "q": "Comment s'appelle le métier de celui qui installe les fils et les prises ?",
+          "a": "Électricien"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Les super-héros",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Quel super-héros a un costume avec une chauve-souris ?",
+          "a": "Batman"
+        },
+        {
+          "level": 6,
+          "q": "Quel super-héros devient énorme et tout vert quand il se fâche ?",
+          "a": "Hulk"
+        },
+        {
+          "level": 9,
+          "q": "Comment s'appelle le marteau que porte Thor : Mjöllnir ou Excalibur ?",
+          "a": "Mjöllnir"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Les films animés",
+      "questions": [
+        {
+          "level": 3,
+          "q": "De quelle couleur est l'ogre Shrek ?",
+          "a": "Vert"
+        },
+        {
+          "level": 6,
+          "q": "Dans Kung Fu Panda, comment s'appelle le panda ?",
+          "a": "Po"
+        },
+        {
+          "level": 9,
+          "q": "Dans Aladdin, qui sort de la lampe magique ?",
+          "a": "Le Génie"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Sports et jeux",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Avec quoi frappe-t-on la balle au tennis ?",
+          "a": "Une raquette"
+        },
+        {
+          "level": 6,
+          "q": "Aux échecs, quelle pièce avance en forme de L ?",
+          "a": "Le cavalier"
+        },
+        {
+          "level": 9,
+          "q": "Combien de joueurs d'une équipe de basket sont sur le terrain ?",
+          "a": "5"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Contes célèbres",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Qui mange la grand-mère du Petit Chaperon rouge ?",
+          "a": "Le loup"
+        },
+        {
+          "level": 6,
+          "q": "Quel chat porte des bottes dans un célèbre conte ?",
+          "a": "Le Chat botté"
+        },
+        {
+          "level": 9,
+          "q": "Que sème le Petit Poucet la première fois pour retrouver son chemin ?",
+          "a": "Des cailloux"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "La musique",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Dans quel instrument souffle-t-on : la flûte ou le tambour ?",
+          "a": "La flûte"
+        },
+        {
+          "level": 6,
+          "q": "Combien de cordes a un violon ?",
+          "a": "4"
+        },
+        {
+          "level": 9,
+          "q": "Quel instrument à soufflet porte-t-on contre la poitrine : l'accordéon ou la harpe ?",
+          "a": "L'accordéon"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Les animaux étonnants",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Quel animal porte une crinière et rugit ?",
+          "a": "Le lion"
+        },
+        {
+          "level": 6,
+          "q": "Quel animal construit des barrages sur les rivières ?",
+          "a": "Le castor"
+        },
+        {
+          "level": 9,
+          "q": "Quel animal très lent vit suspendu aux branches, la tête en bas ?",
+          "a": "Le paresseux"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "La mer",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Quel animal marin a cinq branches et un nom d'astre ?",
+          "a": "L'étoile de mer"
+        },
+        {
+          "level": 6,
+          "q": "Quel grand poisson a un aileron qui dépasse de l'eau et beaucoup de dents ?",
+          "a": "Le requin"
+        },
+        {
+          "level": 9,
+          "q": "Quel mammifère marin a une longue défense sur la tête comme une licorne ?",
+          "a": "Le narval"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Vrai ou faux",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Vrai ou faux : les poissons ont des plumes.",
+          "a": "Faux"
+        },
+        {
+          "level": 6,
+          "q": "Vrai ou faux : le Soleil se lève à l'est.",
+          "a": "Vrai"
+        },
+        {
+          "level": 9,
+          "q": "Vrai ou faux : les éléphants peuvent sauter.",
+          "a": "Faux"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Devinettes",
+      "questions": [
+        {
+          "level": 3,
+          "q": "J'ai des aiguilles et je donne l'heure. Qui suis-je ?",
+          "a": "Une horloge (ou une montre, un réveil)"
+        },
+        {
+          "level": 6,
+          "q": "J'ai des pages et je raconte des histoires. Qui suis-je ?",
+          "a": "Un livre"
+        },
+        {
+          "level": 9,
+          "q": "Plus je sèche, plus je suis mouillée. Qui suis-je ?",
+          "a": "Une serviette"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Dans le ciel et sous terre",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Quel engin emmène les astronautes dans l'espace ?",
+          "a": "Une fusée"
+        },
+        {
+          "level": 6,
+          "q": "Quel petit animal creuse des galeries et fait des monticules dans le jardin ?",
+          "a": "La taupe"
+        },
+        {
+          "level": 9,
+          "q": "Quelle montagne crache de la lave ?",
+          "a": "Un volcan"
+        }
+      ]
     }
   ]
 }

@@ -3541,6 +3541,226 @@
           "a": "Everybody roars at the same time, then you vote."
         }
       ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Little scholars",
+      "questions": [
+        {
+          "level": null,
+          "q": "How many legs does a cat have?",
+          "a": "4"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Little scholars",
+      "questions": [
+        {
+          "level": null,
+          "q": "What colour is a lemon?",
+          "a": "Yellow"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Little scholars",
+      "questions": [
+        {
+          "level": null,
+          "q": "How many wheels does a car have?",
+          "a": "4"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Little scholars",
+      "questions": [
+        {
+          "level": null,
+          "q": "What colour is a frog?",
+          "a": "Green"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Little scholars",
+      "questions": [
+        {
+          "level": null,
+          "q": "How many ears do you have?",
+          "a": "2"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Like a grown-up",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do you dry yourself with after a bath?",
+          "a": "A towel"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Like a grown-up",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do you wear to go to sleep?",
+          "a": "Pyjamas"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Like a grown-up",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do you drink water from?",
+          "a": "A glass"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Like a grown-up",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do you put on your hands when it is very cold?",
+          "a": "Gloves (or mittens)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Like a grown-up",
+      "questions": [
+        {
+          "level": null,
+          "q": "Where do you throw a dirty piece of paper?",
+          "a": "In the bin"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Just for fun",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do you use to draw in lots of colours?",
+          "a": "Crayons (or felt pens)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Just for fun",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do you pedal to move along?",
+          "a": "A bike"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Just for fun",
+      "questions": [
+        {
+          "level": null,
+          "q": "Where do you swim with armbands?",
+          "a": "In the swimming pool (or the sea)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Just for fun",
+      "questions": [
+        {
+          "level": null,
+          "q": "What do you build from snow, with a carrot for a nose?",
+          "a": "A snowman"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Just for fun",
+      "questions": [
+        {
+          "level": null,
+          "q": "What does someone read to you before bed?",
+          "a": "A story (or a book)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny questions",
+      "questions": [
+        {
+          "level": null,
+          "q": "Can a cow drive a bus?",
+          "a": "No"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny questions",
+      "questions": [
+        {
+          "level": null,
+          "q": "Do you wear your socks on your ears?",
+          "a": "No (on your feet)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny questions",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which is smaller: an ant or a horse?",
+          "a": "An ant"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny questions",
+      "questions": [
+        {
+          "level": null,
+          "q": "Which animal says “cluck cluck”?",
+          "a": "The hen"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Funny questions",
+      "questions": [
+        {
+          "level": null,
+          "q": "Ice cream in the sun: does it melt or freeze?",
+          "a": "It melts"
+        }
+      ]
     }
   ]
 }

@@ -3541,6 +3541,226 @@
           "a": "Todos rugen a la vez y luego se vota."
         }
       ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Pequeños sabios",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Cuántas patas tiene un gato?",
+          "a": "4"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Pequeños sabios",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿De qué color es un limón?",
+          "a": "Amarillo"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Pequeños sabios",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Cuántas ruedas tiene un coche?",
+          "a": "4"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Pequeños sabios",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿De qué color es una rana?",
+          "a": "Verde"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Pequeños sabios",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Cuántas orejas tienes?",
+          "a": "2"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Como los mayores",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Con qué te secas después del baño?",
+          "a": "Con una toalla"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Como los mayores",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué te pones para dormir?",
+          "a": "Un pijama"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Como los mayores",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿En qué se bebe el agua?",
+          "a": "En un vaso"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Como los mayores",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué te pones en las manos cuando hace mucho frío?",
+          "a": "Guantes (o manoplas)"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Como los mayores",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Dónde se tira un papel sucio?",
+          "a": "A la basura (o la papelera)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Para divertirse",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Con qué se dibuja de muchos colores?",
+          "a": "Con lápices (o rotuladores)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Para divertirse",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿En qué se pedalea para avanzar?",
+          "a": "En una bicicleta"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Para divertirse",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Dónde se nada con manguitos?",
+          "a": "En la piscina (o el mar)"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Para divertirse",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué se hace con nieve y una zanahoria de nariz?",
+          "a": "Un muñeco de nieve"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Para divertirse",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué te leen antes de dormir?",
+          "a": "Un cuento (o un libro)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Preguntas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Puede una vaca conducir un autobús?",
+          "a": "No"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Preguntas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Los calcetines se ponen en las orejas?",
+          "a": "No (en los pies)"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Preguntas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué es más pequeño: una hormiga o un caballo?",
+          "a": "Una hormiga"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Preguntas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "¿Qué animal hace «co, co»?",
+          "a": "La gallina"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Preguntas divertidas",
+      "questions": [
+        {
+          "level": null,
+          "q": "Un helado al sol, ¿se derrite o se congela?",
+          "a": "Se derrite"
+        }
+      ]
     }
   ]
 }

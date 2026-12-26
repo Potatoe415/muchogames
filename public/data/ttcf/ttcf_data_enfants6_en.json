@@ -2236,6 +2236,426 @@
           "a": "If it is a tie, the youngest starts."
         }
       ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Numbers",
+      "questions": [
+        {
+          "level": 3,
+          "q": "What is 9 + 6?",
+          "a": "15"
+        },
+        {
+          "level": 6,
+          "q": "What is 45 − 18?",
+          "a": "27"
+        },
+        {
+          "level": 9,
+          "q": "What is 8 × 9?",
+          "a": "72"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Grammar",
+      "questions": [
+        {
+          "level": 3,
+          "q": "What is the plural of “mouse”?",
+          "a": "Mice"
+        },
+        {
+          "level": 6,
+          "q": "What is the past tense of “go”?",
+          "a": "Went"
+        },
+        {
+          "level": 9,
+          "q": "In “The little girl sings”, which word is the adjective?",
+          "a": "Little"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Geography",
+      "questions": [
+        {
+          "level": 3,
+          "q": "What is the capital of Italy?",
+          "a": "Rome"
+        },
+        {
+          "level": 6,
+          "q": "Which river flows through London?",
+          "a": "The Thames"
+        },
+        {
+          "level": 9,
+          "q": "What is the capital of Japan?",
+          "a": "Tokyo"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Shapes",
+      "questions": [
+        {
+          "level": 3,
+          "q": "How many sides does a rectangle have?",
+          "a": "4"
+        },
+        {
+          "level": 6,
+          "q": "How many sides does a pentagon have?",
+          "a": "5"
+        },
+        {
+          "level": 9,
+          "q": "How many faces does a cube have?",
+          "a": "6"
+        }
+      ]
+    },
+    {
+      "theme": "Scolaire",
+      "subject": "Measuring",
+      "questions": [
+        {
+          "level": 3,
+          "q": "How many centimetres are there in a metre?",
+          "a": "100"
+        },
+        {
+          "level": 6,
+          "q": "How many grams are there in a kilo?",
+          "a": "1000"
+        },
+        {
+          "level": 9,
+          "q": "How many seconds are there in 3 minutes?",
+          "a": "180"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Health",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Who do you see to fix a hole in a tooth?",
+          "a": "The dentist"
+        },
+        {
+          "level": 6,
+          "q": "What do you use to check for a fever?",
+          "a": "A thermometer"
+        },
+        {
+          "level": 9,
+          "q": "Which special picture lets you see your bones?",
+          "a": "An X-ray"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Staying safe",
+      "questions": [
+        {
+          "level": 3,
+          "q": "What colour is the walking figure when you may cross?",
+          "a": "Green"
+        },
+        {
+          "level": 6,
+          "q": "Which number calls all emergency services in Europe?",
+          "a": "112"
+        },
+        {
+          "level": 9,
+          "q": "On which side of the road do people drive in France?",
+          "a": "On the right"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "In the garden",
+      "questions": [
+        {
+          "level": 3,
+          "q": "What do you plant in the soil to grow a flower?",
+          "a": "A seed (or a bulb)"
+        },
+        {
+          "level": 6,
+          "q": "Which tree do apples grow on?",
+          "a": "An apple tree"
+        },
+        {
+          "level": 9,
+          "q": "Which fruit is wine made from?",
+          "a": "Grapes"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Shopping",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Which shopkeeper sells meat?",
+          "a": "The butcher"
+        },
+        {
+          "level": 6,
+          "q": "You buy 2 ice creams at 3 euros each. How much do you pay?",
+          "a": "6 euros"
+        },
+        {
+          "level": 9,
+          "q": "You have 20 euros and spend 13. How much is left?",
+          "a": "7 euros"
+        }
+      ]
+    },
+    {
+      "theme": "Mature",
+      "subject": "Home and post",
+      "questions": [
+        {
+          "level": 3,
+          "q": "What do you stick on an envelope before posting it?",
+          "a": "A stamp"
+        },
+        {
+          "level": 6,
+          "q": "What do you bake a cake in?",
+          "a": "The oven"
+        },
+        {
+          "level": 9,
+          "q": "What do we call the person who installs wires and sockets?",
+          "a": "An electrician"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Superheroes",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Which superhero has a bat on his suit?",
+          "a": "Batman"
+        },
+        {
+          "level": 6,
+          "q": "Which superhero turns huge and green when angry?",
+          "a": "Hulk"
+        },
+        {
+          "level": 9,
+          "q": "What is Thor's hammer called: Mjolnir or Excalibur?",
+          "a": "Mjolnir"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Animated films",
+      "questions": [
+        {
+          "level": 3,
+          "q": "What colour is Shrek the ogre?",
+          "a": "Green"
+        },
+        {
+          "level": 6,
+          "q": "What is the panda called in Kung Fu Panda?",
+          "a": "Po"
+        },
+        {
+          "level": 9,
+          "q": "In Aladdin, who comes out of the magic lamp?",
+          "a": "The Genie"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Sports and games",
+      "questions": [
+        {
+          "level": 3,
+          "q": "What do you hit the ball with in tennis?",
+          "a": "A racket"
+        },
+        {
+          "level": 6,
+          "q": "In chess, which piece moves in an L shape?",
+          "a": "The knight"
+        },
+        {
+          "level": 9,
+          "q": "How many players from one basketball team are on the court?",
+          "a": "5"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Famous tales",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Who eats Little Red Riding Hood's grandmother?",
+          "a": "The wolf"
+        },
+        {
+          "level": 6,
+          "q": "Which famous tale cat wears boots?",
+          "a": "Puss in Boots"
+        },
+        {
+          "level": 9,
+          "q": "What do Hansel and Gretel drop the first time to find their way home?",
+          "a": "Pebbles"
+        }
+      ]
+    },
+    {
+      "theme": "Plaisir",
+      "subject": "Music",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Which do you blow into: a flute or a drum?",
+          "a": "A flute"
+        },
+        {
+          "level": 6,
+          "q": "How many strings does a violin have?",
+          "a": "4"
+        },
+        {
+          "level": 9,
+          "q": "Which instrument with bellows do you hold against your chest: accordion or harp?",
+          "a": "The accordion"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Amazing animals",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Which animal has a mane and roars?",
+          "a": "The lion"
+        },
+        {
+          "level": 6,
+          "q": "Which animal builds dams across rivers?",
+          "a": "The beaver"
+        },
+        {
+          "level": 9,
+          "q": "Which very slow animal hangs upside down from branches?",
+          "a": "The sloth"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "The sea",
+      "questions": [
+        {
+          "level": 3,
+          "q": "Which sea animal has five arms and is named after something in the sky?",
+          "a": "The starfish"
+        },
+        {
+          "level": 6,
+          "q": "Which big fish has a fin above the water and lots of teeth?",
+          "a": "The shark"
+        },
+        {
+          "level": 9,
+          "q": "Which sea mammal has a long tusk like a unicorn?",
+          "a": "The narwhal"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "True or false",
+      "questions": [
+        {
+          "level": 3,
+          "q": "True or false: fish have feathers.",
+          "a": "False"
+        },
+        {
+          "level": 6,
+          "q": "True or false: the Sun rises in the east.",
+          "a": "True"
+        },
+        {
+          "level": 9,
+          "q": "True or false: elephants can jump.",
+          "a": "False"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Riddles",
+      "questions": [
+        {
+          "level": 3,
+          "q": "I have hands and I tell the time. What am I?",
+          "a": "A clock (or a watch)"
+        },
+        {
+          "level": 6,
+          "q": "I have pages and I tell stories. What am I?",
+          "a": "A book"
+        },
+        {
+          "level": 9,
+          "q": "The more I dry, the wetter I get. What am I?",
+          "a": "A towel"
+        }
+      ]
+    },
+    {
+      "theme": "Improbable",
+      "subject": "Sky and underground",
+      "questions": [
+        {
+          "level": 3,
+          "q": "What carries astronauts into space?",
+          "a": "A rocket"
+        },
+        {
+          "level": 6,
+          "q": "Which small animal digs tunnels and leaves little hills in the garden?",
+          "a": "The mole"
+        },
+        {
+          "level": 9,
+          "q": "What do we call a mountain that spits out lava?",
+          "a": "A volcano"
+        }
+      ]
     }
   ]
 }
