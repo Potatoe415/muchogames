@@ -5,12 +5,12 @@
       "subject": "Calcul mental",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Combien font 5 + 3 ?",
           "a": "8"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Combien font 5 × 4 ?",
           "a": "20"
         },
@@ -26,12 +26,12 @@
       "subject": "Calcul mental",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Combien font 10 − 4 ?",
           "a": "6"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Combien font 3 × 4 ?",
           "a": "12"
         },
@@ -47,12 +47,12 @@
       "subject": "Calcul mental",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Combien font 5 × 2 ?",
           "a": "10"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quelle est la moitié de 30 ?",
           "a": "15"
         },
@@ -68,12 +68,12 @@
       "subject": "Calcul mental",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel est le double de 7 ?",
           "a": "14"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Combien font 25 + 17 ?",
           "a": "42"
         },
@@ -89,12 +89,12 @@
       "subject": "Le temps qui passe",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Combien y a-t-il de mois dans une année ?",
           "a": "12"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Combien de minutes y a-t-il dans une heure ?",
           "a": "60"
         },
@@ -110,12 +110,12 @@
       "subject": "Le tour du monde",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quelle est la capitale de la France ?",
           "a": "Paris"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Dans quel pays trouve-t-on les grandes pyramides et les pharaons ?",
           "a": "L'Égypte"
         },
@@ -131,12 +131,12 @@
       "subject": "Le tour du monde",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Dans quel pays se trouve la tour Eiffel ?",
           "a": "La France"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quelle est la capitale du Royaume-Uni ?",
           "a": "Londres"
         },
@@ -152,12 +152,12 @@
       "subject": "Le tour du monde",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel pays a la forme d'une botte ?",
           "a": "L'Italie"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel pays a une feuille d'érable sur son drapeau ?",
           "a": "Le Canada"
         },
@@ -173,12 +173,12 @@
       "subject": "Le tour du monde",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Sur quel continent les girafes vivent-elles à l'état sauvage ?",
           "a": "L'Afrique"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quelle est la capitale de l'Espagne ?",
           "a": "Madrid"
         },
@@ -194,12 +194,12 @@
       "subject": "L'espace",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Sur quelle planète vivons-nous ?",
           "a": "La Terre"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quelle planète du système solaire est célèbre pour ses grands anneaux ?",
           "a": "Saturne"
         },
@@ -215,12 +215,12 @@
       "subject": "L'espace",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel astre tourne autour de la Terre et brille la nuit ?",
           "a": "La Lune"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quelle planète est surnommée la planète rouge ?",
           "a": "Mars"
         },
@@ -236,12 +236,12 @@
       "subject": "L'espace",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Autour de quelle étoile la Terre tourne-t-elle ?",
           "a": "Le Soleil"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Combien de planètes tournent autour du Soleil ?",
           "a": "8"
         },
@@ -257,12 +257,12 @@
       "subject": "Les mots",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel est le féminin du mot « chanteur » ?",
           "a": "Chanteuse"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel est le pluriel du mot « cheval » ?",
           "a": "Chevaux"
         },
@@ -278,12 +278,12 @@
       "subject": "Les animaux",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Comment s'appelle le bébé du cheval ?",
           "a": "Le poulain (ou la pouliche)"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel animal marin possède 8 tentacules ?",
           "a": "La pieuvre (ou le poulpe)"
         },
@@ -299,12 +299,12 @@
       "subject": "Un peu de sciences",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quelle couleur obtient-on en mélangeant du bleu et du rouge ?",
           "a": "Du violet"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel organe dans ta poitrine pompe le sang dans tout ton corps ?",
           "a": "Le cœur"
         },
@@ -320,12 +320,12 @@
       "subject": "La nature",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Que faut-il verser sur une plante pour qu'elle ne sèche pas ?",
           "a": "De l'eau"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Comment s'appelle la partie de la plante cachée sous la terre ?",
           "a": "La racine (ou les racines)"
         },
@@ -341,12 +341,12 @@
       "subject": "La nature",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quelle grande fleur jaune se tourne vers le soleil ?",
           "a": "Le tournesol"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quelle poudre jaune les abeilles transportent-elles de fleur en fleur ?",
           "a": "Le pollen"
         },
@@ -362,12 +362,12 @@
       "subject": "La nature",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "En quel animal se transforme le têtard ?",
           "a": "La grenouille (ou le crapaud)"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Comment appelle-t-on un animal qui mange de la viande ?",
           "a": "Un carnivore"
         },
@@ -383,12 +383,12 @@
       "subject": "Il y a très longtemps",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Qui se battait à cheval, en armure, au temps des châteaux forts ?",
           "a": "Les chevaliers"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "À l'entrée d'un château fort, quel pont se lève ?",
           "a": "Le pont-levis"
         },
@@ -404,12 +404,12 @@
       "subject": "Il y a très longtemps",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Qui attaquait les navires sous un drapeau à tête de mort ?",
           "a": "Les pirates"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Comment appelait-on les rois de l'Égypte antique ?",
           "a": "Les pharaons"
         },
@@ -425,12 +425,12 @@
       "subject": "Il y a très longtemps",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Qu'ont appris à allumer les hommes préhistoriques pour se réchauffer ?",
           "a": "Le feu"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quels guerriers venus du Nord naviguaient en drakkar ?",
           "a": "Les Vikings"
         },
@@ -446,12 +446,12 @@
       "subject": "Le corps humain",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Avec quel organe réfléchit-on ?",
           "a": "Le cerveau"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quels organes se remplissent d'air quand on respire ?",
           "a": "Les poumons"
         },
@@ -467,12 +467,12 @@
       "subject": "Le corps humain",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Combien de sens avons-nous, avec la vue et l'odorat ?",
           "a": "5"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Dans quel organe arrive ce que l'on vient d'avaler ?",
           "a": "L'estomac"
         },
@@ -488,12 +488,12 @@
       "subject": "Le corps humain",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Comment s'appelle l'ensemble de tous nos os ?",
           "a": "Le squelette"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Combien de dents a un adulte, dents de sagesse comprises ?",
           "a": "32"
         },
@@ -509,12 +509,12 @@
       "subject": "En cuisine",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel sens utilise-t-on avec la langue pour savoir si un plat est sucré ou salé ?",
           "a": "Le goût"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel est l'ingrédient principal, issu d'une fève, qui sert à fabriquer le chocolat ?",
           "a": "Le cacao"
         },
@@ -530,12 +530,12 @@
       "subject": "En cuisine",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Avec quoi fait-on une omelette ?",
           "a": "Des œufs"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel légume fait pleurer quand on le coupe ?",
           "a": "L'oignon"
         },
@@ -551,12 +551,12 @@
       "subject": "En cuisine",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "De quel pays vient la pizza ?",
           "a": "L'Italie"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "De quel pays viennent les sushis ?",
           "a": "Le Japon"
         },
@@ -572,12 +572,12 @@
       "subject": "En cuisine",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel fruit rouge sert à faire le ketchup ?",
           "a": "La tomate"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Avec quel fruit vert fabrique-t-on le guacamole ?",
           "a": "L'avocat"
         },
@@ -593,12 +593,12 @@
       "subject": "Quel métier !",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Qui répare les voitures ?",
           "a": "Le mécanicien (ou le garagiste)"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Qui prépare et vend les médicaments ?",
           "a": "Le pharmacien"
         },
@@ -614,12 +614,12 @@
       "subject": "Quel métier !",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Qui répare les fuites d'eau et les robinets ?",
           "a": "Le plombier"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Qui dessine les plans des maisons ?",
           "a": "L'architecte"
         },
@@ -635,12 +635,12 @@
       "subject": "Quel métier !",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Qui fabrique des meubles et des portes en bois ?",
           "a": "Le menuisier (ou l'ébéniste)"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Au tribunal, qui décide si quelqu'un est puni ?",
           "a": "Le juge"
         },
@@ -656,12 +656,12 @@
       "subject": "Le temps et l'argent",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Combien y a-t-il d'heures dans une journée entière ?",
           "a": "24"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Un jouet coûte 7 euros. Tu donnes un billet de 10. Combien te rend-on ?",
           "a": "3 euros"
         },
@@ -677,12 +677,12 @@
       "subject": "Le temps et l'argent",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Combien faut-il de centimes pour faire 1 euro ?",
           "a": "100"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Combien de minutes y a-t-il dans un quart d'heure ?",
           "a": "15"
         },
@@ -698,12 +698,12 @@
       "subject": "Protéger la planète",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Que faut-il faire du robinet pendant qu'on se brosse les dents ?",
           "a": "Le fermer"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Que produisent les panneaux solaires posés sur les toits ?",
           "a": "De l'électricité"
         },
@@ -719,12 +719,12 @@
       "subject": "Protéger la planète",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel moyen de transport ne pollue pas : la voiture, l'avion ou le vélo ?",
           "a": "Le vélo"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel gros animal blanc est en danger parce que la banquise fond ?",
           "a": "L'ours polaire (ou l'ours blanc)"
         },
@@ -740,12 +740,12 @@
       "subject": "Protéger la planète",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quelle matière des sacs et des bouteilles pollue les océans ?",
           "a": "Le plastique"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Qu'est-ce qui fait tourner les éoliennes ?",
           "a": "Le vent"
         },
@@ -761,12 +761,12 @@
       "subject": "Sport et équipement",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel sport pratique-t-on quand on monte à cheval ?",
           "a": "L'équitation"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel sport se joue avec une raquette et un volant à plumes ?",
           "a": "Le badminton"
         },
@@ -782,12 +782,12 @@
       "subject": "Sport et équipement",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Au basket, dans quoi faut-il lancer le ballon ?",
           "a": "Le panier"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quelle couleur de ceinture porte-t-on en premier quand on débute le judo ?",
           "a": "Blanche"
         },
@@ -803,12 +803,12 @@
       "subject": "Arts et musique",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel instrument de musique possède des touches blanches et noires ?",
           "a": "Le piano (ou le synthétiseur)"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Comment s'appelle un groupe de personnes qui chantent ensemble ?",
           "a": "Une chorale (ou un chœur)"
         },
@@ -824,12 +824,12 @@
       "subject": "Arts et musique",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Comment appelle-t-on la personne qui écrit l'histoire d'un livre ?",
           "a": "L'auteur (ou l'autrice, l'écrivain, l'écrivaine)"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Combien y a-t-il de notes de musique dans la gamme classique (do, ré, mi...) ?",
           "a": "7"
         },
@@ -845,12 +845,12 @@
       "subject": "À la maison",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel petit outil en métal utilise-t-on avec du fil pour coudre deux morceaux de tissu ensemble ?",
           "a": "Une aiguille"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Avec quelle matière naturelle fabrique-t-on le papier de nos cahiers ?",
           "a": "Le bois (ou les arbres)"
         },
@@ -866,12 +866,12 @@
       "subject": "Héros et héroïnes",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Comment s'appelle le célèbre Pokémon jaune électrique qui accompagne Sacha ?",
           "a": "Pikachu"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Dans Miraculous, quel est le prénom de la collégienne qui se transforme en Ladybug ?",
           "a": "Marinette"
         },
@@ -887,12 +887,12 @@
       "subject": "Héros et héroïnes",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Dans Miraculous, comment s'appelle le super-héros habillé en noir qui combat aux côtés de Ladybug ?",
           "a": "Chat Noir (ou Adrien)"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Dans Harry Potter, comment s'appelle l'école de sorcellerie ?",
           "a": "Poudlard"
         },
@@ -908,12 +908,12 @@
       "subject": "Disney et Pixar",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quelle princesse Disney a des cheveux magiques très longs et vit enfermée dans une tour ?",
           "a": "Raiponce"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Dans Zootopie, quel animal est la policière Judy Hopps ?",
           "a": "Une lapine (ou un lapin)"
         },
@@ -929,12 +929,12 @@
       "subject": "Disney et Pixar",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Dans Vice-Versa, quelle émotion est toute jaune et toujours optimiste ?",
           "a": "Joie"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Dans La Reine des neiges, comment s'appelle le renne de Kristoff ?",
           "a": "Sven"
         },
@@ -950,12 +950,12 @@
       "subject": "Disney et Pixar",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Dans Lilo & Stitch, d'où vient Stitch avant d'arriver à Hawaï ?",
           "a": "De l'espace (c'est un extraterrestre)"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Dans Vaiana, quel animal un peu idiot voyage sur le bateau avec elle ?",
           "a": "Un coq (Heihei)"
         },
@@ -971,12 +971,12 @@
       "subject": "Les dessins animés",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Dans La Reine des neiges, comment s'appelle le bonhomme de neige ?",
           "a": "Olaf"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Dans Ratatouille, quel animal est Rémy, le cuisinier ?",
           "a": "Un rat"
         },
@@ -992,12 +992,12 @@
       "subject": "Les dessins animés",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel petit poisson-clown son papa cherche-t-il dans tout l'océan ?",
           "a": "Nemo"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Dans Vice-versa, quelle émotion est toute rouge ?",
           "a": "La Colère"
         },
@@ -1013,12 +1013,12 @@
       "subject": "Les dessins animés",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Comment s'appelle le lionceau, héros du Roi lion ?",
           "a": "Simba"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Dans Cars, comment s'appelle la voiture de course rouge ?",
           "a": "Flash McQueen"
         },
@@ -1034,12 +1034,12 @@
       "subject": "Les jeux",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "À quel jeu de cartes doit-on crier un mot quand il ne nous reste plus qu'une seule carte en main ?",
           "a": "Le Uno"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quelle princesse en robe rose Mario va-t-il sauver ?",
           "a": "Peach"
         },
@@ -1055,12 +1055,12 @@
       "subject": "Les jeux",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "De quelle couleur est la casquette de Mario ?",
           "a": "Rouge"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel hérisson bleu court à toute vitesse ?",
           "a": "Sonic"
         },
@@ -1076,12 +1076,12 @@
       "subject": "Les jeux",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Comment s'appelle le frère de Mario, habillé en vert ?",
           "a": "Luigi"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel rond jaune mange des points et fuit les fantômes ?",
           "a": "Pac-Man"
         },
@@ -1097,12 +1097,12 @@
       "subject": "Les contes et les livres",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel pantin de bois a le nez qui s'allonge ?",
           "a": "Pinocchio"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel petit Gaulois boit de la potion magique avec Obélix pour ami ?",
           "a": "Astérix"
         },
@@ -1118,12 +1118,12 @@
       "subject": "Les contes et les livres",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel garçon sait voler et ne veut pas grandir ?",
           "a": "Peter Pan"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel animal Alice suit-elle au Pays des merveilles ?",
           "a": "Un lapin (blanc)"
         },
@@ -1139,12 +1139,12 @@
       "subject": "Le sport",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Au football, quel joueur peut attraper le ballon avec les mains ?",
           "a": "Le gardien (de but)"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Combien de joueurs a une équipe de football sur le terrain ?",
           "a": "11"
         },
@@ -1160,12 +1160,12 @@
       "subject": "Le sport",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Combien d'anneaux y a-t-il sur le drapeau olympique ?",
           "a": "5"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "De quelle couleur est le maillot du premier du Tour de France ?",
           "a": "Jaune"
         },
@@ -1181,12 +1181,12 @@
       "subject": "En musique",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Avec quoi frappe-t-on sur une batterie ?",
           "a": "Des baguettes"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Qui dirige les musiciens avec une petite baguette ?",
           "a": "Le chef d'orchestre"
         },
@@ -1202,12 +1202,12 @@
       "subject": "En musique",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Do, ré, mi… Quelle note vient ensuite ?",
           "a": "Fa"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Combien de cordes a une guitare classique ?",
           "a": "6"
         },
@@ -1223,12 +1223,12 @@
       "subject": "Harry Potter",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quelle est la forme de la cicatrice sur le front de Harry Potter ?",
           "a": "Un éclair"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quelle petite balle dorée avec des ailes vaut 150 points et met fin au match de Quidditch quand on l'attrape ?",
           "a": "Le Vif d'or"
         },
@@ -1244,12 +1244,12 @@
       "subject": "Harry Potter",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quels sont les prénoms des deux meilleurs amis de Harry ?",
           "a": "Ron et Hermione"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Comment s'appelle l'elfe de maison aux grandes oreilles qui est libéré grâce à une chaussette ?",
           "a": "Dobby"
         },
@@ -1265,12 +1265,12 @@
       "subject": "Harry Potter",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Dans quelle maison de Poudlard Harry est-il envoyé ?",
           "a": "Gryffondor"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "De quel numéro de voie part le train Poudlard Express à la gare ?",
           "a": "La voie 9 ¾ (ou neuf trois-quarts, neuf trois quarts, 9 3/4)"
         },
@@ -1286,12 +1286,12 @@
       "subject": "Harry Potter",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Comment s'appelle le demi-géant très gentil avec une grande barbe qui est garde-chasse à Poudlard ?",
           "a": "Hagrid (Rubeus Hagrid)"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Comment les sorciers appellent-ils les humains qui n'ont aucun pouvoir magique ?",
           "a": "Les Moldus"
         },
@@ -1307,12 +1307,12 @@
       "subject": "Harry Potter",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel objet magique Harry utilise-t-il pour voler dans les airs ?",
           "a": "Un balai (ou un Nimbus 2000)"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quelle est la couleur de cheveux de toute la famille Weasley ?",
           "a": "Roux"
         },
@@ -1328,12 +1328,12 @@
       "subject": "Harry Potter",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Comment s'appelle le grand méchant dont presque personne n'ose prononcer le nom ?",
           "a": "Voldemort (ou Celui-Dont-On-Ne-Doit-Pas-Prononcer-Le-Nom, Vous-Savez-Qui)"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quelle maison de Poudlard a pour couleur le vert et pour emblème le serpent ?",
           "a": "Serpentard"
         },
@@ -1349,12 +1349,12 @@
       "subject": "Harry Potter",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel objet les sorciers tiennent-ils à la main pour lancer des sorts ?",
           "a": "Une baguette magique (ou une baguette)"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Comment s'appelle le rival blond de Harry, élève chez Serpentard ?",
           "a": "Drago Malefoy (ou Drago)"
         },
@@ -1370,12 +1370,12 @@
       "subject": "Harry Potter",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Comment s'appelle le chapeau qui parle et qu'on pose sur la tête des nouveaux élèves pour choisir leur maison ?",
           "a": "Le Choixpeau magique (ou le Choixpeau)"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quelle formule magique utilise-t-on pour faire voler une plume ou un objet en l'air ?",
           "a": "Wingardium Leviosa"
         },
@@ -1391,12 +1391,12 @@
       "subject": "Harry Potter",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel oiseau livre le courrier dans le monde des sorciers ?",
           "a": "Le hibou (ou la chouette)"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel sort court allume une lumière au bout de la baguette magique ?",
           "a": "Lumos"
         },
@@ -1412,12 +1412,12 @@
       "subject": "Harry Potter",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Comment s'appelle le sport que les sorciers jouent en volant sur des balais ?",
           "a": "Le Quidditch"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Comment s'appelle le professeur de potions très sévère, toujours habillé en noir ?",
           "a": "Severus Rogue"
         },
@@ -1433,12 +1433,12 @@
       "subject": "Harry Potter",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Comment s'appelle le vieux directeur de Poudlard à la longue barbe blanche ?",
           "a": "Albus Dumbledore"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Dans quelle rue secrète de Londres Harry achète-t-il ses fournitures scolaires ?",
           "a": "Le Chemin de Traverse"
         },
@@ -1454,12 +1454,12 @@
       "subject": "Harry Potter",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel vêtement magique Harry reçoit-il à Noël et qui lui permet de disparaître complètement ?",
           "a": "La cape d'invisibilité"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Comment s'appelle le chien géant à trois têtes qui appartient à Hagrid ?",
           "a": "Touffu"
         },
@@ -1475,12 +1475,12 @@
       "subject": "Harry Potter",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Vrai ou faux : à Poudlard, les escaliers changent de direction tout seuls.",
           "a": "Vrai"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Vrai ou faux : toutes les Dragées surprises de Bertie Crochue ont un bon goût de fruits.",
           "a": "Faux (il y a des goûts piégés, comme crotte de nez, cire d'oreille ou vomi)"
         },
@@ -1496,12 +1496,12 @@
       "subject": "Énigmes et vrai ou faux",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Vrai ou faux : le dauphin est un poisson.",
           "a": "Faux (c'est un mammifère qui respire de l'air)"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Qu'est-ce qui a des dents mais ne mord jamais ?",
           "a": "Un peigne (ou une scie, une fermeture éclair)"
         },
@@ -1517,12 +1517,12 @@
       "subject": "Énigmes et vrai ou faux",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Vrai ou faux : une araignée est un insecte.",
           "a": "Faux (c'est un arachnide : 8 pattes contre 6 pour les insectes)"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Je tombe sans jamais me faire mal. Qui suis-je ?",
           "a": "La pluie (ou la neige, la nuit)"
         },
@@ -1538,12 +1538,12 @@
       "subject": "Logique et vrai ou faux",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Vrai ou faux : les girafes ont la langue bleue ou noire.",
           "a": "Vrai (elle est très foncée, sans doute pour la protéger des coups de soleil)"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Trouve l'intrus : un violon, une guitare, une harpe ou une flûte ?",
           "a": "La flûte (les trois autres ont des cordes)"
         },
@@ -1559,12 +1559,12 @@
       "subject": "Logique et vrai ou faux",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Vrai ou faux : les chats peuvent voir dans le noir total absolu.",
           "a": "Faux (il leur faut quand même un tout petit peu de lumière)"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel fruit rouge porte ses petites graines à l'extérieur plutôt qu'à l'intérieur ?",
           "a": "La fraise"
         },
@@ -1580,12 +1580,12 @@
       "subject": "Les champions de la nature",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel est l'animal le plus haut du monde ?",
           "a": "La girafe"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel félin tacheté court le plus vite du monde ?",
           "a": "Le guépard"
         },
@@ -1601,12 +1601,12 @@
       "subject": "Les champions de la nature",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel est le plus gros animal qui marche sur la terre ?",
           "a": "L'éléphant"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel est le plus gros oiseau du monde ?",
           "a": "L'autruche"
         },
@@ -1622,12 +1622,12 @@
       "subject": "Drôles de bêtes",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel grand oiseau rose dort debout sur une patte ?",
           "a": "Le flamant rose"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel est le seul mammifère capable de vraiment voler (pas seulement planer) ?",
           "a": "La chauve-souris"
         },
@@ -1643,12 +1643,12 @@
       "subject": "Drôles de bêtes",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel animal couvert de piquants se roule en boule ?",
           "a": "Le hérisson"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel lézard change de couleur et attrape les insectes avec sa langue ?",
           "a": "Le caméléon"
         },
@@ -1664,12 +1664,12 @@
       "subject": "Drôles de bêtes",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel animal d'Australie mange de l'eucalyptus et dort presque tout le temps ?",
           "a": "Le koala"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Que perd le cerf chaque année sur sa tête, avant que ça repousse ?",
           "a": "Ses bois"
         },
@@ -1685,12 +1685,12 @@
       "subject": "Les dinosaures",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Le diplodocus mangeait-il des plantes ou de la viande ?",
           "a": "Des plantes"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel terrible dinosaure carnivore avait de tout petits bras ?",
           "a": "Le tyrannosaure (ou le T. rex)"
         },
@@ -1706,12 +1706,12 @@
       "subject": "Les dinosaures",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "De quoi sortaient les bébés dinosaures ?",
           "a": "D'un œuf"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Comment appelle-t-on les restes de dinosaures devenus de la pierre ?",
           "a": "Des fossiles"
         },
@@ -1727,12 +1727,12 @@
       "subject": "Les dinosaures",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel dinosaure avait trois cornes sur la tête ?",
           "a": "Le tricératops"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Qu'est-ce qui est tombé du ciel et a sans doute fait disparaître les dinosaures ?",
           "a": "Un astéroïde (ou une météorite)"
         },
@@ -1748,12 +1748,12 @@
       "subject": "Les inventions",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel objet porte-t-on au poignet pour lire l'heure ?",
           "a": "Une montre"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Avec quel instrument observe-t-on les planètes ?",
           "a": "Le télescope (ou la lunette astronomique)"
         },
@@ -1769,12 +1769,12 @@
       "subject": "Les inventions",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel objet mesure la température ?",
           "a": "Le thermomètre"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel objet a une aiguille qui montre toujours le nord ?",
           "a": "La boussole"
         },
@@ -1790,12 +1790,12 @@
       "subject": "Les inventions",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quelle machine les frères Wright ont-ils fait décoller en 1903 ?",
           "a": "Un avion"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Avec quel instrument voit-on des choses minuscules, comme les microbes ?",
           "a": "Le microscope"
         },
@@ -1811,12 +1811,12 @@
       "subject": "Monstres et légendes",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel animal de légende crache du feu ?",
           "a": "Le dragon"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "En quoi se transforme-t-on à la pleine lune, dans les histoires qui font peur ?",
           "a": "En loup-garou"
         },
@@ -1832,12 +1832,12 @@
       "subject": "Monstres et légendes",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel cheval de légende a une corne sur le front ?",
           "a": "La licorne"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Combien d'yeux a un cyclope ?",
           "a": "1"
         },
@@ -1853,12 +1853,12 @@
       "subject": "Monstres et légendes",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel être de légende est moitié femme, moitié poisson ?",
           "a": "La sirène"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel monstre aime le sang et déteste l'ail ?",
           "a": "Le vampire"
         },
@@ -2242,12 +2242,12 @@
       "subject": "Les nombres",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Combien font 9 + 6 ?",
           "a": "15"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Combien font 45 − 18 ?",
           "a": "27"
         },
@@ -2263,12 +2263,12 @@
       "subject": "La grammaire",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel est le pluriel de « un animal » ?",
           "a": "Des animaux"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel est le féminin de « lion » ?",
           "a": "Lionne"
         },
@@ -2284,12 +2284,12 @@
       "subject": "La géographie",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quelle est la capitale de l'Italie ?",
           "a": "Rome"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel fleuve traverse Paris ?",
           "a": "La Seine"
         },
@@ -2305,12 +2305,12 @@
       "subject": "La géométrie",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Combien de côtés a un rectangle ?",
           "a": "4"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Combien de côtés a un pentagone ?",
           "a": "5"
         },
@@ -2326,12 +2326,12 @@
       "subject": "Les mesures",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Combien de centimètres y a-t-il dans un mètre ?",
           "a": "100"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Combien de grammes y a-t-il dans un kilo ?",
           "a": "1000"
         },
@@ -2347,12 +2347,12 @@
       "subject": "La santé",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Chez qui va-t-on pour soigner une carie ?",
           "a": "Le dentiste"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Avec quel objet mesure-t-on la fièvre ?",
           "a": "Un thermomètre"
         },
@@ -2368,12 +2368,12 @@
       "subject": "La sécurité",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "De quelle couleur est le bonhomme quand les piétons peuvent traverser ?",
           "a": "Vert"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "En France, quel numéro appelle les pompiers ?",
           "a": "18 (ou 112)"
         },
@@ -2389,12 +2389,12 @@
       "subject": "Au jardin",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Que plante-t-on dans la terre pour faire pousser une fleur ?",
           "a": "Une graine (ou un bulbe)"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Sur quel arbre poussent les pommes ?",
           "a": "Le pommier"
         },
@@ -2410,12 +2410,12 @@
       "subject": "Les courses",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Chez quel commerçant achète-t-on la viande ?",
           "a": "Le boucher"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Tu achètes 2 glaces à 3 euros chacune. Combien paies-tu ?",
           "a": "6 euros"
         },
@@ -2431,12 +2431,12 @@
       "subject": "Le courrier et la maison",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Que colle-t-on sur une enveloppe avant de la poster ?",
           "a": "Un timbre"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel appareil fait cuire les gâteaux ?",
           "a": "Le four"
         },
@@ -2452,12 +2452,12 @@
       "subject": "Les super-héros",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel super-héros a un costume avec une chauve-souris ?",
           "a": "Batman"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel super-héros devient énorme et tout vert quand il se fâche ?",
           "a": "Hulk"
         },
@@ -2473,12 +2473,12 @@
       "subject": "Les films animés",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "De quelle couleur est l'ogre Shrek ?",
           "a": "Vert"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Dans Kung Fu Panda, comment s'appelle le panda ?",
           "a": "Po"
         },
@@ -2494,12 +2494,12 @@
       "subject": "Sports et jeux",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Avec quoi frappe-t-on la balle au tennis ?",
           "a": "Une raquette"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Aux échecs, quelle pièce avance en forme de L ?",
           "a": "Le cavalier"
         },
@@ -2515,12 +2515,12 @@
       "subject": "Contes célèbres",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Qui mange la grand-mère du Petit Chaperon rouge ?",
           "a": "Le loup"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel chat porte des bottes dans un célèbre conte ?",
           "a": "Le Chat botté"
         },
@@ -2536,12 +2536,12 @@
       "subject": "La musique",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Dans quel instrument souffle-t-on : la flûte ou le tambour ?",
           "a": "La flûte"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Combien de cordes a un violon ?",
           "a": "4"
         },
@@ -2557,12 +2557,12 @@
       "subject": "Les animaux étonnants",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel animal porte une crinière et rugit ?",
           "a": "Le lion"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel animal construit des barrages sur les rivières ?",
           "a": "Le castor"
         },
@@ -2578,12 +2578,12 @@
       "subject": "La mer",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel animal marin a cinq branches et un nom d'astre ?",
           "a": "L'étoile de mer"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel grand poisson a un aileron qui dépasse de l'eau et beaucoup de dents ?",
           "a": "Le requin"
         },
@@ -2599,12 +2599,12 @@
       "subject": "Vrai ou faux",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Vrai ou faux : les poissons ont des plumes.",
           "a": "Faux"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Vrai ou faux : le Soleil se lève à l'est.",
           "a": "Vrai"
         },
@@ -2620,12 +2620,12 @@
       "subject": "Devinettes",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "J'ai des aiguilles et je donne l'heure. Qui suis-je ?",
           "a": "Une horloge (ou une montre, un réveil)"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "J'ai des pages et je raconte des histoires. Qui suis-je ?",
           "a": "Un livre"
         },
@@ -2641,12 +2641,12 @@
       "subject": "Dans le ciel et sous terre",
       "questions": [
         {
-          "level": 3,
+          "level": 1,
           "q": "Quel engin emmène les astronautes dans l'espace ?",
           "a": "Une fusée"
         },
         {
-          "level": 6,
+          "level": 3,
           "q": "Quel petit animal creuse des galeries et fait des monticules dans le jardin ?",
           "a": "La taupe"
         },

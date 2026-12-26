@@ -39,7 +39,7 @@ const PACKS = [
 // question's level, also the spaces it wins); a card without levels wins `points`.
 const LEVELS = [
   { id: 'adulte', icon: '🎓', label: 'levelAdult' },
-  { id: 'enfants6', icon: '🎒', label: 'levelKids6', bets: { 3: 'betEasy', 6: 'betMedium', 9: 'betHard' }, points: 5 },
+  { id: 'enfants6', icon: '🎒', label: 'levelKids6', bets: { 1: 'betEasy', 3: 'betMedium', 9: 'betHard' }, points: 5 },
   { id: 'enfants3', icon: '🧸', label: 'levelKids3', points: 5 }
 ];
 const KID_LEVELS = LEVELS.slice(1);
@@ -768,7 +768,7 @@ function renderBets(bets, card) {
     const note = i + 1;
     button.hidden = bets ? !bets[note] : !levels.includes(note);
     button.textContent = bets?.[note] ? t(bets[note], { n: note }) : note;
-    button.toggleAttribute('data-tv-focus', note === (bets ? 3 : levels[0]));
+    button.toggleAttribute('data-tv-focus', note === (bets ? 1 : levels[0]));
   });
 }
 
