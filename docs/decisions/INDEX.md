@@ -73,6 +73,7 @@ Template: `docs/_templates/DECISION.md`.
 | 0065 | 2026-11-19 | One GitHub script `push-to-github.ps1` (commit, pull --rebase, push, verify) replaces Sync-*, ship.* (supersedes 0005) | Accepted |
 | 0066 | 2026-11-20 | SEO generated from `hub-config.json` at build (`scripts/seo.mjs`): per-game description, meta/OG/JSON-LD, sitemap, llms.txt, robots.txt, crawlable hub footer | Accepted |
 | 0067 | 2026-11-21 | Mascot avatars (126, random by default, picked on `/profile`) replace photo upload; sent to games as `?mascot=` | Accepted |
+| 0068 | 2026-12-26 | The first arrow key on an Android device turns the TV remote on in every game with `tv-remote.js` (TV Bro poses as a tablet) | Accepted |
 
 ## When to log a decision
 Any of:

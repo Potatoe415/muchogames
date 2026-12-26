@@ -57,7 +57,7 @@ Validated on load (`decodeMatch`); an invalid save is deleted.
 Couch layout for a TV browser, played with the remote. Same questions, flow and save.
 
 - `/shared/js/tv-remote.js` (in `<head>`): turns the mode on from `?tv=1` / `?tv=0` (remembered in
-  `millionaire-tv`, same key as before) or a TV user agent; arrows, OK, Back, focus, fullscreen and wake
+  `millionaire-tv`, same key as before), a TV user agent or the first arrow key on Android; arrows, OK, Back, focus, fullscreen and wake
   lock (`MuchogamesTv.play()` in `startGame` / `resumeMatch`). Driven by `data-tv-screen` on the three
   screens (kept in sync with `.active` through `hidden`), `data-tv-overlay` on `#modalBackdrop`,
   `data-tv-focus` (start/resume, the question card, replay, a dialog close button) and `data-tv-back`

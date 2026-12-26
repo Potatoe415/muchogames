@@ -152,7 +152,10 @@ A new game also needs its id in `ROOM_GAMES` (`api/_lib/rooms.js`).
 TV remote for `docs/PLATFORM_RULES.md` section 7 "TV". Include in `<head>`
 via `<script src="/shared/js/tv-remote.js">` so `html.tv` is set before the
 first paint. On from `?tv=1` (remembered as `<gameId>-tv`, `?tv=0` turns
-it off) or a TV user agent. While on, arrows move the focus to the nearest
+it off), a TV user agent, or the first real arrow key outside a field on an
+Android device (TV Bro and others pose as a tablet, decision 0068), so
+`html.tv` can appear after load: read `isOn()` when needed, never once at
+startup. While on, arrows move the focus to the nearest
 shown control, OK is the native Enter click, Back closes the topmost
 dialog (shared match dialog, feedback, options panel, then the last shown
 `[data-tv-overlay]`) or presses the last shown `[data-tv-back]`.

@@ -1,9 +1,10 @@
 /* TV mode layout: a couch layout for a TV browser (Sony Bravia / Google TV,
    Android TV, Fire TV, Tizen, webOS...) played with the remote. Classic
    script loaded in <head> right after /shared/js/tv-remote.js, which turns
-   html.tv on (?tv=1 / ?tv=0, remembered as "millionaire-tv", or a TV user
-   agent), moves the focus with the arrows, presses Back and asks for
-   fullscreen + wake lock (MuchogamesTv.play() in app.js).
+   html.tv on (?tv=1 / ?tv=0, remembered as "millionaire-tv", a TV user
+   agent, or the first arrow key on Android), moves the focus with the arrows,
+   presses Back and asks for fullscreen + wake lock (MuchogamesTv.play() in
+   app.js).
    This file only lays the page on a 1920x1080 canvas zoomed to the real
    viewport, so a 4K TV reporting 960x540 or 1920x1080 CSS pixels looks the
    same, and wires the options panel's TV mode toggle. */
@@ -63,7 +64,7 @@
   function init() {
     syncToggle();
     watchAnswers();
-    new MutationObserver(syncToggle).observe(root, { attributes: true, attributeFilter: ["lang"] });
+    new MutationObserver(syncToggle).observe(root, { attributes: true, attributeFilter: ["lang", "class"] });
     document.getElementById("tvModeButton")?.addEventListener("click", () => {
       store(isOn() ? "0" : "1");
       root.classList.toggle("tv", !isOn());

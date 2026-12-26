@@ -65,6 +65,14 @@ export function bindControls({ onPress, isPlaying }) {
   window.addEventListener("pointerdown", syncAudio, true);
   window.addEventListener("touchstart", syncAudio, true);
   window.addEventListener("keydown", blockPageScroll, { passive: false });
+  window.addEventListener("keypress", keepEnterForButtons, true);
+}
+
+// SDL cancels every keypress, and Enter presses a focused button on keypress:
+// without this, OK (or Enter) does nothing on Play, options or quit.
+function keepEnterForButtons(e) {
+  if (e.key === "Enter" && e.target.closest?.("button, a, summary"))
+    e.stopPropagation();
 }
 
 function blockPageScroll(e) {

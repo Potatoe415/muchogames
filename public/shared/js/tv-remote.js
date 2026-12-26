@@ -1,10 +1,11 @@
 /* Remote control for TV browsers (docs/PLATFORM_RULES.md section 7 "TV").
    Classic script -> window.MuchogamesTv. Adapted from Millionaire's
    tv-nav.js / tv.js, without its zoomed layout.
-   On from ?tv=1 (remembered per game, ?tv=0 turns it off) or a TV user
-   agent; sets html.tv. While on: the arrows move the focus to the nearest
-   shown control, OK is the native Enter click, Back closes the topmost
-   dialog or presses the screen's [data-tv-back].
+   On from ?tv=1 (remembered per game, ?tv=0 turns it off), a TV user agent,
+   or the first arrow key on an Android device (TV Bro poses as a tablet);
+   sets html.tv. While on: the arrows move the focus to the nearest shown
+   control, OK is the native Enter click, Back closes the topmost dialog or
+   presses the screen's [data-tv-back].
    Page markup:
    - [data-tv-overlay]  a game dialog: while shown, the focus stays inside.
    - [data-tv-screen]   a screen: when it appears, the focus moves into it.
@@ -220,6 +221,30 @@
     lastShown(document.body, "[data-tv-back]")?.click();
   }
 
+  // Android, also when the browser poses as a PC: navigator.platform still names
+  // the chip. An ARM Chromebook has a keyboard, not a remote.
+  function onAndroid() {
+    var agent = navigator.userAgent;
+    if (/CrOS/.test(agent)) return false;
+    return (
+      /Android/i.test(agent) || /^Linux (arm|aarch)/i.test(navigator.platform)
+    );
+  }
+
+  // TV Bro and most browsers installed on an Android TV pose as a tablet or a
+  // PC. There, an arrow key outside a field is a remote, unless the player
+  // turned the TV mode off. isTrusted: Space Cadet's touch buttons send keys.
+  function wake(event) {
+    if (!event.isTrusted || !onAndroid() || readStored() === "0") return;
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    var dir = directionOf(event);
+    if (!dir || event.target.matches?.("input, textarea")) return;
+    root.classList.add("tv");
+    if (handledByTarget(event, dir)) return;
+    event.preventDefault();
+    focusScreen();
+  }
+
   function directionOf(event) {
     if (DIRECTIONS[event.key]) return DIRECTIONS[event.key];
     var unnamed = !event.key || event.key === "Unidentified";
@@ -238,7 +263,8 @@
   // Capture phase on window: runs before the shared panels' own Escape
   // handlers, which then find their panel already closed.
   function onKeyDown(event) {
-    if (!isOn() || event.defaultPrevented) return;
+    if (event.defaultPrevented) return;
+    if (!isOn()) return wake(event);
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     var dir = directionOf(event);
     if (dir) {
