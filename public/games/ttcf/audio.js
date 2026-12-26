@@ -59,8 +59,11 @@ export function unlock() {
   if (ctx && ctx.state !== 'running') ctx.resume().catch(() => {});
 }
 
+// Returns whether the sound plays.
 export function play(name, step) {
-  if (ctx && !muted) SOUNDS[name](step);
+  if (!ctx || muted) return false;
+  SOUNDS[name](step);
+  return true;
 }
 
 // Muting also cuts the sound being played.

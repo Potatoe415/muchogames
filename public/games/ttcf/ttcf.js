@@ -16,6 +16,8 @@ const MAX_TEAMS = 8;
 const TIMER_SECONDS = 30;
 // Typed answers: a miss shows the right answer this long, then the turn passes.
 const PASS_SECONDS = 6;
+// The card stays open this long for the right answer's sound (audio.js).
+const RIGHT_MS = 900;
 // Extension packs: deck file ids, the globe on the card header, the label key.
 const PACKS = [
   { id: 'latino', icon: '🌎', label: 'packLatino' },
@@ -1062,12 +1064,32 @@ function changeMove(step) {
   save();
 }
 
+// A right answer: its sound first, on the open card, then what it brings. The
+// card takes no press meanwhile. Sound off: no wait.
+function afterRight(next) {
+  const modal = $('ttcf-card-modal');
+  if (modal.inert) return;
+  if (!play('right')) return next();
+  const { card } = page.match;
+  stopTimer();
+  modal.inert = true;
+  setTimeout(() => {
+    modal.inert = false;
+    // Unless the match was left, or the turn replayed, in between.
+    if (page.match?.card === card) next();
+  }, RIGHT_MS);
+}
+
 // Raté / Trouvé: the end of the turn, or the card's next question under a Superbe or Malus rule.
 function finishQuestion(right) {
   const card = page.match?.card;
   if (!card) return;
-  // A checked answer already played it.
-  if (right && !card.opening && card.right == null) play('right');
+  // A checked answer already played its sound.
+  if (right && !card.opening && card.right == null) afterRight(() => settleQuestion(card, right));
+  else settleQuestion(card, right);
+}
+
+function settleQuestion(card, right) {
   const result = outcome(card, right);
   if (result.run) return nextQuestion(card, result.run);
   if (result.win) return winMatch(playingTeam());
@@ -1227,8 +1249,8 @@ function bindControls() {
     'ttcf-move-more': () => changeMove(1),
     'ttcf-move-confirm': () => {
       const move = page.match?.card?.move ?? 0;
-      if (move > 0) play('right');
-      endTurn(move);
+      if (move > 0) afterRight(() => endTurn(move));
+      else endTurn(move);
     },
     'ttcf-restart-btn': () => startMatch(teamNames()),
     'ttcf-menu-button': () => showScreen('dashboard')
