@@ -722,6 +722,16 @@ body:has(.modal:not([hidden], .is-opening)) :is(.nav-title, .board-header) {
   text-align: left;
 }
 
+/* The question, recalled above its answer. */
+.card-text.card-asked {
+  margin-bottom: 0.5rem;
+  font-size: 1rem;
+}
+
+.card-text strong {
+  color: var(--theme-ink);
+}
+
 .answer-label {
   margin: 0;
   color: var(--wood);
@@ -1957,6 +1967,7 @@ html.tv :focus {
     font-size: calc(var(--fit, 1) * 1.8rem);
   }
 
+  .card-text.card-asked,
   .bonus-rule,
   .bonus-status {
     font-size: calc(var(--fit, 1) * 1.3rem);
@@ -1994,8 +2005,12 @@ html.tv :focus {
   }
 
   /* Still too tall at the smallest size (a list of 15 answers): two columns. */
-  .is-tight .card-text {
+  .is-tight .card-text:not(.card-asked) {
     columns: 2;
+  }
+
+  .is-tight .answer-label {
+    display: none;
   }
 
   .answer-choice .btn {

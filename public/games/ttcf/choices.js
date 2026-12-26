@@ -138,3 +138,30 @@ export function cardChoices(answer, question) {
   const options = markRight(labels, answer);
   return options && { options };
 }
+
+// The lines of a list (« A. … », « 3. … ») and the text before them.
+function listed(text) {
+  const items = [];
+  const head = [];
+  for (const line of text.trim().split(/\n|\s*;\s+(?=[A-Z][.)]\s)/)) {
+    const mark = line.match(/^\s*([A-Z]|\d+)[.)]\s+(.*)$/);
+    if (mark) items.push({ mark: mark[1], text: mark[2].trim() });
+    else if (items.length) items.at(-1).text += `\n${line}`;
+    else head.push(line);
+  }
+  return { head: head.join('\n').trim(), items, marks: items.map(({ mark }) => mark).join() };
+}
+
+// The question as the answer side recalls it: { asked, pairs }. A list answered
+// line by line gives pairs [{ mark, question, answer }]; a list to put in order
+// is already repeated by its answer, so only the instruction is kept.
+export function recallQuestion(question, answer) {
+  const q = listed(question);
+  const a = listed(answer);
+  if (q.items.length < 2 || q.items.length !== a.items.length) return { asked: question, pairs: null };
+  if (q.marks === a.marks && !a.head) {
+    return { asked: q.head, pairs: q.items.map(({ mark, text }, i) => ({ mark, question: text, answer: a.items[i].text })) };
+  }
+  const reordered = a.items.every(({ mark }) => q.items.some((item) => item.mark === mark));
+  return { asked: reordered ? q.head : question, pairs: null };
+}

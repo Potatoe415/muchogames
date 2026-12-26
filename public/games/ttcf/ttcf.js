@@ -4,7 +4,7 @@
 import { isRightAnswer } from './answer.js';
 import { LAST, THEMES, TOKEN_ART, medallionArt, picture, renderBoard, spaceTheme, themeClass, walkToken } from './board.js';
 import { CURSED_BACK, CURSED_WINS, QUICK_SECONDS, RULES, SETBACK, newRun, openLevels, roundsOf, settle } from './bonus.js';
-import { cardChoices } from './choices.js';
+import { cardChoices, recallQuestion } from './choices.js';
 import { COPY, LANGS, THEME_LABELS, translate } from './i18n.js';
 import { clearMatch, hasMatch, loadMatch, readMode, storeMatch, storeMode } from './store.js';
 import { createWheel } from './wheel.js';
@@ -633,7 +633,7 @@ function renderCard() {
   renderBets(bets, card);
   $('ttcf-selected-note').textContent = card.note ? t(bets?.[card.note] ?? 'level', { n: card.note }) : THEME_LABELS[page.lang][card.theme] || card.theme;
   $('ttcf-card-question').textContent = q ? q.q : t('noQuestion');
-  $('ttcf-card-answer').textContent = q ? q.a : t('noAnswer');
+  renderAnswerText(q, card.opening);
   const photo = $('ttcf-card-picture');
   photo.hidden = !q?.pic;
   if (q?.pic) photo.src = pictureArt(q.set, q.pic[0]);
@@ -662,7 +662,7 @@ function renderCard() {
   // Lettered choices are on the buttons, not twice on the card.
   if (choice?.stem) $('ttcf-card-question').textContent = choice.stem;
   // Several lines (lists, clue ladders): aligned left, the block still centred.
-  for (const id of ['ttcf-card-question', 'ttcf-card-answer']) $(id).classList.toggle('is-lines', $(id).textContent.includes('\n'));
+  for (const id of ['ttcf-card-question', 'ttcf-card-asked', 'ttcf-card-answer']) $(id).classList.toggle('is-lines', $(id).textContent.includes('\n'));
   $('ttcf-show-answer-btn').textContent = t(typing ? 'giveUp' : 'showAnswer');
   // Not on a touch screen: its keyboard would cover the question.
   if (typing && !choice && turned && window.matchMedia('(pointer: fine)').matches) $('ttcf-answer-input').focus({ preventScroll: true });
@@ -680,11 +680,31 @@ function renderCard() {
   setTimeout(() => window.MuchogamesTv?.focusScreen(), 0);
 }
 
+// The answer side recalls the question, so the card needs no turning back; each
+// line of a list comes with its answer.
+function renderAnswerText(q, opening) {
+  const { asked, pairs } = q && !opening ? recallQuestion(q.q, q.a) : { asked: '', pairs: null };
+  $('ttcf-card-asked').textContent = asked;
+  $('ttcf-card-asked').hidden = !asked;
+  const answer = $('ttcf-card-answer');
+  if (!pairs) {
+    answer.textContent = q ? q.a : t('noAnswer');
+    return;
+  }
+  answer.replaceChildren(
+    ...pairs.flatMap((pair, i) => {
+      const right = document.createElement('strong');
+      right.textContent = pair.answer;
+      return [`${i ? '\n' : ''}${pair.mark}. ${pair.question} → `, right];
+    })
+  );
+}
+
 // Desktop and TV (the only layout that reads --fit): the text shrinks until
 // the whole card is in sight, then again in two columns. Past that, it scrolls.
 function fitCard() {
   const el = $('ttcf-card-modal').querySelector('.modal-content');
-  for (const [tight, min] of [[false, 55], [true, 45]]) {
+  for (const [tight, min] of [[false, 55], [true, 40]]) {
     el.classList.toggle('is-tight', tight);
     for (let fit = 100; fit >= min; fit -= 5) {
       el.style.setProperty('--fit', fit / 100);

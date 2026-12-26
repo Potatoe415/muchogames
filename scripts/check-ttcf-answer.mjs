@@ -10,7 +10,7 @@ import {
   openLevels,
   settle
 } from "../public/games/ttcf/bonus.js";
-import { cardChoices } from "../public/games/ttcf/choices.js";
+import { cardChoices, recallQuestion } from "../public/games/ttcf/choices.js";
 
 const RIGHT = [
   ["ATHENES", "Athènes"],
@@ -164,6 +164,32 @@ for (const [question, answer, expected] of CHOICES) {
   const text = found?.map((o) => (o.right ? "*" : "") + (o.key ?? o.label));
   assert.equal(text?.join("|") ?? null, expected, question);
 }
+
+// The answer side: each line of a list with its answer, a list to put in order
+// without its lines, any other question whole.
+assert.deepEqual(
+  recallQuestion("Quand ?\nA. Prague\nB. OM", "A. 1968\nB. 2010"),
+  {
+    asked: "Quand ?",
+    pairs: [
+      { mark: "A", question: "Prague", answer: "1968" },
+      { mark: "B", question: "OM", answer: "2010" }
+    ]
+  }
+);
+assert.equal(
+  recallQuestion("Où ?\nA. Un ?\nB. Deux ?", "A. Le vent ; B. L'eau").pairs[1]
+    .answer,
+  "L'eau"
+);
+assert.deepEqual(
+  recallQuestion("Classe.\nA. Un\nB. Deux", "Réponse B, A\nB. 1\nA. 2"),
+  { asked: "Classe.", pairs: null }
+);
+assert.deepEqual(recallQuestion("Qui ?\nA. Un\nB. Deux", "Réponse B"), {
+  asked: "Qui ?\nA. Un\nB. Deux",
+  pairs: null
+});
 
 const decks = new URL("../public/data/ttcf/", import.meta.url);
 const art = new URL("../public/games/ttcf/assets/", import.meta.url);
