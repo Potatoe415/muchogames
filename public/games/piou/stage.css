@@ -47,14 +47,14 @@
 
 .pi-characters {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(3.6em, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(2.9em, 1fr));
   gap: 0.4em;
   margin-top: 0.7em;
 }
 
 .pi-character {
   min-width: 0;
-  padding: 0.2em 0;
+  padding: 0;
   border: 3px solid transparent;
   border-radius: 0.8em;
   background: #e3f6ff;
@@ -64,16 +64,10 @@
   touch-action: manipulation;
 }
 
-.pi-character canvas {
+.pi-character > * {
   display: block;
-  width: 3em;
-  height: 3em;
-  margin: 0 auto;
-}
-
-.pi-character span {
-  font-size: 0.7em;
-  font-weight: 700;
+  width: 100%;
+  aspect-ratio: 1;
 }
 
 .pi-character.active {
@@ -212,6 +206,11 @@
       max(3vw, env(safe-area-inset-left, 0px));
   }
 
+  /* Two rows of characters, so Play stays on screen. */
+  .pi-start[data-start-level="kids"] .pi-card {
+    width: min(100%, 36em);
+  }
+
   .pi-tool {
     top: 3dvh;
     right: 3vw;
@@ -257,20 +256,10 @@
     grid-row: span 2;
   }
 
-  /* Pictures only (the name stays in aria-label), so both rows fit. */
   .pi-characters {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 0.3em;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.2em;
     margin-top: 0.4em;
-  }
-
-  .pi-character canvas {
-    width: 2.3em;
-    height: 2.3em;
-  }
-
-  .pi-character span {
-    display: none;
   }
 
   .pi-levels {

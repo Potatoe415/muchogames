@@ -12,7 +12,7 @@ const BIRD = {
 };
 const PIPE = { fill: "#e0705a", shade: "#b9503d", light: "#f39a84" };
 
-export function ellipse(ctx, x, y, rx, ry, color) {
+function ellipse(ctx, x, y, rx, ry, color) {
   ctx.fillStyle = color;
   ctx.beginPath();
   ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);

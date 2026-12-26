@@ -29,7 +29,7 @@ export const LEVELS = {
     softEdges: false
   },
   kids: {
-    radius: 3.2,
+    radius: 4,
     drawn: 4.4, // bigger than the circle: near misses are forgiven
     gap: 38,
     gravity: 110,
