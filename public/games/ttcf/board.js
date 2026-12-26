@@ -175,9 +175,10 @@ function stepToken(walk, stepMs) {
 }
 
 // The token goes space by space from `from` to `to`. onStart(walk) renders
-// the board with the token at `from`; onEnd() runs once it has landed.
+// the board with the token at `from`; onStep(n) runs on each space, n going up
+// from 0 forward and down to 0 backward; onEnd() runs once it has landed.
 // Returns the walk ({ id, pos, to, stop() }).
-export function walkToken(id, from, to, { onStart, onEnd }) {
+export function walkToken(id, from, to, { onStart, onStep, onEnd }) {
   const stepMs = Math.max(STEP_MIN_MS, Math.min(STEP_MAX_MS, WALK_MS / Math.abs(to - from)));
   let timer = null;
   let landing = null;
@@ -194,6 +195,7 @@ export function walkToken(id, from, to, { onStart, onEnd }) {
   timer = setInterval(() => {
     walk.pos += Math.sign(to - walk.pos);
     stepToken(walk, stepMs);
+    onStep(to > from ? walk.pos - from - 1 : walk.pos - to);
     if (walk.pos !== to) return;
     clearInterval(timer);
     landing = setTimeout(onEnd, stepMs);

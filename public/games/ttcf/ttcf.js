@@ -2,11 +2,12 @@
 // win screen. The whole match lives in page.match and is saved after every
 // step (store.js), so leaving by any route brings it back from the dashboard.
 import { isRightAnswer } from './answer.js';
+import { play, setMuted, unlock } from './audio.js';
 import { LAST, THEMES, TOKEN_ART, medallionArt, picture, renderBoard, spaceTheme, themeClass, walkToken } from './board.js';
 import { CURSED_BACK, CURSED_WINS, QUICK_SECONDS, RULES, SETBACK, newRun, openLevels, roundsOf, settle } from './bonus.js';
 import { cardChoices, recallQuestion } from './choices.js';
 import { COPY, LANGS, THEME_LABELS, translate } from './i18n.js';
-import { clearMatch, hasMatch, loadMatch, previousTurn, readMode, snapshot, storeMatch, storeMode } from './store.js';
+import { clearMatch, hasMatch, loadMatch, previousTurn, readMode, readMuted, snapshot, storeMatch, storeMode, storeMuted } from './store.js';
 import { createWheel } from './wheel.js';
 
 const GAME_ID = 'ttcf';
@@ -915,6 +916,7 @@ function judge(card, typed, right) {
     return renderCard();
   }
   Object.assign(card, { typed, right });
+  if (right) play('right');
   if (!right) card.timeLeft = PASS_SECONDS;
   showAnswer();
   if (!right) startTimer();
@@ -1064,6 +1066,8 @@ function changeMove(step) {
 function finishQuestion(right) {
   const card = page.match?.card;
   if (!card) return;
+  // A checked answer already played it.
+  if (right && !card.opening && card.right == null) play('right');
   const result = outcome(card, right);
   if (result.run) return nextQuestion(card, result.run);
   if (result.win) return winMatch(playingTeam());
@@ -1109,6 +1113,7 @@ function endTurn(moveBy, { others = 0, gives = null, redraw = null, out = false 
         page.walk = walk;
         renderMatch();
       },
+      onStep: (n) => play('move', n),
       onEnd: () => stopWalk(true)
     });
     return;
@@ -1150,6 +1155,7 @@ function winMatch(team) {
   $('ttcf-winner-name').textContent = team.name;
   $('ttcf-winner-token').src = TOKEN_ART[team.id];
   showScreen('win');
+  play('win');
 }
 
 // --- Wiring ---------------------------------------------------------------
@@ -1219,10 +1225,23 @@ function bindControls() {
     'ttcf-success-btn': () => finishQuestion(true),
     'ttcf-move-less': () => changeMove(-1),
     'ttcf-move-more': () => changeMove(1),
-    'ttcf-move-confirm': () => endTurn(page.match?.card?.move ?? 0),
+    'ttcf-move-confirm': () => {
+      const move = page.match?.card?.move ?? 0;
+      if (move > 0) play('right');
+      endTurn(move);
+    },
     'ttcf-restart-btn': () => startMatch(teamNames()),
     'ttcf-menu-button': () => showScreen('dashboard')
   };
+  const mute = $('ttcf-mute-check');
+  mute.checked = readMuted();
+  setMuted(mute.checked);
+  mute.addEventListener('change', () => {
+    setMuted(mute.checked);
+    storeMuted(mute.checked);
+  });
+  // Capture: before the button's own action, which may play a sound.
+  document.addEventListener('click', unlock, true);
   $('ttcf-hide-fr-check').addEventListener('change', (event) => {
     page.hideFr = event.target.checked;
   });

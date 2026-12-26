@@ -5,6 +5,7 @@ import { CURSED_WINS, CURSES } from './bonus.js';
 
 const SAVE_KEY = 'muchogames_ttcf_save';
 const MODE_KEY = 'muchogames_ttcf_mode';
+const SOUND_KEY = 'muchogames_ttcf_sound';
 const VERSION = 1;
 const MODES = ['board', 'wheel'];
 const STEPS = ['bonus', 'eval', 'question', 'answer'];
@@ -123,6 +124,22 @@ export function readMode() {
 export function storeMode(mode) {
   try {
     localStorage.setItem(MODE_KEY, mode);
+  } catch {
+    // Storage unavailable: the choice lasts for this visit.
+  }
+}
+
+export function readMuted() {
+  try {
+    return localStorage.getItem(SOUND_KEY) === 'off';
+  } catch {
+    return false;
+  }
+}
+
+export function storeMuted(muted) {
+  try {
+    localStorage.setItem(SOUND_KEY, muted ? 'off' : 'on');
   } catch {
     // Storage unavailable: the choice lasts for this visit.
   }
