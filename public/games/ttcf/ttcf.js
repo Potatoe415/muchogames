@@ -316,9 +316,12 @@ function renderTurnBanner() {
   const { teams, cur } = page.match;
   // While a token walks, the banner still shows the team that moves.
   const turn = page.walk?.id ?? cur;
-  const label = document.createElement('span');
-  label.textContent = t('turnOf', { name: teams[turn].name });
-  $('ttcf-turn-indicator').replaceChildren(picture(TOKEN_ART[turn], 'turn-avatar'), label);
+  // On the board, and above the card that covers it.
+  for (const id of ['ttcf-turn-indicator', 'ttcf-card-turn']) {
+    const label = document.createElement('span');
+    label.textContent = t('turnOf', { name: teams[turn].name });
+    $(id).replaceChildren(picture(TOKEN_ART[turn], 'turn-avatar'), label);
+  }
 }
 
 function renderMatch() {
@@ -557,8 +560,22 @@ function renderCard() {
   const open = !card.opening && step !== 'answer';
   $('ttcf-card-close').hidden = !open;
   $('ttcf-skip-btn').hidden = !open;
+  fitCard();
   // A new step: the focus moves to its main button (TV remote).
   setTimeout(() => window.MuchogamesTv?.focusScreen(), 0);
+}
+
+// Desktop and TV (the only layout that reads --fit): the text shrinks until
+// the whole card is in sight, then again in two columns. Past that, it scrolls.
+function fitCard() {
+  const el = $('ttcf-card-modal').querySelector('.modal-content');
+  for (const [tight, min] of [[false, 55], [true, 45]]) {
+    el.classList.toggle('is-tight', tight);
+    for (let fit = 100; fit >= min; fit -= 5) {
+      el.style.setProperty('--fit', fit / 100);
+      if (el.scrollHeight <= el.clientHeight) return;
+    }
+  }
 }
 
 // Débuter card: the team that starts is picked under the instruction (the
@@ -927,6 +944,7 @@ async function init() {
   window.GameHeader?.initOptionsPanel(document.getElementById('settingsButton'), document.getElementById('settingsPanel'));
   bindControls();
   window.addEventListener('pagehide', save);
+  window.addEventListener('resize', fitCard);
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') save();
   });
