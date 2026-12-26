@@ -829,8 +829,10 @@ body:has(.modal:not([hidden], .is-opening)) :is(.nav-title, .board-header) {
 }
 
 /* Header, left of the gear: the current flag, the other two drop under it. */
+/* Flex: no line box under the flag, so it sits level with the gear. */
 .lang-switch {
   position: relative;
+  display: flex;
 }
 
 .lang-menu {
