@@ -7,7 +7,7 @@ import { LAST, THEMES, TOKEN_ART, medallionArt, picture, renderBoard, spaceTheme
 import { CURSED_BACK, CURSED_WINS, QUICK_SECONDS, RULES, SETBACK, newRun, openLevels, roundsOf, settle } from './bonus.js';
 import { cardChoices, recallQuestion } from './choices.js';
 import { COPY, LANGS, THEME_LABELS, translate } from './i18n.js';
-import { clearMatch, hasMatch, loadMatch, previousTurn, readMode, readMuted, snapshot, storeMatch, storeMode, storeMuted } from './store.js';
+import { clearMatch, hasMatch, loadMatch, previousTurn, readMode, readMuted, readSubtitles, snapshot, storeMatch, storeMode, storeMuted, storeSubtitles } from './store.js';
 import { createWheel } from './wheel.js';
 
 const GAME_ID = 'ttcf';
@@ -63,6 +63,9 @@ const page = {
   // move; `packs` = the ids ticked on the dashboard (a match keeps its own).
   cards: [],
   packs: [],
+  // Subtitles: the language chosen in Options ('' for none) and its deck.
+  subLang: readSubtitles(),
+  subCards: [],
   // Hide the base cards flagged `frOnly` (very French-specific). Like the packs, unticked at every visit.
   hideFr: false,
   // Dashboard option: the answers are typed and checked (a match keeps its own).
@@ -135,8 +138,62 @@ function applyLanguage() {
   document.querySelectorAll('[data-lang]').forEach((button) => {
     button.hidden = button.dataset.lang === page.lang;
   });
+  renderSubtitleChoice();
   renderTeamInputs();
   if (page.match) renderMatch();
+}
+
+// --- Subtitles ---
+
+// None in the game's own language: a card switched to it keeps the choice for later.
+const subtitlesOn = () => (page.subLang === page.lang ? '' : page.subLang);
+
+function renderSubtitleChoice() {
+  document.querySelectorAll('[data-subtitles]').forEach((chip) => {
+    const on = chip.dataset.subtitles === subtitlesOn();
+    chip.hidden = chip.dataset.subtitles === page.lang;
+    chip.classList.toggle('active', on);
+    chip.setAttribute('aria-pressed', String(on));
+  });
+}
+
+async function setSubtitles(lang) {
+  page.subLang = lang;
+  storeSubtitles(lang);
+  renderSubtitleChoice();
+  await loadSubtitles();
+  if (page.match) renderCard();
+}
+
+async function loadSubtitles() {
+  const lang = page.subLang;
+  page.subCards = [];
+  if (!LANGS.includes(lang)) return;
+  try {
+    const cards = await fetchCards(lang);
+    if (page.subLang === lang) page.subCards = cards;
+  } catch (error) {
+    console.warn('[ttcf] subtitles not loaded', error);
+  }
+}
+
+// The same card in the subtitles' language, if they are on. A deck with a pack
+// missing has other indexes: no subtitle rather than another card's.
+const subCard = (index) => (subtitlesOn() && page.subCards.length === page.cards.length ? page.subCards[index] : undefined);
+
+function addSubtitle(el, text) {
+  // A name or a number, the same in both languages, is not repeated.
+  if (!text || text === el.textContent) return;
+  const sub = document.createElement('span');
+  sub.className = 'card-sub';
+  sub.lang = page.subLang;
+  sub.textContent = text;
+  el.append(sub);
+}
+
+function setText(el, text, subtitle) {
+  el.textContent = text;
+  addSubtitle(el, subtitle);
 }
 
 // --- Game Dashboard -------------------------------------------------------
@@ -539,11 +596,13 @@ function bonusThemes(index) {
 function renderBonus(card) {
   const themes = bonusThemes(card.index);
   const labels = THEME_LABELS[page.lang];
-  const { q, options } = page.cards[card.index].questions[0];
+  const { q, a, options } = page.cards[card.index].questions[0];
+  const sub = subCard(card.index)?.questions[0];
   $('ttcf-bonus-theme').textContent = options ? q : themes.length === 1 ? t('bonusImposed', { theme: labels[themes[0]] }) : t('bonusFree');
-  $('ttcf-bonus-text').textContent = page.cards[card.index].questions[0].a || '';
+  if (options) addSubtitle($('ttcf-bonus-theme'), sub?.q);
+  setText($('ttcf-bonus-text'), a || '', sub?.a);
   $('ttcf-bonus-choices').classList.toggle('is-penalties', Boolean(options));
-  if (options) return $('ttcf-bonus-choices').replaceChildren(...options.map(penaltyButton));
+  if (options) return $('ttcf-bonus-choices').replaceChildren(...options.map((text, i) => penaltyButton(text, i, sub?.options?.[i])));
   $('ttcf-bonus-choices').replaceChildren(
     ...themes.map((theme, i) => {
       const btn = document.createElement('button');
@@ -558,13 +617,13 @@ function renderBonus(card) {
   );
 }
 
-function penaltyButton(text, i) {
+function penaltyButton(text, i, subtitle) {
   const btn = document.createElement('button');
   btn.type = 'button';
   btn.className = 'btn secondary';
   btn.dataset.id = `ttcf-penalty-${i + 1}`;
   if (i === 0) btn.dataset.tvFocus = '';
-  btn.textContent = text;
+  setText(btn, text, subtitle);
   btn.addEventListener('click', () => pickPenalty(i));
   return btn;
 }
@@ -623,6 +682,7 @@ function renderBonusRule(card) {
   const title = document.createElement('strong');
   title.textContent = t('bonusRule', { theme: THEME_LABELS[page.lang][bonus.theme], subject: bonus.subject });
   rule.replaceChildren(title, document.createTextNode(` ${bonus.questions[0].a || ''}`));
+  addSubtitle(rule, subCard(card.bonus)?.questions[0].a);
 }
 
 function toggleRule() {
@@ -633,8 +693,7 @@ function toggleRule() {
   fitCard();
 }
 
-function cardQuestion(card) {
-  const { questions } = page.cards[card.index];
+function cardQuestion(card, { questions } = page.cards[card.index]) {
   const { together } = ruleOf(card);
   if (together) {
     const lines = (key) => together.map((level) => `${level}. ${questions[level - 1][key]}`).join('\n');
@@ -689,13 +748,15 @@ function renderCard() {
   theme.className = `card-theme ${themeClass(data.theme)}`;
   $('ttcf-card-medallion').src = medallionArt(data.theme);
   $('ttcf-card-modal').dataset.theme = themeClass(data.theme);
-  $('ttcf-card-subject').textContent = data.subject || '';
+  const subData = subCard(card.index);
+  setText($('ttcf-card-subject'), data.subject || '', subData?.subject);
   const q = cardQuestion(card);
+  const sub = subData && cardQuestion(card, subData);
   const bets = KID_LEVELS.find(({ id }) => id === data.pack)?.bets;
   renderBets(bets, card);
   $('ttcf-selected-note').textContent = card.note ? t(bets?.[card.note] ?? 'level', { n: card.note }) : THEME_LABELS[page.lang][card.theme] || card.theme;
-  $('ttcf-card-question').textContent = q ? q.q : t('noQuestion');
-  renderAnswerText(q, card.opening);
+  setText($('ttcf-card-question'), q ? q.q : t('noQuestion'), sub?.q);
+  renderAnswerText(q, card.opening, sub);
   const photo = $('ttcf-card-picture');
   photo.hidden = !q?.pic;
   if (q?.pic) photo.src = pictureArt(q.set, q.pic[0]);
@@ -721,8 +782,8 @@ function renderCard() {
   const choice = typing && q ? pictureChoices(q) ?? cardChoices(q.a, q.q) : null;
   $('ttcf-answer-form').hidden = !typing || Boolean(choice);
   renderChoices(choice);
-  // Lettered choices are on the buttons, not twice on the card.
-  if (choice?.stem) $('ttcf-card-question').textContent = choice.stem;
+  // Lettered choices are on the buttons, not twice on the card (the subtitle keeps them: the buttons have none).
+  if (choice?.stem) setText($('ttcf-card-question'), choice.stem, sub?.q);
   // Several lines (lists, clue ladders): aligned left, the block still centred.
   for (const id of ['ttcf-card-question', 'ttcf-card-asked', 'ttcf-card-answer']) $(id).classList.toggle('is-lines', $(id).textContent.includes('\n'));
   $('ttcf-show-answer-btn').textContent = t(typing ? 'giveUp' : 'showAnswer');
@@ -744,13 +805,16 @@ function renderCard() {
 
 // The answer side recalls the question, so the card needs no turning back; each
 // line of a list comes with its answer.
-function renderAnswerText(q, opening) {
-  const { asked, pairs } = q && !opening ? recallQuestion(q.q, q.a) : { asked: '', pairs: null };
-  $('ttcf-card-asked').textContent = asked;
+function renderAnswerText(q, opening, sub) {
+  const recall = (side) => (side && !opening ? recallQuestion(side.q, side.a) : { asked: '', pairs: null });
+  const { asked, pairs } = recall(q);
+  const subtitle = recall(sub);
+  const subAnswer = subtitle.pairs?.map((pair) => `${pair.mark}. ${pair.question} → ${pair.answer}`).join('\n') ?? sub?.a;
+  setText($('ttcf-card-asked'), asked, subtitle.asked);
   $('ttcf-card-asked').hidden = !asked;
   const answer = $('ttcf-card-answer');
   if (!pairs) {
-    answer.textContent = q ? q.a : t('noAnswer');
+    setText(answer, q ? q.a : t('noAnswer'), subAnswer);
     return;
   }
   answer.replaceChildren(
@@ -760,6 +824,7 @@ function renderAnswerText(q, opening) {
       return [`${i ? '\n' : ''}${pair.mark}. ${pair.question} → `, right];
     })
   );
+  addSubtitle(answer, subAnswer);
 }
 
 // Desktop and TV (the only layout that reads --fit): the text shrinks until
@@ -1255,6 +1320,9 @@ function bindControls() {
     'ttcf-restart-btn': () => startMatch(teamNames()),
     'ttcf-menu-button': () => showScreen('dashboard')
   };
+  document.querySelectorAll('[data-subtitles]').forEach((chip) => {
+    chip.addEventListener('click', () => setSubtitles(chip.dataset.subtitles));
+  });
   const mute = $('ttcf-mute-check');
   mute.checked = readMuted();
   setMuted(mute.checked);
@@ -1285,19 +1353,24 @@ async function fetchDeck(file, pack) {
     .map((card) => ({ ...card, pack }));
 }
 
+async function fetchCards(lang) {
+  const [base, ...extras] = await Promise.all([
+    fetchDeck(`/data/ttcf/ttcf_data_${lang}.json`, 'base'),
+    // Packs are optional: a missing file just hides its box.
+    ...[...PACKS, ...KID_LEVELS, MALUS_PACK].map((pack) => fetchDeck(`/data/ttcf/ttcf_data_${pack.id}_${lang}.json`, pack.id).catch(() => []))
+  ]);
+  return [base, ...extras].flat();
+}
+
 async function loadCards(lang) {
   try {
-    const [base, ...extras] = await Promise.all([
-      fetchDeck(`/data/ttcf/ttcf_data_${lang}.json`, 'base'),
-      // Packs are optional: a missing file just hides its box.
-      ...[...PACKS, ...KID_LEVELS, MALUS_PACK].map((pack) => fetchDeck(`/data/ttcf/ttcf_data_${pack.id}_${lang}.json`, pack.id).catch(() => []))
-    ]);
+    const cards = await fetchCards(lang);
     // Base cards that only a French player can answer (same card order in every language).
     const frOnly = await fetch('/data/ttcf/ttcf_french_only.json')
       .then((res) => (res.ok ? res.json() : []))
       .catch(() => []);
-    if (Array.isArray(frOnly)) frOnly.forEach((i) => base[i] && (base[i].frOnly = true));
-    if (page.lang === lang) page.cards = [base, ...extras].flat();
+    if (Array.isArray(frOnly)) frOnly.forEach((i) => cards[i]?.pack === 'base' && (cards[i].frOnly = true));
+    if (page.lang === lang) page.cards = cards;
   } catch (error) {
     console.warn('[ttcf] cards not loaded', error);
   }
@@ -1316,6 +1389,8 @@ async function init() {
   showScreen('dashboard');
   await loadCards(page.lang);
   renderDashboard();
+  // After the game's own cards, so the dashboard does not wait for them.
+  loadSubtitles().then(() => page.match && renderCard());
   // The start button was disabled while loading: the remote focus moves to
   // it (or to Resume) now, instead of staying on the back button.
   if (!$('ttcf-setup-screen').hidden) window.MuchogamesTv?.focusScreen();

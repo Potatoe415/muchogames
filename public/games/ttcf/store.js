@@ -6,6 +6,7 @@ import { CURSED_WINS, CURSES } from './bonus.js';
 const SAVE_KEY = 'muchogames_ttcf_save';
 const MODE_KEY = 'muchogames_ttcf_mode';
 const SOUND_KEY = 'muchogames_ttcf_sound';
+const SUBTITLES_KEY = 'muchogames_ttcf_subtitles';
 const VERSION = 1;
 const MODES = ['board', 'wheel'];
 const STEPS = ['bonus', 'eval', 'question', 'answer'];
@@ -140,6 +141,23 @@ export function readMuted() {
 export function storeMuted(muted) {
   try {
     localStorage.setItem(SOUND_KEY, muted ? 'off' : 'on');
+  } catch {
+    // Storage unavailable: the choice lasts for this visit.
+  }
+}
+
+// A language, or '' for none.
+export function readSubtitles() {
+  try {
+    return localStorage.getItem(SUBTITLES_KEY) ?? '';
+  } catch {
+    return '';
+  }
+}
+
+export function storeSubtitles(lang) {
+  try {
+    localStorage.setItem(SUBTITLES_KEY, lang);
   } catch {
     // Storage unavailable: the choice lasts for this visit.
   }

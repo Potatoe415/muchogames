@@ -47,6 +47,16 @@
         <div class="options-panel-section" data-id="ttcf-options-sound">
           <label class="pack-row" data-id="ttcf-mute-row"><input type="checkbox" data-id="ttcf-mute-check" /><span data-i18n="mute">Couper le son</span></label>
         </div>
+        <!-- Works at once, on an open card too. The game's own language is not offered. -->
+        <div class="options-panel-section" data-id="ttcf-options-subtitles">
+          <p class="options-panel-section-title" data-i18n="subtitles">Sous-titres des cartes</p>
+          <div class="mode-row" role="group" aria-label="Sous-titres des cartes" data-i18n-aria="subtitles" data-id="ttcf-subtitles-choice">
+            <button type="button" class="mode-chip" data-subtitles="" data-id="ttcf-subtitles-off" data-i18n="subtitlesOff">Aucun</button>
+            <button type="button" class="mode-chip" data-subtitles="fr" data-id="ttcf-subtitles-fr" lang="fr">Français</button>
+            <button type="button" class="mode-chip" data-subtitles="en" data-id="ttcf-subtitles-en" lang="en">English</button>
+            <button type="button" class="mode-chip" data-subtitles="es" data-id="ttcf-subtitles-es" lang="es">Español</button>
+          </div>
+        </div>
         <!-- For the next match, so hidden during one (a match keeps its own). -->
         <div class="options-panel-section" data-id="ttcf-options-match">
           <label class="pack-row" data-id="ttcf-typing-row"><input type="checkbox" data-id="ttcf-typing-check" /><span data-i18n="typing">Taper la réponse au clavier</span></label>

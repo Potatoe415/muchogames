@@ -357,4 +357,26 @@ assert.deepEqual(previousTurn(match), {
   undo: null
 });
 
+// Subtitles and the card's flags read the same index in another language's deck.
+for (const pack of [
+  "",
+  "latino_",
+  "afrique_",
+  "asie_",
+  "enfants3_",
+  "enfants6_",
+  "malus_"
+]) {
+  const [fr, ...others] = ["fr", "en", "es"].map((lang) =>
+    JSON.parse(
+      readFileSync(new URL(`ttcf_data_${pack}${lang}.json`, decks), "utf8")
+    ).cards.map(({ theme, questions }) => [
+      theme,
+      ...questions.map(({ level }) => String(level))
+    ])
+  );
+  for (const other of others)
+    assert.deepEqual(other, fr, `${pack}: same cards in every language`);
+}
+
 console.log(`ttcf typed answers: ${count} card answers OK`);
