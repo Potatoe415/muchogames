@@ -319,7 +319,7 @@ function quitMatch() {
   showScreen('dashboard');
 }
 
-// A card under a « Ça va pas du tout » rule, its own face or the one played under it.
+// A card under a malus rule, its own face or the one played under it.
 const isMalus = (card) => card.theme === 'Malus' || (card.bonus != null && page.cards[card.bonus].theme === 'Malus');
 
 function renderTurnBanner() {
@@ -611,7 +611,7 @@ function renderCard() {
   const spin = $('ttcf-spin-btn');
   // A Superbe or Malus card is owed: drawn at once, the wheel does not spin for it.
   const due = cardOwed();
-  draw.textContent = due ? t('drawOwed', { theme: THEME_LABELS[page.lang][due] }) : t('draw');
+  draw.textContent = due ? t(due === 'Malus' ? 'drawMalus' : 'drawOwed', { theme: THEME_LABELS[page.lang][due] }) : t('draw');
   draw.hidden = wheel && !due;
   spin.hidden = !wheel || due;
   draw.classList.toggle('is-off', off);

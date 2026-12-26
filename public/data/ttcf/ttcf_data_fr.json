@@ -13559,7 +13559,7 @@
         {
           "level": 1,
           "q": "La carotte de Bugs Bunny et la voiture de Oui Oui figurent-elles au patrimoine UNESCO ?",
-          "a": "Non (en cas de mauvaise réponse, l'équipe tirera une carte Ça va pas du tout au prochain tour)"
+          "a": "Non (en cas de mauvaise réponse, l'équipe tirera une carte malus au prochain tour)"
         },
         {
           "level": 2,
@@ -13579,7 +13579,7 @@
         {
           "level": 5,
           "q": "Quel est le plus grand mur présent sur la liste du patrimoine ?",
-          "a": "La Grande muraille de Chine (si l'équipe répond \"le mur de Berlin\", elle tire très vite une carte Ça va pas du tout au prochain tour)"
+          "a": "La Grande muraille de Chine (si l'équipe répond \"le mur de Berlin\", elle tire très vite une carte malus au prochain tour)"
         },
         {
           "level": 6,
@@ -30249,7 +30249,7 @@
         {
           "level": null,
           "q": "Cite le plus de métiers comprenant le mot \"maître\".\n48 secondes maximum\nTu avanceras d'une case par bonne réponse.",
-          "a": "Contremaître\nMaître-chien, -nageur, -brasseur, -chocolatier, -ouvrier, -composteur, -formateur, -tapenier, -tailleur, -clerc, -queux, -verrier, -valet, -voilier, -artisan\nMaître de cérémonie, de conférences, d'école, d'internat, d'équipage, d'hôtel, de maison, d'internat, de ballet, de pêche, de forges, de manège, d'ouvrage, d'atelier ;\nMaître des eaux et forêts, du jeu, de la cavalerie, des comptes, de camp\nMaître au cabotage\nSi l'équipe mentionne Maître Gims, elle n'avancera d'aucune case et tirera une carte \"Ça va pas du tout\" au prochain tour.\nAutres propositions soumises à l'approbation de plus de la moitié des joueurs"
+          "a": "Contremaître\nMaître-chien, -nageur, -brasseur, -chocolatier, -ouvrier, -composteur, -formateur, -tapenier, -tailleur, -clerc, -queux, -verrier, -valet, -voilier, -artisan\nMaître de cérémonie, de conférences, d'école, d'internat, d'équipage, d'hôtel, de maison, d'internat, de ballet, de pêche, de forges, de manège, d'ouvrage, d'atelier ;\nMaître des eaux et forêts, du jeu, de la cavalerie, des comptes, de camp\nMaître au cabotage\nSi l'équipe mentionne Maître Gims, elle n'avancera d'aucune case et tirera une carte malus au prochain tour.\nAutres propositions soumises à l'approbation de plus de la moitié des joueurs"
         }
       ]
     },

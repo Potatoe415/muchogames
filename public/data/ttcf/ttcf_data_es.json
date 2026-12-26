@@ -13559,7 +13559,7 @@
         {
           "level": 1,
           "q": "¿La zanahoria de Bugs Bunny y el coche de Noddy figuran en el patrimonio de la UNESCO?",
-          "a": "No (si la respuesta es incorrecta, el equipo sacará una carta No va nada bien en el próximo turno)"
+          "a": "No (si la respuesta es incorrecta, el equipo sacará una carta de castigo en el próximo turno)"
         },
         {
           "level": 2,
@@ -13579,7 +13579,7 @@
         {
           "level": 5,
           "q": "¿Cuál es el muro más grande de la lista del patrimonio?",
-          "a": "La Gran Muralla china (si el equipo responde \"el muro de Berlín\", saca enseguida una carta No va nada bien en el próximo turno)"
+          "a": "La Gran Muralla china (si el equipo responde \"el muro de Berlín\", saca enseguida una carta de castigo en el próximo turno)"
         },
         {
           "level": 6,
@@ -30249,7 +30249,7 @@
         {
           "level": null,
           "q": "Cita cuantos más oficios puedas que contengan la palabra \"maestro\".\n48 segundos como máximo\nAvanzarás una casilla por cada respuesta correcta.",
-          "a": "Capataz (contremaître)\nMaestro perrero, nadador (socorrista), cervecero, chocolatero, obrero, compostador, formador, tapenero, sastre, escribano, cocinero, vidriero, ayuda de cámara, velero, artesano\nMaestro de ceremonias, de conferencias, de escuela, de internado, de tripulación, de hotel, de casa, de ballet, de pesca, de forjas, de picadero, de obras, de taller;\nMaestro de aguas y bosques, de juego, de caballería, de cuentas, de campo\nMaestro de cabotaje\nSi el equipo menciona a Maître Gims, no avanzará ninguna casilla y robará una carta \"Esto va fatal\" en el próximo turno.\nOtras propuestas sujetas a la aprobación de más de la mitad de los jugadores"
+          "a": "Capataz (contremaître)\nMaestro perrero, nadador (socorrista), cervecero, chocolatero, obrero, compostador, formador, tapenero, sastre, escribano, cocinero, vidriero, ayuda de cámara, velero, artesano\nMaestro de ceremonias, de conferencias, de escuela, de internado, de tripulación, de hotel, de casa, de ballet, de pesca, de forjas, de picadero, de obras, de taller;\nMaestro de aguas y bosques, de juego, de caballería, de cuentas, de campo\nMaestro de cabotaje\nSi el equipo menciona a Maître Gims, no avanzará ninguna casilla y robará una carta de castigo en el próximo turno.\nOtras propuestas sujetas a la aprobación de más de la mitad de los jugadores"
         }
       ]
     },

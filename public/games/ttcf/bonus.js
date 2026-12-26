@@ -1,9 +1,9 @@
-// The rules of the Superbe (bonus) and Malus ("Ça va pas du tout") cards. Such
+// The rules of the Superbe (bonus) and Malus cards. Such
 // a card names its rule in the decks (`rule`, the same id in every language);
 // the card played under it keeps a `run`: what happened so far on that card.
 // Self-check: check-ttcf-answer.mjs.
 
-// The boxed game sends teams back to the nearest "Ça va pas du tout" space;
+// The boxed game sends teams back to the nearest malus space;
 // here a setback is a fixed count (owner, 2026-12-26).
 export const SETBACK = 5;
 export const QUICK_SECONDS = 10;

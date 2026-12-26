@@ -13559,7 +13559,7 @@
         {
           "level": 1,
           "q": "Are Bugs Bunny's carrot and Noddy's car on the UNESCO heritage list?",
-          "a": "No (if the answer is wrong, the team will draw a Not Going Well At All card next turn)"
+          "a": "No (if the answer is wrong, the team will draw a penalty card next turn)"
         },
         {
           "level": 2,
@@ -13579,7 +13579,7 @@
         {
           "level": 5,
           "q": "What is the biggest wall on the heritage list?",
-          "a": "The Great Wall of China (if the team answers \"the Berlin Wall\", it quickly draws a Not Going Well At All card next turn)"
+          "a": "The Great Wall of China (if the team answers \"the Berlin Wall\", it quickly draws a penalty card next turn)"
         },
         {
           "level": 6,
@@ -30249,7 +30249,7 @@
         {
           "level": null,
           "q": "Name as many jobs as you can that include the word “master”.\n48 seconds maximum\nYou move forward one square per correct answer.",
-          "a": "Foreman (contremaître)\nMaster dog handler, lifeguard, brewer, chocolatier, craftsman, composter, trainer, tapenade-maker, tailor, clerk, cook, glassmaker, valet, sailmaker, artisan\nMaster of ceremonies, of lectures, of school, of boarding school, of crew, of the hotel, of the house, of ballet, of fishing, of forges, of riding, of works, of workshop;\nMaster of waters and forests, of the game, of the cavalry, of accounts, of camp\nMaster of coasting\nIf the team mentions Maître Gims, it will not move forward at all and will draw a “That's not going well at all” card on its next turn.\nOther answers are subject to the approval of more than half of the players"
+          "a": "Foreman (contremaître)\nMaster dog handler, lifeguard, brewer, chocolatier, craftsman, composter, trainer, tapenade-maker, tailor, clerk, cook, glassmaker, valet, sailmaker, artisan\nMaster of ceremonies, of lectures, of school, of boarding school, of crew, of the hotel, of the house, of ballet, of fishing, of forges, of riding, of works, of workshop;\nMaster of waters and forests, of the game, of the cavalry, of accounts, of camp\nMaster of coasting\nIf the team mentions Maître Gims, it will not move forward at all and will draw a penalty card on its next turn.\nOther answers are subject to the approval of more than half of the players"
         }
       ]
     },
