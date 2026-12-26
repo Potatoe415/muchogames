@@ -216,60 +216,91 @@ for (const id of ["enfants3", "enfants6"]) {
   for (const theme of [...themes.split(" "), "Débuter"])
     assert.ok(fr.includes(theme), `${id}: ${theme}`);
 }
-// Superbe rules: every card names one, and each brings what it says.
-for (const id of ["", "enfants3_", "enfants6_"])
+// Superbe and Malus rules: every card names one, and each brings what it says.
+for (const id of ["", "malus_", "enfants3_", "enfants6_"])
   for (const lang of ["fr", "en", "es"]) {
     const file = new URL(`ttcf_data_${id}${lang}.json`, decks);
     for (const { theme, subject, questions } of JSON.parse(readFileSync(file))
       .cards)
-      if (theme === "Superbe")
+      if (["Superbe", "Malus"].includes(theme))
         assert.ok(RULES[questions[0].rule], `${id}${lang}: rule of ${subject}`);
   }
 // answers: [level, right, quick] one after the other on the same card.
-function play(id, ...answers) {
+function play(id, curses, ...answers) {
   let run = newRun();
   for (const [i, [note, right, quick = false]] of answers.entries()) {
-    assert.ok(
-      openLevels(RULES[id], run).includes(note),
-      `${id}: level ${note}`
-    );
-    const out = settle(
-      RULES[id],
-      { ...run, quick },
-      { right, note, points: note }
-    );
-    assert.equal(Boolean(out.run), i < answers.length - 1, `${id}: goes on`);
-    if (!out.run) return [out.move, out.others, out.redraw, out.win];
-    run = out.run;
+    const { order } = RULES[id];
+    if (order) assert.equal(note, order[i], `${id}: order`);
+    else if (note)
+      assert.ok(
+        openLevels(RULES[id], run, curses).includes(note),
+        `${id} ${note}`
+      );
+    const answer = { right, note, points: note, curses };
+    const end = settle(RULES[id], { ...run, quick }, answer);
+    assert.equal(Boolean(end.run), i < answers.length - 1, `${id}: goes on`);
+    if (!end.run) return end;
+    run = end.run;
   }
 }
 const ten = Array.from({ length: 10 }, (_, i) => [i + 1, i < 7]);
-for (const [move, others, redraw, win, ...played] of [
-  [7, 0, false, false, "again", [7, true]],
-  [0, 0, true, false, "again", [7, false]],
-  [12, 0, false, false, "double", [7, true], [5, true]],
-  [5, 0, false, false, "double", [7, false], [5, true]],
-  [7, 0, false, false, "double", [7, true], [5, false]],
-  [-5, 0, false, false, "double", [7, false], [5, false]],
-  [8, 0, false, false, "fast", [4, true, true]],
-  [4, 0, false, false, "fast", [4, true]],
-  [4, -5, false, false, "gift", [4, true]],
-  [0, 0, true, false, "gift", [4, false]],
-  [7, 0, false, false, "total", ...ten],
-  [12, 0, false, false, "strong", [6, true]],
-  [5, 0, false, false, "strong", [5, true]],
-  [9, 0, false, false, "hot", [9, true]],
-  [3, 0, false, false, "hot", [9, false], [3, true]],
-  [0, 0, true, false, "hot", [9, false], [3, false]],
-  [6, -5, false, false, "correct", [6, true]],
-  [5, 0, false, false, "correct", [5, true]],
-  [10, 0, false, true, "jackpot", [10, true]],
-  [4, 0, false, false, "jackpot", [10, false], [4, true]],
-  [0, 0, true, false, "jackpot", [10, false], [4, false]],
-  [10, 0, false, false, "twice", [5, true]],
-  [9, 0, false, false, "faster", [6, true, true]]
-])
-  assert.deepEqual(play(...played), [move, others, redraw, win], played.join());
+const elite = (...rights) => rights.map((right, i) => [i + 6, right]);
+const S = { redraw: "Superbe" };
+const M = { redraw: "Malus" };
+for (const [move, extra, id, ...answers] of [
+  [7, {}, "again", [7, true]],
+  [0, S, "again", [7, false]],
+  [12, {}, "double", [7, true], [5, true]],
+  [5, {}, "double", [7, false], [5, true]],
+  [7, {}, "double", [7, true], [5, false]],
+  [-5, {}, "double", [7, false], [5, false]],
+  [8, {}, "fast", [4, true, true]],
+  [4, {}, "fast", [4, true]],
+  [4, { gives: "Malus" }, "gift", [4, true]],
+  [0, S, "gift", [4, false]],
+  [7, {}, "total", ...ten],
+  [12, {}, "strong", [6, true]],
+  [5, {}, "strong", [5, true]],
+  [9, {}, "hot", [9, true]],
+  [3, {}, "hot", [9, false], [3, true]],
+  [0, S, "hot", [9, false], [3, false]],
+  [6, { others: -5 }, "correct", [6, true]],
+  [5, {}, "correct", [5, true]],
+  [10, { win: true }, "jackpot", [10, true]],
+  [4, {}, "jackpot", [10, false], [4, true]],
+  [0, S, "jackpot", [10, false], [4, false]],
+  [10, {}, "twice", [5, true]],
+  [9, {}, "faster", [6, true, true]],
+  [6, {}, "hurry", [6, true]],
+  [0, M, "hurry", [6, false]],
+  [0, M, "quickly", [6, false]],
+  [5, {}, "atOnce", [null, true]],
+  [-3, {}, "atOnce", [null, false]],
+  [3, {}, "barrage", [null, true]],
+  [0, M, "barrage", [null, false]],
+  [2, {}, "hotSeat", [10, true], [9, false], [1, true]],
+  [1, { out: true }, "hotSeat", [10, true], [9, false], [1, false]],
+  [3, {}, "elite", ...elite(true, true, false, true, false)],
+  [-2, {}, "elite", ...elite(false, false, false, false, false)],
+  [5, {}, "both", [8, true], [5, true]],
+  [0, M, "both", [8, true], [5, false]],
+  [0, M, "both", [8, false]],
+  [1, {}, "preferMature", [1, true]]
+]) {
+  const expected = {
+    move,
+    others: 0,
+    gives: null,
+    redraw: null,
+    win: false,
+    out: false
+  };
+  const { gain, ...end } = play(id, [], ...answers);
+  assert.ok(gain >= 0, id);
+  assert.deepEqual(end, { ...expected, ...extra }, id + answers.join());
+}
+assert.equal(settle({}, newRun(), { right: false, curses: ["back"] }).move, -2);
+assert.deepEqual(openLevels({}, newRun(), ["levels"]), [1, 2, 3, 8, 9, 10]);
 assert.deepEqual(openLevels(RULES.hot, newRun()), [8, 9, 10]);
 assert.deepEqual(openLevels(RULES.jackpot, newRun()), [10]);
 

@@ -32652,7 +32652,7 @@
         {
           "level": null,
           "q": "Choix du Thème libre",
-          "a": "Bonne réponse : tu avances de ta note et chaque équipe adverse recule de 5 cases. Raté : nouvelle carte Superbe au prochain tour.",
+          "a": "Bonne réponse : tu avances de ta note et chaque équipe adverse tire un malus à son prochain tour. Raté : nouvelle carte Superbe au prochain tour.",
           "rule": "gift"
         }
       ]

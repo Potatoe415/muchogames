@@ -1,0 +1,141 @@
+{
+  "cards": [
+    {
+      "theme": "Malus",
+      "subject": "Très vite pour voir",
+      "questions": [
+        {
+          "level": null,
+          "q": "Thème Improbable, Mature ou Scolaire",
+          "a": "Tu n'as que 5 secondes pour répondre. Raté : nouvelle carte malus au prochain tour.",
+          "rule": "hurry",
+          "themes": ["Improbable", "Mature", "Scolaire"]
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "De quoi ?",
+      "questions": [
+        {
+          "level": null,
+          "q": "Choix du Thème libre",
+          "a": "Les questions 2 et 3 sont posées en même temps à 2 personnes différentes de l'équipe. 2 bonnes réponses : tu avances de 5 cases. Sinon, tu recules de 3 cases. Moins de 3 joueurs dans la partie : passe à une autre carte.",
+          "rule": "atOnce"
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "La sellette",
+      "questions": [
+        {
+          "level": null,
+          "q": "Choix du Thème libre",
+          "a": "Réponds aux questions 10, 9 puis 1. Tu avances d'une case par bonne réponse. Mais si tu rates la question 1, ton équipe est éliminée !",
+          "rule": "hotSeat"
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "Bombarde",
+      "questions": [
+        {
+          "level": null,
+          "q": "Thème Improbable imposé",
+          "a": "Les questions 1, 2 et 3 sont posées à la suite, une seule fois. Donne les 3 bonnes réponses dans l'ordre pour avancer de 3 cases. Raté : nouvelle carte malus au prochain tour.",
+          "rule": "barrage",
+          "imposed": "Improbable"
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "L'élite",
+      "questions": [
+        {
+          "level": null,
+          "q": "Thème Improbable, Mature ou Scolaire",
+          "a": "Réponds aux questions 6 à 10 du sujet. Tu avances d'une case par bonne réponse. Aucune bonne réponse : tu recules de 2 cases.",
+          "rule": "elite",
+          "themes": ["Improbable", "Mature", "Scolaire"]
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "Tu préfères",
+      "questions": [
+        {
+          "level": null,
+          "q": "Choisis ta punition",
+          "a": "Dans les deux cas, tu recules de 2 cases et tu attends le prochain tour pour rejouer.",
+          "rule": "preferLevels",
+          "options": [
+            "Ne répondre qu'aux questions 1, 2, 3, 8, 9 et 10 jusqu'à la fin",
+            "Devoir réussir 3 cartes « Hésite pas à gagner » pour gagner"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "Tu préfères",
+      "questions": [
+        {
+          "level": null,
+          "q": "Choisis ta punition",
+          "a": "Dans les deux cas, tu réponds maintenant à une question 1 du thème Mature.",
+          "rule": "preferMature",
+          "options": [
+            "Ne jouer que des cartes Mature sur les 4 thèmes jusqu'à la fin",
+            "Reculer de 2 cases à chaque mauvaise réponse jusqu'à la fin"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "Tu préfères",
+      "questions": [
+        {
+          "level": null,
+          "q": "Choisis ta punition",
+          "a": "Dans les deux cas, tu réponds maintenant à une question 1 du thème Improbable. Équipe d'un seul joueur : passe à une autre carte.",
+          "rule": "preferSwap",
+          "options": [
+            "Échanger ton partenaire qui voit le moins bien contre le joueur d'une autre équipe qui a les plus grands pieds",
+            "Reculer de 6 cases"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "Vite pour voir",
+      "questions": [
+        {
+          "level": null,
+          "q": "Thème Mature imposé",
+          "a": "Tu n'as que 10 secondes pour répondre. Raté : nouvelle carte malus au prochain tour.",
+          "rule": "quickly",
+          "imposed": "Mature"
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "Again and again",
+      "questions": [
+        {
+          "level": null,
+          "q": "Thème Mature imposé",
+          "a": "Choisis 2 questions sur le sujet. Il faut réussir les deux, et tu avances seulement de la note la plus basse. Raté : nouvelle carte malus au prochain tour.",
+          "rule": "both",
+          "imposed": "Mature"
+        }
+      ]
+    }
+  ]
+}

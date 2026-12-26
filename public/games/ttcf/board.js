@@ -38,11 +38,10 @@ export function picture(src, className) {
   return img;
 }
 
-// The card a team draws on its space. D has no theme of its own: a team
-// still on it draws one of the 4 categories at random.
+// The card a team draws on its space: Improbable on D (official rules).
 export function spaceTheme(pos) {
   if (pos >= LAST) return 'Gagner';
-  if (pos <= 0) return THEMES[Math.floor(Math.random() * THEMES.length)];
+  if (pos <= 0) return 'Improbable';
   return BOARD_TRACK[pos] || 'Improbable';
 }
 
@@ -137,7 +136,7 @@ export function renderBoard(args) {
       const tokens = document.createElement('div');
       tokens.className = 'space-tokens';
       match.teams.forEach((team) => {
-        if (tokenPos(team, walk) !== i) return;
+        if (team.out || tokenPos(team, walk) !== i) return;
         const token = picture(TOKEN_ART[team.id], tokenClass(team, match.cur, walk));
         token.dataset.id = `ttcf-team-token-${team.id + 1}`;
         token.alt = team.name;

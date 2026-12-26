@@ -3,7 +3,7 @@
 // step (store.js), so leaving by any route brings it back from the dashboard.
 import { isRightAnswer } from './answer.js';
 import { LAST, THEMES, TOKEN_ART, medallionArt, picture, renderBoard, spaceTheme, themeClass, walkToken } from './board.js';
-import { QUICK_SECONDS, RULES, SETBACK, newRun, openLevels, settle } from './bonus.js';
+import { CURSED_WINS, QUICK_SECONDS, RULES, SETBACK, newRun, openLevels, roundsOf, settle } from './bonus.js';
 import { cardChoices } from './choices.js';
 import { COPY, LANGS, THEME_LABELS, translate } from './i18n.js';
 import { clearMatch, hasMatch, loadMatch, readMode, storeMatch, storeMode } from './store.js';
@@ -32,6 +32,8 @@ const LEVELS = [
   { id: 'enfants3', icon: '🧸', label: 'levelKids3', points: 5 }
 ];
 const KID_LEVELS = LEVELS.slice(1);
+// The malus cards: a deck of their own, after all the others (saved card indexes never move).
+const MALUS_PACK = { id: 'malus' };
 // Picture cards (a question's `set`, and `pic`: the numbers that are right): the
 // badges of assets/<set>/<number>.webp, named as printed on them
 // (by language when no name is printed).
@@ -46,7 +48,9 @@ const PICTURE_SETS = {
 };
 const pictureArt = (set, number) => `./assets/${set}/${number}.webp`;
 
-const SPECIAL_THEMES = ['Challenge', 'Débuter', 'Gagner', 'Superbe'];
+const SPECIAL_THEMES = ['Challenge', 'Débuter', 'Gagner', 'Superbe', 'Malus'];
+// The cards that are a rule to play another card under.
+const RULE_THEMES = ['Superbe', 'Malus'];
 
 const $ = (id) => document.querySelector(`[data-id="${id}"]`);
 
@@ -103,7 +107,7 @@ async function setLanguage(lang) {
   await loadCards(lang);
   if (page.lang !== lang) return;
   if (!$('ttcf-board-screen').hidden && page.match) renderMatch();
-  else if (!$('ttcf-setup-screen').hidden) renderDashboard();
+  else renderDashboard();
 }
 
 function applyLanguage() {
@@ -121,11 +125,9 @@ function applyLanguage() {
   document.querySelectorAll('[data-i18n-html]').forEach((node) => {
     node.innerHTML = copy[node.dataset.i18nHtml];
   });
+  $('ttcf-lang-flag').src = `./assets/flags/${page.lang}.svg`;
+  // In the header menu and under the card: only the flags of the other languages.
   document.querySelectorAll('[data-lang]').forEach((button) => {
-    button.classList.toggle('active', button.dataset.lang === page.lang);
-  });
-  // Under the card: only the flags of the other languages.
-  document.querySelectorAll('.card-lang-btn').forEach((button) => {
     button.hidden = button.dataset.lang === page.lang;
   });
   renderTeamInputs();
@@ -260,7 +262,8 @@ function showScreen(name) {
   $('game-back-button').hidden = name === 'board';
   $('ttcf-quit-button').hidden = name !== 'board';
   if (name !== 'board') $('ttcf-card-modal').hidden = true;
-  if (name === 'dashboard') renderDashboard();
+  $('ttcf-options-match').hidden = name === 'board';
+  if (name !== 'board') renderDashboard();
 }
 
 // --- Match ----------------------------------------------------------------
@@ -333,7 +336,7 @@ function renderMatch() {
   $('ttcf-wheel-area').hidden = !wheel;
   if (wheel) {
     page.wheel ??= createWheel($('ttcf-wheel'), themeClass, {
-      canSpin: () => Boolean(page.match && !superbeDue() && !page.match.card && !page.walk && !page.spinning),
+      canSpin: () => Boolean(page.match && !cardOwed() && !page.match.card && !page.walk && !page.spinning),
       onFling: (landing) => playSpin(landing)
     });
     renderScores();
@@ -348,6 +351,7 @@ function renderScores() {
     ...teams.map((team) => {
       const row = document.createElement('li');
       row.className = team.id === cur ? 'wheel-score is-current' : 'wheel-score';
+      row.classList.toggle('is-out', Boolean(team.out));
       row.dataset.id = `ttcf-wheel-score-${team.id + 1}`;
       const name = document.createElement('span');
       name.className = 'wheel-score-name';
@@ -368,7 +372,7 @@ function renderScores() {
 // the team reached the end). Not saved until it lands: a reload mid-spin
 // just shows the wheel again.
 function spinWheel() {
-  if (!page.match || superbeDue() || page.match.card || page.walk || page.spinning || page.wheel.isBusy()) return;
+  if (!page.match || cardOwed() || page.match.card || page.walk || page.spinning || page.wheel.isBusy()) return;
   playSpin(page.wheel.spin(reducedMotion()));
 }
 
@@ -381,14 +385,23 @@ async function playSpin(landing) {
   page.spinning = false;
   $('ttcf-spin-btn').disabled = false;
   if (page.match !== match || match.card) return;
-  const team = match.teams[match.cur];
-  drawCard(team.pos >= LAST ? 'Gagner' : theme);
+  drawCard(turnTheme(theme));
 }
 
-// A miss under some Superbe rules: this turn starts with a new Superbe card.
-function superbeDue() {
-  const team = page.match.teams[page.match.cur];
-  return Boolean(team.superbe) && team.pos < LAST;
+const playingTeam = () => page.match.teams[page.match.cur];
+const cursed = (curse) => Boolean(playingTeam().curses?.includes(curse));
+
+// After a miss under some rules, or another team's « Don de soi »: this turn
+// starts with a Superbe or Malus card, even on the last space.
+const cardOwed = () => playingTeam().owed;
+
+// What the team draws on a space (or wheel slice) of this theme. On Superbe, the
+// card falls on either side: bonus or malus (adults only: children have no malus).
+function turnTheme(theme) {
+  if (cardOwed()) return cardOwed();
+  if (playingTeam().pos >= LAST) return 'Gagner';
+  if (theme === 'Superbe' && !kidDeck(false) && page.cards.some((card) => card.pack === MALUS_PACK.id) && Math.random() < 0.5) return 'Malus';
+  return THEMES.includes(theme) && cursed('mature') ? 'Mature' : theme;
 }
 
 // The children's deck this card comes from, if any. The Débuter card is read by
@@ -404,26 +417,31 @@ function pointsOf(card) {
   return card.note ?? KID_LEVELS.find(({ id }) => id === page.cards[card.index].pack)?.points ?? 1;
 }
 
-// bonus: the Superbe card whose rule this card is played under.
-function drawCard(theme = superbeDue() ? 'Superbe' : spaceTheme(page.match.teams[page.match.cur].pos), opening = false, bonus = null) {
-  // A skipped card is not drawn again straight away.
-  const previous = page.match.card?.index;
+// bonus: the Superbe or Malus card whose rule this card is played under.
+function drawCard(theme = turnTheme(spaceTheme(playingTeam().pos)), opening = false, bonus = null) {
   // Base cards, plus the packs of this match (a match keeps the packs it started with).
   // A children's team draws from its own deck only.
   const kids = kidDeck(opening);
-  const packs = kids ? [kids] : ['base', ...(page.match.packs || [])];
-  const active = page.cards.map((card, index) => ({ card, index })).filter(({ card }) => packs.includes(card.pack) && !(page.match.hideFr && card.frOnly));
+  const packs = kids ? [kids] : ['base', MALUS_PACK.id, ...(page.match.packs || [])];
+  const active = page.cards.map((card, index) => ({ card, index })).filter(({ card }) => packs.includes(card.pack) && !(page.match.hideFr && card.frOnly) && !(RULES[card.questions[0].rule]?.versus && page.match.teams.length === 1));
   const same = active.filter(({ card }) => card.theme.toLowerCase() === theme.toLowerCase());
-  const pool = same.length > 1 ? same.filter(({ index }) => index !== previous) : same;
+  // No card twice in a match (`seen`, skipped ones too), until a theme runs out: its pile is then reshuffled.
+  const seen = new Set(page.match.seen);
+  let pool = same.filter(({ index }) => !seen.has(index));
+  if (!pool.length) {
+    same.forEach(({ index }) => seen.delete(index));
+    pool = same.length > 1 ? same.filter(({ index }) => index !== page.match.card?.index) : same;
+  }
   const index = pool.length
     ? pool[Math.floor(Math.random() * pool.length)].index
     : active[Math.floor(Math.random() * active.length)].index;
-  const superbe = page.cards[index].theme === 'Superbe';
-  const direct = opening || (SPECIAL_THEMES.includes(theme) && !superbe) || !page.cards[index].questions[0].level;
-  // "Total" asks the 10 questions in order: no rating.
-  const { inOrder } = ruleOf({ bonus });
-  const step = superbe ? 'bonus' : direct || inOrder ? 'question' : 'eval';
-  page.match.card = { index, theme, step, note: inOrder ? 1 : null, opening, timeLeft: TIMER_SECONDS, move: 0, bonus, run: null, typed: null, right: null };
+  page.match.seen = [...seen.add(index)];
+  const isRule = RULE_THEMES.includes(page.cards[index].theme);
+  const direct = opening || (SPECIAL_THEMES.includes(theme) && !isRule) || !page.cards[index].questions[0].level;
+  // Some rules set the questions: no rating.
+  const { order, together } = ruleOf({ bonus });
+  const step = isRule ? 'bonus' : direct || order || together ? 'question' : 'eval';
+  page.match.card = { index, theme, step, note: order?.[0] ?? null, opening, timeLeft: timeFor({ bonus }), move: 0, bonus, run: null, typed: null, right: null };
   page.peek = false;
   $('ttcf-answer-input').value = '';
   save();
@@ -432,19 +450,23 @@ function drawCard(theme = superbeDue() ? 'Superbe' : spaceTheme(page.match.teams
   if (step === 'question' && !opening) startTimer();
 }
 
-// A Superbe card names its theme (`imposed`, set in every language's deck) or
-// leaves it free: the themes the team may play.
+// A rule card names its theme (`imposed`, set in every language's deck), a few
+// (`themes`), or leaves it free: the themes the team may play.
 function bonusThemes(index) {
-  const imposed = page.cards[index].questions[0].imposed;
-  return imposed ? [imposed] : THEMES;
+  const { imposed, themes } = page.cards[index].questions[0];
+  return imposed ? [imposed] : (themes ?? THEMES);
 }
 
-// The Superbe card's rule, then a card of the chosen theme under it.
+// The Superbe or Malus card's rule, then a card of the chosen theme under it,
+// or the penalties to pick from (« Tu préfères »).
 function renderBonus(card) {
   const themes = bonusThemes(card.index);
   const labels = THEME_LABELS[page.lang];
-  $('ttcf-bonus-theme').textContent = themes.length === 1 ? t('bonusImposed', { theme: labels[themes[0]] }) : t('bonusFree');
+  const { q, options } = page.cards[card.index].questions[0];
+  $('ttcf-bonus-theme').textContent = options ? q : themes.length === 1 ? t('bonusImposed', { theme: labels[themes[0]] }) : t('bonusFree');
   $('ttcf-bonus-text').textContent = page.cards[card.index].questions[0].a || '';
+  $('ttcf-bonus-choices').classList.toggle('is-penalties', Boolean(options));
+  if (options) return $('ttcf-bonus-choices').replaceChildren(...options.map(penaltyButton));
   $('ttcf-bonus-choices').replaceChildren(
     ...themes.map((theme, i) => {
       const btn = document.createElement('button');
@@ -459,33 +481,63 @@ function renderBonus(card) {
   );
 }
 
+function penaltyButton(text, i) {
+  const btn = document.createElement('button');
+  btn.type = 'button';
+  btn.className = 'btn secondary';
+  btn.dataset.id = `ttcf-penalty-${i + 1}`;
+  if (i === 0) btn.dataset.tvFocus = '';
+  btn.textContent = text;
+  btn.addEventListener('click', () => pickPenalty(i));
+  return btn;
+}
+
+// The curse lasts until the end of the match; then the turn ends, or a last card is played.
+function pickPenalty(i) {
+  const card = page.match?.card;
+  if (!card || card.step !== 'bonus') return;
+  const rule = RULES[page.cards[card.index].questions[0].rule];
+  const { curse, move } = rule.options[i];
+  const team = playingTeam();
+  if (curse) team.curses = [...new Set([...(team.curses ?? []), curse])];
+  if (!rule.then) return endTurn(rule.move);
+  drawCard(rule.then, false, card.index);
+  if (move) page.match.card.run = { ...newRun(), won: move };
+  save();
+}
+
 function playBonus(theme) {
   const card = page.match?.card;
   if (!card || card.step !== 'bonus' || !bonusThemes(card.index).includes(theme)) return;
   drawCard(theme, false, card.index);
 }
 
-// The Superbe rule a card is played under ({} for none), and how far it got.
+// The Superbe or Malus rule a card is played under ({} for none), and how far it got.
 const ruleOf = ({ bonus }) => (bonus == null ? {} : RULES[page.cards[bonus].questions[0].rule] ?? {});
 const runOf = (card) => card.run ?? newRun();
-const outcome = (card, right) => settle(ruleOf(card), runOf(card), { right, note: card.note, points: pointsOf(card) });
+const timeFor = (card) => ruleOf(card).seconds ?? TIMER_SECONDS;
+const outcome = (card, right) => settle(ruleOf(card), runOf(card), { right, note: card.note, points: pointsOf(card), curses: playingTeam().curses });
 
 function bonusStatus(card) {
   const rule = ruleOf(card);
   const run = runOf(card);
-  if (rule.rounds) return t('bonusRound', { n: run.used.length + 1, total: rule.rounds, won: run.won });
+  if (roundsOf(rule) > 1) return t(rule.all ? 'bonusRoundAll' : 'bonusRound', { n: run.used.length + 1, total: roundsOf(rule), won: run.won });
   if (rule.retry && run.used.length) return t('bonusRetry');
   return run.missed ? t('bonusTryAgain') : '';
 }
 
-// On the card played under a Superbe rule: the rule stays in sight.
+// On the card played under a rule: the rule stays in sight, and so do the team's own penalties.
 function renderBonusRule(card) {
+  const curses = card.opening || card.step === 'bonus' ? [] : (playingTeam().curses ?? []);
+  $('ttcf-curses').hidden = !curses.length;
+  $('ttcf-curses').textContent = curses.map((curse) => t(`curse_${curse}`, { n: playingTeam().wins ?? 0, total: CURSED_WINS })).join(' · ');
   const rule = $('ttcf-bonus-rule');
   rule.hidden = card.bonus == null;
   if (card.bonus == null) return;
   const bonus = page.cards[card.bonus];
+  rule.classList.toggle('is-malus', bonus.theme === 'Malus');
   const title = document.createElement('strong');
-  title.textContent = t('bonusRule', { subject: bonus.subject });
+  title.textContent = t('bonusRule', { theme: THEME_LABELS[page.lang][bonus.theme], subject: bonus.subject });
   const status = document.createElement('strong');
   status.className = 'bonus-status';
   status.dataset.id = 'ttcf-bonus-status';
@@ -495,13 +547,18 @@ function renderBonusRule(card) {
 
 function cardQuestion(card) {
   const { questions } = page.cards[card.index];
+  const { together } = ruleOf(card);
+  if (together) {
+    const lines = (key) => together.map((level) => `${level}. ${questions[level - 1][key]}`).join('\n');
+    return { q: lines('q'), a: lines('a') };
+  }
   return card.note === null ? questions[0] : questions.find((q) => parseInt(q.level, 10) === card.note);
 }
 
 // The rating step: 1 to 10 (fewer under some Superbe rules), or a children's level's three difficulties.
 function renderBets(bets, card) {
   const rule = ruleOf(card);
-  const levels = openLevels(rule, runOf(card));
+  const levels = openLevels(rule, runOf(card), playingTeam().curses);
   $('ttcf-eval-text').textContent = t(bets ? 'betPick' : rule.rounds || levels.length < 10 ? 'pickQuestion' : 'howMuch');
   const grid = $('ttcf-eval-grid');
   grid.classList.toggle('is-bets', Boolean(bets));
@@ -522,9 +579,9 @@ function renderCard() {
   const off = Boolean(card || page.walk);
   const draw = $('ttcf-draw-card-btn');
   const spin = $('ttcf-spin-btn');
-  // A Superbe card is owed: drawn at once, the wheel does not spin for it.
-  const due = superbeDue();
-  draw.textContent = t(due ? 'drawSuperbe' : 'draw');
+  // A Superbe or Malus card is owed: drawn at once, the wheel does not spin for it.
+  const due = cardOwed();
+  draw.textContent = due ? t('drawOwed', { theme: THEME_LABELS[page.lang][due] }) : t('draw');
   draw.hidden = wheel && !due;
   spin.hidden = !wheel || due;
   draw.classList.toggle('is-off', off);
@@ -659,24 +716,30 @@ function renderAnswerButtons(card) {
     success.textContent = bonusSuccess(outcome(card, true));
   } else if (missed) fail.textContent = t('nextTurn');
   else if (card.theme === 'Gagner') {
-    fail.textContent = t('failStay');
-    success.textContent = t('successWin');
+    const { move } = outcome(card, false);
+    const n = (playingTeam().wins ?? 0) + 1;
+    fail.textContent = move ? t('failBack', { n: -move }) : t('failStay');
+    success.textContent = cursed('wins') && n < CURSED_WINS ? t('successStep', { n, total: CURSED_WINS }) : t('successWin');
   } else {
-    fail.textContent = t('fail');
+    fail.textContent = bonusFail(outcome(card, false));
     success.textContent = t('success', { n: pointsOf(card) });
   }
 }
 
-function bonusFail({ run, redraw, move }) {
+function bonusFail({ run, redraw, move, out }) {
   if (run) return t('failNext');
-  if (redraw) return t('failSuperbe');
+  if (out) return t('failOut');
+  if (redraw) return t('failOwed', { theme: THEME_LABELS[page.lang][redraw] });
   if (move < 0) return t('failBack', { n: -move });
   return move ? t('failTotal', { n: move }) : t('fail');
 }
 
-function bonusSuccess({ win, others, gain }) {
+function bonusSuccess({ win, others, gives, gain, run, move }) {
   if (win) return t('successWin');
-  return t(others && page.match.teams.length > 1 ? 'successPush' : 'success', { n: gain, back: SETBACK });
+  if (move < 0) return t('successBack', { n: -move });
+  if (run && ruleOf(page.match.card).all) return t('successNext');
+  const alone = page.match.teams.length === 1;
+  return t(gives && !alone ? 'successGive' : others && !alone ? 'successPush' : 'success', { n: gain, back: SETBACK });
 }
 
 // --- Typed answer ---
@@ -684,7 +747,7 @@ function bonusSuccess({ win, others, gain }) {
 // Not on a Challenge: its answers are counted by the team, one by one.
 // A picture card is always answered by a tap, whatever the dashboard's option.
 function canType(card) {
-  return Boolean((page.match.typing || cardQuestion(card)?.pic) && !card.opening && card.step === 'question' && page.cards[card.index].theme !== 'Challenge');
+  return Boolean((page.match.typing || cardQuestion(card)?.pic) && !card.opening && card.step === 'question' && page.cards[card.index].theme !== 'Challenge' && !ruleOf(card).together);
 }
 
 function submitAnswer(event) {
@@ -761,7 +824,7 @@ function renderVerdict(card) {
 function selectNote(note) {
   const card = page.match?.card;
   if (!card || card.step !== 'eval') return;
-  Object.assign(card, { note, step: 'question', timeLeft: TIMER_SECONDS });
+  Object.assign(card, { note, step: 'question', timeLeft: timeFor(card) });
   save();
   renderCard();
   startTimer();
@@ -772,7 +835,7 @@ const isQuick = (card) => Boolean(ruleOf(card).quick) && card.timeLeft > TIMER_S
 
 function paintTimer(card) {
   document.getElementById('timerFill').classList.toggle('is-quick', card.step === 'question' && isQuick(card));
-  const total = card.right === false ? PASS_SECONDS : TIMER_SECONDS;
+  const total = card.right === false ? PASS_SECONDS : timeFor(card);
   document.getElementById('timerFill').style.width = card.opening ? '100%' : `${Math.min(1, card.timeLeft / total) * 100}%`;
 }
 
@@ -802,6 +865,8 @@ function cancelCard() {
   const card = page.match?.card;
   if (!card || card.opening || card.step === 'answer') return;
   stopTimer();
+  // No way around a malus: the next card is one too.
+  if (card.theme === 'Malus' || (card.bonus != null && page.cards[card.bonus].theme === 'Malus')) playingTeam().owed = 'Malus';
   page.match.card = null;
   save();
   renderMatch();
@@ -830,14 +895,14 @@ function swapQuestion() {
 
 // The same card goes on with another question: rated again, or the next one in order.
 function nextQuestion(card, run) {
-  const { inOrder } = ruleOf(card);
+  const { order } = ruleOf(card);
   stopTimer();
-  Object.assign(card, { run, note: inOrder ? run.used.length + 1 : null, step: inOrder ? 'question' : 'eval', timeLeft: TIMER_SECONDS, typed: null, right: null });
+  Object.assign(card, { run, note: order?.[run.used.length] ?? null, step: order ? 'question' : 'eval', timeLeft: timeFor(card), typed: null, right: null });
   page.peek = false;
   $('ttcf-answer-input').value = '';
   save();
   renderCard();
-  if (inOrder) startTimer();
+  if (order) startTimer();
 }
 
 function showAnswer() {
@@ -888,33 +953,45 @@ function changeMove(step) {
   save();
 }
 
-// Raté / Trouvé: the end of the turn, or the card's next question under a Superbe rule.
+// Raté / Trouvé: the end of the turn, or the card's next question under a Superbe or Malus rule.
 function finishQuestion(right) {
   const card = page.match?.card;
   if (!card) return;
-  const { run, win, move, others, redraw } = outcome(card, right);
-  if (run) return nextQuestion(card, run);
-  if (win) return winMatch(page.match.teams[page.match.cur]);
-  endTurn(move, others, redraw);
+  const result = outcome(card, right);
+  if (result.run) return nextQuestion(card, result.run);
+  if (result.win) return winMatch(playingTeam());
+  endTurn(result.move, result);
 }
 
-// others: spaces the other teams move (back). redraw: a Superbe card next turn.
-function endTurn(moveBy, others = 0, redraw = false) {
+// others: spaces the other teams move (back). gives: the theme of the card they owe
+// next turn (not children: they have no malus). redraw: the theme of the card owed next turn. out: eliminated.
+function endTurn(moveBy, { others = 0, gives = null, redraw = null, out = false } = {}) {
   const match = page.match;
   if (!match?.card) return;
-  const { opening } = match.card;
+  const { opening, theme } = match.card;
   stopTimer();
   match.card = null;
   const team = match.teams[match.cur];
   const from = team.pos;
   // Just dismissed the Débuter card: the first team now plays.
-  if (!opening && team.pos >= LAST && moveBy > 0) return winMatch(team);
-  if (!opening && team.pos < LAST) team.pos = Math.min(LAST, Math.max(0, team.pos + moveBy));
-  if (!opening) {
-    team.superbe = redraw;
-    for (const other of match.teams) if (other !== team) other.pos = Math.max(0, other.pos + others);
+  if (theme === 'Gagner' && moveBy > 0) {
+    team.wins = (team.wins ?? 0) + 1;
+    if (!team.curses?.includes('wins') || team.wins >= CURSED_WINS) return winMatch(team);
   }
-  if (!opening) match.cur = (match.cur + 1) % match.teams.length;
+  if (!opening && (team.pos < LAST || moveBy < 0)) team.pos = Math.min(LAST, Math.max(0, team.pos + moveBy));
+  if (!opening) {
+    team.owed = redraw;
+    team.out = out;
+    for (const other of match.teams) {
+      if (other === team) continue;
+      other.pos = Math.max(0, other.pos + others);
+      if (gives && !KID_LEVELS.some(({ id }) => id === other.level)) other.owed = gives;
+    }
+  }
+  // The last team standing wins.
+  const left = match.teams.filter((other) => !other.out);
+  if (out && left.length === 1) return winMatch(left[0]);
+  if (!opening) do match.cur = (match.cur + 1) % match.teams.length; while (match.teams[match.cur].out);
   save();
   if (team.pos !== from && !reducedMotion() && match.mode !== 'wheel') {
     // The arrival is saved; the walk is display only, then the next team's turn shows.
@@ -955,6 +1032,30 @@ function winMatch(team) {
 }
 
 // --- Wiring ---------------------------------------------------------------
+
+function toggleLangMenu(open) {
+  const button = $('ttcf-lang-button');
+  $('ttcf-lang-menu').hidden = !open;
+  button.setAttribute('aria-expanded', String(open));
+  // On a TV, Back closes the menu instead of leaving.
+  button.toggleAttribute('data-tv-back', open);
+}
+
+function bindLangMenu() {
+  const button = $('ttcf-lang-button');
+  const menu = $('ttcf-lang-menu');
+  button.addEventListener('click', () => toggleLangMenu(menu.hidden));
+  menu.addEventListener('click', () => {
+    toggleLangMenu(false);
+    button.focus();
+  });
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.lang-switch')) toggleLangMenu(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') toggleLangMenu(false);
+  });
+}
 
 function bindControls() {
   document.querySelectorAll('[data-lang]').forEach((button) => {
@@ -1025,7 +1126,7 @@ async function loadCards(lang) {
     const [base, ...extras] = await Promise.all([
       fetchDeck(`/data/ttcf/ttcf_data_${lang}.json`, 'base'),
       // Packs are optional: a missing file just hides its box.
-      ...[...PACKS, ...KID_LEVELS].map((pack) => fetchDeck(`/data/ttcf/ttcf_data_${pack.id}_${lang}.json`, pack.id).catch(() => []))
+      ...[...PACKS, ...KID_LEVELS, MALUS_PACK].map((pack) => fetchDeck(`/data/ttcf/ttcf_data_${pack.id}_${lang}.json`, pack.id).catch(() => []))
     ]);
     // Base cards that only a French player can answer (same card order in every language).
     const frOnly = await fetch('/data/ttcf/ttcf_french_only.json')
@@ -1041,6 +1142,7 @@ async function loadCards(lang) {
 async function init() {
   window.GameHeader?.initOptionsPanel(document.getElementById('settingsButton'), document.getElementById('settingsPanel'));
   bindControls();
+  bindLangMenu();
   window.addEventListener('pagehide', save);
   window.addEventListener('resize', fitCard);
   document.addEventListener('visibilitychange', () => {

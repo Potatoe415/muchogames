@@ -1,0 +1,141 @@
+{
+  "cards": [
+    {
+      "theme": "Malus",
+      "subject": "Rapidísimo, a ver qué pasa",
+      "questions": [
+        {
+          "level": null,
+          "q": "Tema Improbable, Maduro o Escolar",
+          "a": "Solo tienes 5 segundos para responder. Fallo: nueva carta de castigo en el próximo turno.",
+          "rule": "hurry",
+          "themes": ["Improbable", "Mature", "Scolaire"]
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "¿Cómo dices?",
+      "questions": [
+        {
+          "level": null,
+          "q": "Tema libre a elegir",
+          "a": "Las preguntas 2 y 3 se hacen a la vez a 2 personas distintas del equipo. 2 respuestas correctas: avanzas 5 casillas. Si no, retrocedes 3 casillas. Menos de 3 jugadores en la partida: pasa a otra carta.",
+          "rule": "atOnce"
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "En la cuerda floja",
+      "questions": [
+        {
+          "level": null,
+          "q": "Tema libre a elegir",
+          "a": "Responde a las preguntas 10, 9 y luego 1. Avanzas una casilla por respuesta correcta. Pero si fallas la pregunta 1, ¡tu equipo queda eliminado!",
+          "rule": "hotSeat"
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "Bombardeo",
+      "questions": [
+        {
+          "level": null,
+          "q": "Tema Improbable impuesto",
+          "a": "Las preguntas 1, 2 y 3 se hacen seguidas, una sola vez. Da las 3 respuestas correctas en orden para avanzar 3 casillas. Fallo: nueva carta de castigo en el próximo turno.",
+          "rule": "barrage",
+          "imposed": "Improbable"
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "La élite",
+      "questions": [
+        {
+          "level": null,
+          "q": "Tema Improbable, Maduro o Escolar",
+          "a": "Responde a las preguntas 6 a 10 del tema. Avanzas una casilla por respuesta correcta. Ninguna respuesta correcta: retrocedes 2 casillas.",
+          "rule": "elite",
+          "themes": ["Improbable", "Mature", "Scolaire"]
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "¿Qué prefieres?",
+      "questions": [
+        {
+          "level": null,
+          "q": "Elige tu castigo",
+          "a": "En ambos casos, retrocedes 2 casillas y esperas al próximo turno para jugar.",
+          "rule": "preferLevels",
+          "options": [
+            "Responder solo a las preguntas 1, 2, 3, 8, 9 y 10 hasta el final",
+            "Tener que acertar 3 cartas Ganar para ganar"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "¿Qué prefieres?",
+      "questions": [
+        {
+          "level": null,
+          "q": "Elige tu castigo",
+          "a": "En ambos casos, respondes ahora a una pregunta 1 del tema Maduro.",
+          "rule": "preferMature",
+          "options": [
+            "Jugar solo cartas Maduro en los 4 temas hasta el final",
+            "Retroceder 2 casillas en cada fallo hasta el final"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "¿Qué prefieres?",
+      "questions": [
+        {
+          "level": null,
+          "q": "Elige tu castigo",
+          "a": "En ambos casos, respondes ahora a una pregunta 1 del tema Improbable. Equipo de un solo jugador: pasa a otra carta.",
+          "rule": "preferSwap",
+          "options": [
+            "Cambiar a tu compañero que peor ve por el jugador de otro equipo con los pies más grandes",
+            "Retroceder 6 casillas"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "Rápido, a ver qué pasa",
+      "questions": [
+        {
+          "level": null,
+          "q": "Tema Maduro impuesto",
+          "a": "Solo tienes 10 segundos para responder. Fallo: nueva carta de castigo en el próximo turno.",
+          "rule": "quickly",
+          "imposed": "Mature"
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "Again and again",
+      "questions": [
+        {
+          "level": null,
+          "q": "Tema Maduro impuesto",
+          "a": "Elige 2 preguntas sobre el tema. Hay que acertar las dos, y solo avanzas la nota más baja. Fallo: nueva carta de castigo en el próximo turno.",
+          "rule": "both",
+          "imposed": "Mature"
+        }
+      ]
+    }
+  ]
+}

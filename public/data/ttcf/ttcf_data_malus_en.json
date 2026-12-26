@@ -1,0 +1,141 @@
+{
+  "cards": [
+    {
+      "theme": "Malus",
+      "subject": "Really fast, just to see",
+      "questions": [
+        {
+          "level": null,
+          "q": "Improbable, Mature or School theme",
+          "a": "You only have 5 seconds to answer. Missed: a new Penalty card next turn.",
+          "rule": "hurry",
+          "themes": ["Improbable", "Mature", "Scolaire"]
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "What was that?",
+      "questions": [
+        {
+          "level": null,
+          "q": "Free choice of theme",
+          "a": "Questions 2 and 3 are asked at the same time to 2 different people of the team. 2 right answers: you move forward 5 spaces. Otherwise, you move back 3 spaces. Fewer than 3 players in the match: skip to another card.",
+          "rule": "atOnce"
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "The hot seat",
+      "questions": [
+        {
+          "level": null,
+          "q": "Free choice of theme",
+          "a": "Answer questions 10, 9 then 1. You move one space per right answer. But if you miss question 1, your team is out!",
+          "rule": "hotSeat"
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "Barrage",
+      "questions": [
+        {
+          "level": null,
+          "q": "Imposed Improbable theme",
+          "a": "Questions 1, 2 and 3 are asked in a row, only once. Give the 3 right answers in order to move forward 3 spaces. Missed: a new Penalty card next turn.",
+          "rule": "barrage",
+          "imposed": "Improbable"
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "The elite",
+      "questions": [
+        {
+          "level": null,
+          "q": "Improbable, Mature or School theme",
+          "a": "Answer questions 6 to 10 on the subject. You move one space per right answer. No right answer: you move back 2 spaces.",
+          "rule": "elite",
+          "themes": ["Improbable", "Mature", "Scolaire"]
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "Would you rather",
+      "questions": [
+        {
+          "level": null,
+          "q": "Pick your penalty",
+          "a": "Either way, you move back 2 spaces and wait for your next turn to play.",
+          "rule": "preferLevels",
+          "options": [
+            "Only answer questions 1, 2, 3, 8, 9 and 10 until the end",
+            "Need 3 right Winning cards to win"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "Would you rather",
+      "questions": [
+        {
+          "level": null,
+          "q": "Pick your penalty",
+          "a": "Either way, you now answer a level 1 question of the Mature theme.",
+          "rule": "preferMature",
+          "options": [
+            "Only play Mature cards on the 4 themes until the end",
+            "Move back 2 spaces on every wrong answer until the end"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "Would you rather",
+      "questions": [
+        {
+          "level": null,
+          "q": "Pick your penalty",
+          "a": "Either way, you now answer a level 1 question of the Improbable theme. Team of one player: skip to another card.",
+          "rule": "preferSwap",
+          "options": [
+            "Swap your teammate with the worst eyesight for the player of another team with the biggest feet",
+            "Move back 6 spaces"
+          ]
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "Fast, just to see",
+      "questions": [
+        {
+          "level": null,
+          "q": "Imposed Mature theme",
+          "a": "You only have 10 seconds to answer. Missed: a new Penalty card next turn.",
+          "rule": "quickly",
+          "imposed": "Mature"
+        }
+      ]
+    },
+    {
+      "theme": "Malus",
+      "subject": "Again and again",
+      "questions": [
+        {
+          "level": null,
+          "q": "Imposed Mature theme",
+          "a": "Pick 2 questions on the subject. You need both right, and you only move by the lower rating. Missed: a new Penalty card next turn.",
+          "rule": "both",
+          "imposed": "Mature"
+        }
+      ]
+    }
+  ]
+}

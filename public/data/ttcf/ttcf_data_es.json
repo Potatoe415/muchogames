@@ -32652,7 +32652,7 @@
         {
           "level": null,
           "q": "Tema libre a elegir",
-          "a": "Respuesta correcta: avanzas tu nota y cada equipo rival retrocede 5 casillas. Fallo: nueva carta Soberbio en el próximo turno.",
+          "a": "Respuesta correcta: avanzas tu nota y cada equipo rival roba una carta de castigo en su próximo turno. Fallo: nueva carta Soberbio en el próximo turno.",
           "rule": "gift"
         }
       ]

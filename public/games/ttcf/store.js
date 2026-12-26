@@ -1,22 +1,30 @@
 // The match in progress under one key, so leaving by any route and coming
 // back resumes it (docs/PLATFORM_RULES.md section 5). Everything read back is
 // validated against the loaded cards and the board: a bad save is dropped.
+import { CURSED_WINS, CURSES } from './bonus.js';
+
 const SAVE_KEY = 'muchogames_ttcf_save';
 const MODE_KEY = 'muchogames_ttcf_mode';
 const VERSION = 1;
 const MODES = ['board', 'wheel'];
 const STEPS = ['bonus', 'eval', 'question', 'answer'];
 const MAX_TEAMS = 8;
+const RULE_THEMES = ['Superbe', 'Malus'];
 
 const isInt = (value, min, max) => Number.isInteger(value) && value >= min && value <= max;
 
+// What Superbe and Malus cards left on a team: the card it owes, its curses, eliminated.
+function validPenalties({ owed, curses, wins, out }) {
+  return (owed == null || RULE_THEMES.includes(owed)) && (curses == null || (Array.isArray(curses) && curses.every((curse) => CURSES.includes(curse)))) && (wins == null || isInt(wins, 0, CURSED_WINS)) && (out == null || typeof out === 'boolean');
+}
+
 function validTeam(team, i, last) {
-  return team?.id === i && typeof team.name === 'string' && team.name.length <= 40 && isInt(team.pos, 0, last) && (team.level == null || typeof team.level === 'string') && (team.superbe == null || typeof team.superbe === 'boolean');
+  return team?.id === i && typeof team.name === 'string' && team.name.length <= 40 && isInt(team.pos, 0, last) && (team.level == null || typeof team.level === 'string') && validPenalties(team);
 }
 
 // How far a card played under a Superbe rule got (bonus.js).
 function validRun(run) {
-  return run == null || (Array.isArray(run.used) && run.used.length <= 10 && run.used.every((level) => isInt(level, 1, 10)) && isInt(run.won, 0, 100) && ['quick', 'swapped', 'missed'].every((key) => typeof run[key] === 'boolean'));
+  return run == null || (Array.isArray(run.used) && run.used.length <= 10 && run.used.every((level) => isInt(level, 1, 10)) && isInt(run.won, -6, 100) && ['quick', 'swapped', 'missed'].every((key) => typeof run[key] === 'boolean'));
 }
 
 // cards null: the deck is not loaded yet, the card index is not checked.
@@ -34,8 +42,8 @@ function validCard(card, cards, last) {
     (card.typed == null || (typeof card.typed === 'string' && card.typed.length <= 120)) &&
     (card.right == null || typeof card.right === 'boolean') &&
     validRun(card.run) &&
-    // A card played under a Superbe card's rule: that card's index.
-    (card.bonus == null || (isInt(card.bonus, 0, cards ? cards.length - 1 : Infinity) && (!cards || cards[card.bonus].theme === 'Superbe')))
+    // A card played under a Superbe or Malus card's rule: that card's index.
+    (card.bonus == null || (isInt(card.bonus, 0, cards ? cards.length - 1 : Infinity) && (!cards || RULE_THEMES.includes(cards[card.bonus].theme))))
   );
 }
 
@@ -49,8 +57,11 @@ function isValidMatch(match, cards, last) {
     (match.hideFr == null || typeof match.hideFr === 'boolean') &&
     (match.typing == null || typeof match.typing === 'boolean') &&
     (match.packs == null || (Array.isArray(match.packs) && match.packs.every((id) => typeof id === 'string'))) &&
+    // The cards already drawn in this match.
+    (match.seen == null || (Array.isArray(match.seen) && match.seen.every((index) => isInt(index, 0, Infinity)))) &&
     teams.every((team, i) => validTeam(team, i, last)) &&
     isInt(match.cur, 0, teams.length - 1) &&
+    !teams[match.cur].out &&
     validCard(match.card, cards, last)
   );
 }

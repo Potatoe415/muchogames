@@ -10,6 +10,7 @@
   --theme-scolaire: #aac7ad;
   --theme-challenge: #e55954;
   --theme-superbe: #ffacc8;
+  --theme-malus: #b9b4ae;
   --theme-debuter: #feda66;
   --theme-gagner: #d8b264;
   --ink-improbable: #5b2d82;
@@ -18,6 +19,7 @@
   --ink-scolaire: #2f6b36;
   --ink-challenge: #a3221d;
   --ink-superbe: #b03468;
+  --ink-malus: #3a3532;
   --ink-debuter: #8a6200;
   --ink-gagner: #7a5600;
   --ink: #3b2a1a;
@@ -585,6 +587,7 @@ body:has(.modal:not([hidden], .is-opening)) :is(.nav-title, .board-header) {
 [data-theme="scolaire"] .modal-content { --tile: var(--theme-scolaire); --theme-ink: var(--ink-scolaire); }
 [data-theme="challenge"] .modal-content { --tile: var(--theme-challenge); --theme-ink: var(--ink-challenge); }
 [data-theme="superbe"] .modal-content { --tile: var(--theme-superbe); --theme-ink: var(--ink-superbe); }
+[data-theme="malus"] .modal-content { --tile: var(--theme-malus); --theme-ink: var(--ink-malus); }
 [data-theme="debuter"] .modal-content { --tile: var(--theme-debuter); --theme-ink: var(--ink-debuter); }
 [data-theme="gagner"] .modal-content { --tile: var(--theme-gagner); --theme-ink: var(--ink-gagner); }
 
@@ -773,7 +776,9 @@ body:has(.modal:not([hidden], .is-opening)) :is(.nav-title, .board-header) {
   --btn: var(--leaf);
   --btn-edge: var(--leaf-dark);
   min-height: 2.75rem;
-  padding: 0.6rem 1.5rem;
+  padding: 1.15rem 1.5rem;
+  /* The handwriting fonts sit off-centre in their line box: centre the capitals. */
+  text-box: trim-both cap alphabetic;
   border-radius: 999px;
   border: 2px solid var(--btn-edge);
   box-shadow: 0 4px 0 var(--btn-edge);
@@ -823,9 +828,32 @@ body:has(.modal:not([hidden], .is-opening)) :is(.nav-title, .board-header) {
   margin: 0 0 0.5rem;
 }
 
-.langWrap {
+/* Header, left of the gear: the current flag, the other two drop under it. */
+.lang-switch {
+  position: relative;
+}
+
+.lang-menu {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
   display: flex;
-  gap: 8px;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* An open card has its own flags. */
+body:has(.modal:not([hidden])) .lang-switch {
+  visibility: hidden;
+}
+
+/* Both sides as wide, so the title stays centred. */
+.nav-side {
+  flex: 1 1 0;
+}
+
+.nav-center {
+  flex: 0 1 auto;
 }
 
 /* Bottom of the screen, under the card: the flags of the other two
@@ -1454,6 +1482,14 @@ html.tv :focus {
   gap: 0.5rem;
 }
 
+/* « Tu préfères »: two long penalties, side by side when there is room. */
+.bonus-choices.is-penalties .btn {
+  flex: 1 1 16rem;
+  border-radius: 18px;
+}
+
+.wheel-score.is-out { opacity: 0.4; text-decoration: line-through; }
+
 .btn.bonus-choice {
   --btn: var(--theme-improbable);
   --btn-edge: var(--ink-improbable);
@@ -1479,6 +1515,13 @@ html.tv :focus {
   text-align: left;
   white-space: pre-wrap;
 }
+
+.bonus-rule.is-malus {
+  border-color: var(--ink-malus);
+  background: color-mix(in srgb, var(--theme-malus) 45%, transparent);
+}
+
+.bonus-rule.is-malus strong { color: var(--ink-malus); }
 
 .bonus-rule strong {
   color: var(--ink-superbe);
@@ -1508,12 +1551,12 @@ html.tv :focus {
 .btn.card-skip {
   --btn: var(--wood);
   --btn-edge: var(--wood-dark);
-  align-self: center;
+  align-self: flex-end;
   display: grid;
   place-items: center;
   width: max(2.75rem, 5.5dvh);
   height: max(2.75rem, 5.5dvh);
-  margin-top: 0.75rem;
+  margin-top: auto;
   padding: 0;
 }
 
@@ -1626,8 +1669,9 @@ html.tv :focus {
   object-fit: contain;
 }
 
-/* --- Extensions block on the dashboard: collapsed until opened. --- */
+/* --- Extensions block in the options panel: collapsed until opened. --- */
 .ext-box {
+  margin-top: 0.75rem;
   border: 2px solid var(--paper-edge);
   border-radius: 0.8rem;
   background: #fffaf0;
@@ -1798,16 +1842,6 @@ html.tv :focus {
 
 .verdict.is-right {
   color: var(--leaf-dark);
-}
-
-/* Two-column dashboard (landscape phones, 960x540 TV): under the teams, so
-   the left column keeps its height. */
-@media (orientation: landscape) and (max-height: 600px) {
-  .setup-card > .typing-row {
-    grid-column: 2;
-    grid-row: 5;
-    justify-content: center;
-  }
 }
 
 @media (orientation: landscape) and (max-height: 500px) {
