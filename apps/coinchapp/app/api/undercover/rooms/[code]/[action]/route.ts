@@ -74,7 +74,7 @@ const actions: { [A in ActionName]: Run<A> } = {
   vote: (code, userId, { expect, targetId }) =>
     act(code, userId, current(expect, (s, ctx) => castVote(s, userId, targetId, ctx))),
   "mr-white-guess": (code, userId, { expect, text }) =>
-    act(code, userId, current(expect, (s) => submitGuess(s, userId, text))),
+    act(code, userId, current(expect, (s, ctx) => submitGuess(s, userId, text, ctx))),
   "mr-white-review": (code, userId, { expect, accept }) =>
     act(code, userId, current(expect, (s, ctx) => reviewGuess(s, userId, accept, ctx))),
   "host-action": hostAction,

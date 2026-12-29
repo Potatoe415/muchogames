@@ -62,18 +62,31 @@ export function SettingsPanel() {
   const { view, run } = useRoomContext();
   const { current, change } = useDraft();
   const [open, setOpen] = useState<"words" | "scores" | null>(null);
+  const words = current.cards === "words";
   const onOff = (values: readonly number[]) => values.map((v) => ({ value: v, label: v ? seconds(v) : t("off") }));
 
   return (
     <section className="uc-panel grid grid-cols-1 gap-5" data-id="undercover-settings">
       <h2 className="uc-plate">{t("settings")}</h2>
       <Choice
-        id="undercover-word-language"
-        label={t("wordLanguage")}
-        value={current.wordLanguage}
-        options={LANGUAGES.map((value) => ({ value, label: WORD_LANGUAGE[value] }))}
-        onChange={(wordLanguage) => change({ wordLanguage })}
+        id="undercover-cards"
+        label={t("cards")}
+        value={current.cards}
+        options={[
+          { value: "words", label: t("cardsWords") },
+          { value: "pictures", label: t("cardsPictures") },
+        ]}
+        onChange={(cards) => change({ cards })}
       />
+      {words && (
+        <Choice
+          id="undercover-word-language"
+          label={t("wordLanguage")}
+          value={current.wordLanguage}
+          options={LANGUAGES.map((value) => ({ value, label: WORD_LANGUAGE[value] }))}
+          onChange={(wordLanguage) => change({ wordLanguage })}
+        />
+      )}
       <RoleSettings settings={current} change={change} />
       <Toggle id="undercover-mystery" label={t("mystery")} hint={t("mysteryHint")} on={current.mystery} onChange={(mystery) => change({ mystery })} />
       <Choice
@@ -103,17 +116,21 @@ export function SettingsPanel() {
         ]}
         onChange={(voteReveal) => change({ voteReveal })}
       />
-      <Categories value={current.categories} onChange={(categories) => change({ categories })} />
-      <Choice
-        id="undercover-difficulty"
-        label={t("difficulty")}
-        value={current.difficulty}
-        options={(["mixed", ...DIFFICULTIES] as const).map((value) => ({ value, label: t(`diff_${value}`) }))}
-        onChange={(difficulty) => change({ difficulty })}
-      />
-      <button type="button" className="uc-btn" onClick={() => setOpen("words")} data-id="undercover-custom-words-button">
-        {t("customPairs")}
-      </button>
+      {words && (
+        <>
+          <Categories value={current.categories} onChange={(categories) => change({ categories })} />
+          <Choice
+            id="undercover-difficulty"
+            label={t("difficulty")}
+            value={current.difficulty}
+            options={(["mixed", ...DIFFICULTIES] as const).map((value) => ({ value, label: t(`diff_${value}`) }))}
+            onChange={(difficulty) => change({ difficulty })}
+          />
+          <button type="button" className="uc-btn" onClick={() => setOpen("words")} data-id="undercover-custom-words-button">
+            {t("customPairs")}
+          </button>
+        </>
+      )}
       <details data-id="undercover-timer-settings">
         <summary className="cursor-pointer uc-title py-1">{t("timers")}</summary>
         <div className="grid gap-4 pt-3">
@@ -245,15 +262,20 @@ export function SettingsSummary() {
   const split = useSplit(s);
   const hidden = s.mystery && s.preset === "custom";
   const timer = (n: number) => (n ? seconds(n) : t("off"));
-  const rows: [string, string][] = [
+  const words = s.cards === "words";
+  const wordRows: [string, string][] = [
     [t("wordLanguage"), WORD_LANGUAGE[wordLanguage]],
+    [t("categories"), s.customWords === "only" ? t("customPairs") : s.categories.map((c) => t(`cat_${c}`)).join(", ")],
+    [t("difficulty"), t(`diff_${s.difficulty}`)],
+  ];
+  const rows: [string, string][] = [
+    [t("cards"), t(words ? "cardsWords" : "cardsPictures")],
+    ...(words ? wordRows : []),
     [t("roles"), hidden ? `${t("presetCustom")} (?)` : `${t(PRESET_KEY[s.preset])}. ${t("splitSummary", { ...split })}`],
     [t("mystery"), t(s.mystery ? "on" : "off")],
     [t("clueMode"), t(s.clueMode === "verbal" ? "clueVerbal" : "clueWritten")],
     [t("cluesPerVote"), String(s.cluesPerVote)],
     [t("voteReveal"), t(s.voteReveal === "transparent" ? "voteTransparent" : "voteAnonymous")],
-    [t("categories"), s.customWords === "only" ? t("customPairs") : s.categories.map((c) => t(`cat_${c}`)).join(", ")],
-    [t("difficulty"), t(`diff_${s.difficulty}`)],
     [t("timers"), `${t("clueTimer")} ${timer(s.clueSeconds)}, ${t("debateTimer")} ${timer(s.debateSeconds)}, ${t("guessTimer")} ${timer(s.guessSeconds)}`],
     [t("scoring"), t(s.scoring ? "on" : "off")],
   ];

@@ -19,7 +19,7 @@ export function RevealPhase({ round }: { round: RoundView }) {
           <h2 className="uc-plate">{t("revealTitle")}</h2>
           <p>{t("revealHint")}</p>
           {/* A redraw deals a new card: start it closed. */}
-          <SecretCard key={round.id} card={me.card} />
+          <SecretCard key={round.id} card={me.card} pictures={round.pictures} />
           <button
             type="button"
             className="uc-btn uc-btn-primary w-full max-w-sm"

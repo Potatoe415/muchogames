@@ -196,17 +196,23 @@ async function drawWords(s: Snapshot, ctx: Ctx): Promise<{ draw: Draw; use: Word
   const { settings, word_language: language, id: roomId } = s.room;
   const levels = settings.difficulty === "mixed" ? ["easy", "medium", "hard"] : [settings.difficulty];
   const columns = "id, word_a, word_b";
+  const none = { data: [], error: null };
+  const pictures = settings.cards === "pictures";
   const [custom, builtIn, used] = await Promise.all([
-    client.from("undercover_word_pairs").select(columns).eq("room_id", roomId).eq("language", language),
-    settings.customWords === "only"
-      ? { data: [], error: null }
-      : client
-          .from("undercover_word_pairs")
-          .select(columns)
-          .is("room_id", null)
-          .eq("language", language)
-          .in("category", settings.categories)
-          .in("difficulty", levels),
+    pictures
+      ? none
+      : client.from("undercover_word_pairs").select(columns).eq("room_id", roomId).eq("language", language),
+    pictures
+      ? client.from("undercover_word_pairs").select(columns).is("room_id", null).eq("category", "pictures")
+      : settings.customWords === "only"
+        ? none
+        : client
+            .from("undercover_word_pairs")
+            .select(columns)
+            .is("room_id", null)
+            .eq("language", language)
+            .in("category", settings.categories)
+            .in("difficulty", levels),
     client.from("undercover_room_used_pairs").select("word_pair_id").eq("room_id", roomId).order("used_at"),
   ]);
   const error = custom.error ?? builtIn.error ?? used.error;

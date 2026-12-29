@@ -14,7 +14,7 @@ export function DebatePhase({ round }: { round: RoundView }) {
   return (
     <>
       <section className="uc-panel grid grid-cols-1 justify-items-center gap-2 text-center" data-id="undercover-debate">
-        <h2 className="uc-plate">{t("debateTitle")}</h2>
+        <h2 className="uc-plate">{t(round.pictures ? "debateTitlePicture" : "debateTitle")}</h2>
         <p>{t(isHost ? "debateHostHint" : "debateHint")}</p>
         <Countdown key={round.endsAt} endsAt={round.endsAt} offset={offset} />
         <Impostors round={round} />

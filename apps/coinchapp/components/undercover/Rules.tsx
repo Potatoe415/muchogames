@@ -58,6 +58,7 @@ export function FullRules() {
         <h3 className="uc-title">{t("rulesMoreTitle")}</h3>
         <p>{t("rulesTie")}</p>
         <p>{t("rulesPoints")}</p>
+        <p>{t("rulesPictures")}</p>
         <p>{t("rulesNever")}</p>
       </section>
     </div>

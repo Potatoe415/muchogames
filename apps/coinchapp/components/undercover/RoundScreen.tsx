@@ -34,7 +34,7 @@ export function RoundScreen({ round }: { round: RoundView }) {
       </div>
       {mayPeek && round.me && (
         <div className="mx-auto w-full max-w-md">
-          <PeekButton card={round.me.card} />
+          <PeekButton card={round.me.card} pictures={round.pictures} />
         </div>
       )}
     </>

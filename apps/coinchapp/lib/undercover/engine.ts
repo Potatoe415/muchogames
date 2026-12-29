@@ -1,5 +1,6 @@
 import { firstTurnOrder, dealRoles, nextTurnOrder, splitFor } from "./roles";
 import { evaluateVictory, POINTS, tallyVotes, winnersOf } from "./rules";
+import { guessOptions, isPicture } from "./pictures";
 import { isSameWord, type Draw } from "./words";
 import {
   GameError,
@@ -318,10 +319,16 @@ function endOrContinue(s: Snapshot, ctx: Ctx): void {
 
 // ---------------------------------------------------------------- Mr. White's guess
 
-export function submitGuess(s: Snapshot, userId: string, text: string): void {
+export function submitGuess(s: Snapshot, userId: string, text: string, ctx: Ctx): void {
   const round = requirePhase(s, "mr_white_guess");
   if (round.mr_white_pending_player_id !== playerOf(s, userId).id) throw new GameError("not_your_turn");
   if (round.mr_white_needs_host_review) return; // Double tap.
+  if (isPicture(round.civil_word)) {
+    const seat = seatOf(s, round.mr_white_pending_player_id);
+    if (!guessOptions(round, seat.id).includes(text)) throw new GameError("invalid_target");
+    // Picked from a list: right or wrong, nothing for the host to judge.
+    return text === round.civil_word ? finish(s, "mr_white") : rejectGuess(s, ctx);
+  }
   round.mr_white_guess_text = text.trim();
   round.phase_ends_at = null;
   if (isSameWord(text, round.civil_word)) finish(s, "mr_white");

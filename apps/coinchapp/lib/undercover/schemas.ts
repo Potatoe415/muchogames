@@ -56,6 +56,7 @@ export const settingsSchema = z
     customUndercover: count,
     customMrWhite: count,
     mystery: z.boolean(),
+    cards: z.enum(["words", "pictures"]),
     clueMode: z.enum(["verbal", "written"]),
     cluesPerVote: z.literal(CLUES_PER_VOTE),
     voteReveal: z.enum(["transparent", "anonymous"]),

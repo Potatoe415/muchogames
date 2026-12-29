@@ -45,6 +45,8 @@ export interface Settings {
   customUndercover: number;
   customMrWhite: number;
   mystery: boolean;
+  /** Words, or pictures from `pictures.ts` (no language, category or level). */
+  cards: "words" | "pictures";
   clueMode: "verbal" | "written";
   /** Times the table goes round, one clue each, before a vote. */
   cluesPerVote: (typeof CLUES_PER_VOTE)[number];
@@ -64,6 +66,7 @@ export const DEFAULT_SETTINGS: Settings = {
   customUndercover: 1,
   customMrWhite: 0,
   mystery: false,
+  cards: "words",
   clueMode: "verbal",
   cluesPerVote: 1,
   voteReveal: "transparent",

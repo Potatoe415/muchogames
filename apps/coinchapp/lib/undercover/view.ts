@@ -1,3 +1,4 @@
+import { guessOptions, isPicture } from "./pictures";
 import { isHostAway, members } from "./room";
 import { countAlive, tallyVotes } from "./rules";
 import type {
@@ -6,6 +7,7 @@ import type {
   Phase,
   Role,
   RoundEvent,
+  RoundPlayerRow,
   Settings,
   Snapshot,
   VoteRow,
@@ -47,6 +49,8 @@ export interface RoundView {
   id: string;
   number: number;
   phase: Phase;
+  /** The "words" of this round are picture ids. */
+  pictures: boolean;
   turn: number;
   endsAt: string | null;
   activePlayerId: string | null;
@@ -58,7 +62,7 @@ export interface RoundView {
   clues: { turn: number; playerId: string; text: string }[];
   event: RoundEvent | null;
   lastVote: VoteResultView | null;
-  guess: { playerId: string; text: string | null; needsReview: boolean } | null;
+  guess: { playerId: string; text: string | null; needsReview: boolean; options: string[] | null } | null;
   me: {
     /** All an alive player may ever learn about their own card. */
     card: { word: string | null; isMrWhite: boolean };
@@ -145,6 +149,7 @@ function roundView(s: Snapshot, myId: string): RoundView | null {
     id: round.id,
     number: round.round_number,
     phase: round.phase,
+    pictures: isPicture(round.civil_word),
     turn: round.turn_number,
     endsAt: round.phase_ends_at,
     activePlayerId: round.active_player_id,
@@ -155,7 +160,7 @@ function roundView(s: Snapshot, myId: string): RoundView | null {
     clues: s.clues.map((c) => ({ turn: c.turn_number, playerId: c.room_player_id, text: c.clue_text })),
     event: round.last_event,
     lastVote: lastVoteView(s),
-    guess: guessView(s),
+    guess: guessView(s, mine),
     me: mine
       ? {
           card: { word: mine.assigned_word, isMrWhite: mine.role === "mr_white" },
@@ -225,12 +230,17 @@ function lastVoteView(s: Snapshot): VoteResultView | null {
   };
 }
 
-function guessView(s: Snapshot): RoundView["guess"] {
+/** The pictures to pick from are for Mr. White alone. */
+function guessView(s: Snapshot, mine?: RoundPlayerRow): RoundView["guess"] {
   const round = s.round;
   if (!round?.mr_white_pending_player_id) return null;
   return {
     playerId: round.mr_white_pending_player_id,
     text: round.mr_white_guess_text,
     needsReview: round.mr_white_needs_host_review,
+    options:
+      mine && isPicture(round.civil_word) && mine.room_player_id === round.mr_white_pending_player_id
+        ? guessOptions(round, mine.id)
+        : null,
   };
 }
