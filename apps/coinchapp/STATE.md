@@ -3,7 +3,7 @@
 Replace on every update. Max 40 lines. History lives in git and `docs/decisions/`.
 
 Status: Six card games, plus the party game Undercover / Mr. White (`/undercover`, 0082): 3 to 8 phones, FR / EN / ES, rules engine in `lib/undercover/`. Every human seat shows the player's mascot (hub `?mascot=`, else random; 0081). Desktop Coinche keeps the trick and seats near the centre, bot avatars x3 on desktop. Bots play for points (dix de der). Card-back picker per game (0079). Big screens use the remote (0078).
-Focus: Owner plays Undercover with real phones. Then Owner play-test: mascots on seats (local, online, ad-hoc), desktop Coinche layout, bots keeping their master trump for the last trick.
+Focus: Owner plays Undercover with real phones (new setting: 1 or 2 clues each before a vote, `cluesPerVote`). Then Owner play-test: mascots on seats (local, online, ad-hoc), desktop Coinche layout, bots keeping their master trump for the last trick.
 Level: L2 (new game, new tables, Zod / lucide-react / qrcode.react added)
 
 Context:

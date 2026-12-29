@@ -73,6 +73,38 @@ describe("phases", () => {
     expect(s.round!.active_player_id).not.toBe(idOf(s, Number(active.slice(5))));
   });
 
+  it("goes round the table twice before each vote when players give two clues", () => {
+    const ctx = seededCtx(5);
+    const s = roundWith([C, C, C, C, U], ctx, { clueMode: "written", cluesPerVote: 2 });
+    const lap = () => {
+      const { turn_number: turn } = s.round!;
+      const spoken: string[] = [];
+      while (s.round!.phase === "clues" && s.round!.turn_number === turn) {
+        const speaker = s.players.find((p) => p.id === s.round!.active_player_id)!;
+        spoken.push(speaker.id);
+        submitClue(s, speaker.user_id, `clue ${turn}`, ctx);
+      }
+      return spoken;
+    };
+    forceNext(s, user(0), ctx);
+    const first = lap();
+    expect(s.round).toMatchObject({ phase: "clues", turn_number: 2 });
+    expect(lap()).toEqual(first);
+    expect(first).toHaveLength(5);
+    expect(s.round).toMatchObject({ phase: "debate", turn_number: 2 });
+
+    toVoting(s, ctx);
+    vote(s, ctx, [1, 2, 1, 1, 1]);
+    expect(s.round).toMatchObject({ phase: "clues", turn_number: 3 });
+    // The last speaker of a first lap leaves on their turn: the second lap still happens.
+    s.round!.turn_order = [0, 3, 4, 2].map((n) => idOf(s, n));
+    s.round!.active_player_id = idOf(s, 2);
+    kickPlayer(s, user(0), idOf(s, 2), ctx);
+    expect(s.round).toMatchObject({ phase: "clues", turn_number: 4 });
+    expect(lap()).toEqual([0, 3, 4].map((n) => idOf(s, n)));
+    expect(s.round).toMatchObject({ phase: "debate", turn_number: 4 });
+  });
+
   it("moves on when a timer has run out, not before", () => {
     const ctx = seededCtx(4);
     const s = roundWith([C, C, U], ctx, { clueSeconds: 15, debateSeconds: 60 });

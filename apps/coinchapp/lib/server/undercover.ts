@@ -42,7 +42,10 @@ async function load(code: string, userId: string): Promise<Snapshot> {
   });
   if (error) throw new Error(`undercover_load: ${error.message}`);
   if (!data) throw new GameError("room_not_found");
-  return data as Snapshot;
+  const s = data as Snapshot;
+  // Rooms opened before a setting existed get its default.
+  s.room.settings = { ...DEFAULT_SETTINGS, ...s.room.settings };
+  return s;
 }
 
 async function commit(s: Snapshot, words: WordUse | null): Promise<boolean> {

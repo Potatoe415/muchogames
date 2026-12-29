@@ -1,6 +1,7 @@
 import { z } from "zod";
 import {
   CATEGORIES,
+  CLUES_PER_VOTE,
   CLUE_SECONDS,
   DEBATE_SECONDS,
   DIFFICULTIES,
@@ -56,6 +57,7 @@ export const settingsSchema = z
     customMrWhite: count,
     mystery: z.boolean(),
     clueMode: z.enum(["verbal", "written"]),
+    cluesPerVote: z.literal(CLUES_PER_VOTE),
     voteReveal: z.enum(["transparent", "anonymous"]),
     categories: z
       .array(z.enum(CATEGORIES))

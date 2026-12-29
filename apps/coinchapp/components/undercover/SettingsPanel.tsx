@@ -6,6 +6,7 @@ import { useT } from "@/lib/client/undercover/prefs";
 import { isValidSplit, splitFor } from "@/lib/undercover/roles";
 import {
   CATEGORIES,
+  CLUES_PER_VOTE,
   CLUE_SECONDS,
   DEBATE_SECONDS,
   DIFFICULTIES,
@@ -84,6 +85,13 @@ export function SettingsPanel() {
           { value: "written", label: t("clueWritten") },
         ]}
         onChange={(clueMode) => change({ clueMode })}
+      />
+      <Choice
+        id="undercover-clues-per-vote"
+        label={t("cluesPerVote")}
+        value={current.cluesPerVote}
+        options={CLUES_PER_VOTE.map((value) => ({ value, label: String(value) }))}
+        onChange={(cluesPerVote) => change({ cluesPerVote })}
       />
       <Choice
         id="undercover-vote-reveal"
@@ -242,6 +250,7 @@ export function SettingsSummary() {
     [t("roles"), hidden ? `${t("presetCustom")} (?)` : `${t(PRESET_KEY[s.preset])}. ${t("splitSummary", { ...split })}`],
     [t("mystery"), t(s.mystery ? "on" : "off")],
     [t("clueMode"), t(s.clueMode === "verbal" ? "clueVerbal" : "clueWritten")],
+    [t("cluesPerVote"), String(s.cluesPerVote)],
     [t("voteReveal"), t(s.voteReveal === "transparent" ? "voteTransparent" : "voteAnonymous")],
     [t("categories"), s.customWords === "only" ? t("customPairs") : s.categories.map((c) => t(`cat_${c}`)).join(", ")],
     [t("difficulty"), t(`diff_${s.difficulty}`)],

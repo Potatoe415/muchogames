@@ -38,7 +38,7 @@ export const fr: Copy = {
   roleUndercoverDesc: "Il a un mot proche, par exemple « Thé ». Le jeu ne le prévient pas : c’est peut-être vous !",
   roleMrWhiteDesc: "Il n’a pas de mot, et il le sait. Il doit faire semblant.",
   rulesMoreTitle: "Bon à savoir",
-  rulesTie: "En cas d’égalité, on revote entre les ex æquo. Deux tours de suite sans élimination : l’un d’eux est tiré au sort.",
+  rulesTie: "En cas d’égalité, on revote entre les ex æquo. Deux votes de suite sans élimination : l’un d’eux est tiré au sort.",
   rulesPoints: "Points : 2 pour chaque civil si les civils gagnent, 6 pour chaque imposteur encore en jeu si les imposteurs gagnent, 8 pour Mr. White s’il devine le mot.",
   rulesNever: "Ne dites jamais votre mot à voix haute et ne montrez jamais votre écran.",
 
@@ -106,6 +106,8 @@ export const fr: Copy = {
   clueMode: "Indices",
   clueVerbal: "À l’oral",
   clueWritten: "Par écrit",
+  cluesPerVote: "Indices par joueur avant le vote",
+  clueOf: "Indice {n} sur {total}",
   voteReveal: "Votes",
   voteTransparent: "Visibles",
   voteAnonymous: "Anonymes",

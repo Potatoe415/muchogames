@@ -37,7 +37,7 @@ export const en = {
   roleUndercoverDesc: "Has a close word, for example “Tea”. The game doesn't tell them: it might be you!",
   roleMrWhiteDesc: "Has no word, and knows it. Has to pretend.",
   rulesMoreTitle: "Good to know",
-  rulesTie: "A tie goes to a runoff vote. Two turns in a row without anyone out: one of the tied players is drawn at random.",
+  rulesTie: "A tie goes to a runoff vote. Two votes in a row without anyone out: one of the tied players is drawn at random.",
   rulesPoints: "Points: 2 for each civilian if the civilians win, 6 for each impostor still in if the impostors win, 8 for Mr. White if they guess the word.",
   rulesNever: "Never say your word out loud, and never show your screen.",
 
@@ -105,6 +105,8 @@ export const en = {
   clueMode: "Clues",
   clueVerbal: "Spoken",
   clueWritten: "Written",
+  cluesPerVote: "Clues per player before the vote",
+  clueOf: "Clue {n} of {total}",
   voteReveal: "Votes",
   voteTransparent: "Shown",
   voteAnonymous: "Anonymous",

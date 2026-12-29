@@ -10,7 +10,8 @@ import { expectOf, useRoomContext } from "./context";
 export function CluesPhase({ round }: { round: RoundView }) {
   const t = useT();
   const { view, offset, nameOf, busy, run } = useRoomContext();
-  const written = view.room.settings.clueMode === "written";
+  const { clueMode, cluesPerVote } = view.room.settings;
+  const written = clueMode === "written";
   const speaker = round.seats.find((s) => s.id === round.activePlayerId);
   const myTurn = round.activePlayerId === view.me.playerId;
   const next = () => run("advance", { expect: expectOf(round) });
@@ -24,6 +25,11 @@ export function CluesPhase({ round }: { round: RoundView }) {
         <h2 className="uc-plate" role="status">
           {myTurn ? t("yourTurn") : t("turnOf", { name: nameOf(round.activePlayerId) })}
         </h2>
+        {cluesPerVote > 1 && (
+          <p className="rounded-full bg-[var(--raised)] px-4 py-1 text-sm" data-id="undercover-clue-count">
+            {t("clueOf", { n: ((round.turn - 1) % cluesPerVote) + 1, total: cluesPerVote })}
+          </p>
+        )}
         {speaker && <Avatar avatar={speaker.avatar} color={speaker.color} size="6rem" />}
         <Countdown key={round.endsAt} endsAt={round.endsAt} offset={offset} />
         {myTurn && !written && (

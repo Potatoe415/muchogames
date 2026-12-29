@@ -38,7 +38,7 @@ export const es: Copy = {
   roleUndercoverDesc: "Tiene una palabra parecida, por ejemplo «Té». El juego no se lo dice: ¡puedes ser tú!",
   roleMrWhiteDesc: "No tiene palabra, y lo sabe. Tiene que disimular.",
   rulesMoreTitle: "Conviene saber",
-  rulesTie: "Si hay empate, se vuelve a votar entre los empatados. Dos turnos seguidos sin eliminado: se sortea entre ellos.",
+  rulesTie: "Si hay empate, se vuelve a votar entre los empatados. Dos votaciones seguidas sin eliminado: se sortea entre ellos.",
   rulesPoints: "Puntos: 2 para cada civil si ganan los civiles, 6 para cada impostor que siga en juego si ganan los impostores, 8 para Mr. White si adivina la palabra.",
   rulesNever: "Nunca digas tu palabra en voz alta ni enseñes tu pantalla.",
 
@@ -106,6 +106,8 @@ export const es: Copy = {
   clueMode: "Pistas",
   clueVerbal: "En voz alta",
   clueWritten: "Por escrito",
+  cluesPerVote: "Pistas por jugador antes de votar",
+  clueOf: "Pista {n} de {total}",
   voteReveal: "Votos",
   voteTransparent: "Visibles",
   voteAnonymous: "Anónimos",

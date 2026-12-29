@@ -21,6 +21,7 @@ export type Difficulty = (typeof DIFFICULTIES)[number];
 export const PRESETS = ["classic", "mr_white", "undercover", "custom"] as const;
 export type Preset = (typeof PRESETS)[number];
 
+export const CLUES_PER_VOTE = [1, 2] as const;
 export const CLUE_SECONDS = [0, 15, 30, 45] as const;
 export const DEBATE_SECONDS = [0, 60, 120, 180] as const;
 export const GUESS_SECONDS = [0, 30, 45, 60] as const;
@@ -45,6 +46,8 @@ export interface Settings {
   customMrWhite: number;
   mystery: boolean;
   clueMode: "verbal" | "written";
+  /** Times the table goes round, one clue each, before a vote. */
+  cluesPerVote: (typeof CLUES_PER_VOTE)[number];
   voteReveal: "transparent" | "anonymous";
   categories: Category[];
   difficulty: "mixed" | Difficulty;
@@ -62,6 +65,7 @@ export const DEFAULT_SETTINGS: Settings = {
   customMrWhite: 0,
   mystery: false,
   clueMode: "verbal",
+  cluesPerVote: 1,
   voteReveal: "transparent",
   categories: ["general", "food", "places", "pop_culture", "daily_life", "nature"],
   difficulty: "mixed",

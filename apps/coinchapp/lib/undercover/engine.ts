@@ -20,7 +20,7 @@ import { activePlayers, playerOf, promoteSpectators, requireHost, resetInvalidPr
 
 /** Extra time before the first clue timer, while the vote result is on screen. */
 const RESULT_GRACE_SECONDS = 6;
-/** Turns without an elimination before a tie is settled at random. */
+/** Votes without an elimination before a tie is settled at random. */
 const MAX_BLANK_TURNS = 2;
 
 export function requireRound(s: Snapshot): RoundRow {
@@ -170,9 +170,18 @@ function nextSpeaker(s: Snapshot, ctx: Ctx): void {
   const alive = aliveIds(s);
   const from = round.turn_order.indexOf(round.active_player_id ?? "");
   const next = round.turn_order.slice(from + 1).find((id) => alive.has(id));
-  if (!next) return beginDebate(s, ctx);
+  if (!next) return endLap(s, ctx);
   round.active_player_id = next;
   round.phase_ends_at = deadline(ctx, s.room.settings.clueSeconds);
+}
+
+/** `turn_number` counts laps of the table and settings are locked during a round,
+ *  so with two clues per vote every odd turn is followed by another lap. */
+function endLap(s: Snapshot, ctx: Ctx): void {
+  const round = requireRound(s);
+  if (round.turn_number % s.room.settings.cluesPerVote === 0) return beginDebate(s, ctx);
+  round.turn_number += 1;
+  beginClues(s, ctx);
 }
 
 export function submitClue(s: Snapshot, userId: string, text: string, ctx: Ctx): void {
