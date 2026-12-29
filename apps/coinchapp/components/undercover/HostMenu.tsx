@@ -52,7 +52,7 @@ export function HostMenu({ round, onClose }: { round: RoundView; onClose: () => 
         <button type="button" className="uc-btn" onClick={() => setAsking("lobby")} data-id="undercover-host-lobby-button">
           {t("backToLobby")}
         </button>
-        <h3 className="mt-2 font-bold">{t("players")}</h3>
+        <h3 className="uc-title mt-2">{t("players")}</h3>
         <ul className="grid grid-cols-1 gap-2" data-id="undercover-host-menu-players">
           {others.map((player) => (
             <li key={player.id} className="flex items-center gap-3">

@@ -5,9 +5,18 @@ import { isSameWord } from "./words";
 
 const SQL = readFileSync(new URL("../../supabase/seed_undercover.sql", import.meta.url), "utf8");
 const ROW = /^\s*\('(\w+)', '(\w+)', '(\w+)', '([^']*)', '([^']*)'\)/gm;
-const pairs = [...SQL.matchAll(ROW)].flatMap(([, language, category, difficulty, gender, list]) =>
-  list.split(",").map((pair) => ({ language, category, difficulty, gender, words: pair.trim().split("/") })),
-);
+const SHARED = /^\s*\('(\w+)', '(\w+)', '([^']*)', '([^']*)', '([^']*)', '([^']*)', '([^']*)'\)/gm;
+const shared = [...SQL.matchAll(SHARED)];
+const pairs = [
+  ...[...SQL.matchAll(ROW)].flatMap(([, language, category, difficulty, gender, list]) =>
+    list.split(",").map((pair) => ({ language, category, difficulty, gender, words: pair.trim().split("/") })),
+  ),
+  ...shared.flatMap(([, category, difficulty, en, frGender, fr, esGender, es]) => [
+    { language: "en", category, difficulty, gender: "-", words: en.split("/") },
+    { language: "fr", category, difficulty, gender: frGender, words: fr.split("/") },
+    { language: "es", category, difficulty, gender: esGender, words: es.split("/") },
+  ]),
+];
 
 describe("built-in word bank", () => {
   it.each(LANGUAGES)("has 120+ distinct %s pairs, 5+ for every category and difficulty", (language) => {
@@ -21,6 +30,10 @@ describe("built-in word bank", () => {
         expect(cell.length, `${category} ${difficulty}`).toBeGreaterThanOrEqual(5);
       }
     }
+  });
+
+  it("shares 100+ pairs between the three languages", () => {
+    expect(shared.length).toBeGreaterThanOrEqual(100);
   });
 
   it("holds two clean, different words per pair, none accepted as the other", () => {

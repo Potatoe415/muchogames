@@ -10,6 +10,37 @@ import type { RoundView } from "@/lib/undercover/view";
 
 /** Small pieces shared by the lobby and the round. */
 
+export function Star({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden className={className}>
+      <path
+        d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.7-6-3.3-6 3.3 1.3-6.7-5-4.7 6.8-.8z"
+        fill="#ffcb2e"
+        stroke="#b86a00"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <path d="M12 5l1.8 4.4-3.9.6-4 .4 3.9-1z" fill="#fff3b0" />
+    </svg>
+  );
+}
+
+/** Next to the host's name; `label` says so to a screen reader. */
+export function Crown({ className, label }: { className?: string; label?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={className} role={label ? "img" : undefined} aria-label={label} aria-hidden={!label}>
+      <path
+        d="M3 8l4.6 3.6L12 5l4.4 6.6L21 8l-1.8 11H4.8z"
+        fill="#ffb21e"
+        stroke="#b86a00"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      <path d="M6 16h12" stroke="#fff3b0" strokeWidth="1.5" strokeLinecap="round" />
+    </svg>
+  );
+}
+
 export function Avatar({ avatar, color, size = "2.75rem" }: { avatar: string; color: string; size?: string }) {
   return (
     <span
@@ -36,7 +67,7 @@ export function RoleBadge({ role }: { role: Role }) {
   const { key, color, icon: Icon } = ROLE[role];
   return (
     <span
-      className="inline-flex items-center gap-1.5 text-sm font-bold"
+      className="inline-flex items-center gap-1.5 text-sm"
       style={{ color }}
       data-id={`undercover-role-badge-${role.replace("_", "-")}`}
     >
@@ -65,7 +96,7 @@ export function Countdown({ endsAt, offset }: { endsAt: string | null; offset: n
   return (
     <span
       role="timer"
-      className="uc-type text-3xl tabular-nums"
+      className="uc-display text-4xl tabular-nums"
       style={{ color: left <= 5 ? "var(--accent)" : undefined }}
       data-id="undercover-countdown"
     >
@@ -125,21 +156,21 @@ export function SecretCard({ card }: { card: Card }) {
   return (
     <button type="button" className="uc-secret" data-open={open} data-id="undercover-secret-card" {...handlers}>
       {!open && (
-        <span className="flex items-center gap-2 rounded-lg bg-[var(--bg)] px-4 py-3 text-lg font-bold">
+        <span className="flex items-center gap-2 uc-display rounded-2xl bg-white px-4 py-3 text-xl text-[var(--plum)]">
           <EyeOff className="flex-none" aria-hidden />
           {t("holdReveal")}
         </span>
       )}
       {open && card.isMrWhite && (
         <span className="grid gap-2" data-id="undercover-secret-mr-white">
-          <span className="uc-type text-2xl">{t("mrWhiteCard")}</span>
+          <span className="uc-display text-3xl">{t("mrWhiteCard")}</span>
           <span>{t("mrWhiteCardHint")}</span>
         </span>
       )}
       {open && !card.isMrWhite && (
         <span className="grid gap-1" data-id="undercover-secret-word">
           <span className="text-sm">{t("yourWord")}</span>
-          <span className="uc-type text-3xl [overflow-wrap:anywhere]">{card.word}</span>
+          <span className="uc-display text-4xl [overflow-wrap:anywhere]">{card.word}</span>
         </span>
       )}
     </button>
@@ -152,7 +183,7 @@ export function PeekButton({ card }: { card: Card }) {
   return (
     <button
       type="button"
-      className={`uc-btn w-full touch-none select-none ${open ? "uc-paper uc-type" : "uc-btn-quiet text-[var(--muted)]"}`}
+      className={"uc-btn w-full touch-none select-none"}
       data-id="undercover-peek-button"
       {...handlers}
     >

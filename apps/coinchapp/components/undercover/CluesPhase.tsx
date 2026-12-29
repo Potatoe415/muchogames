@@ -18,25 +18,23 @@ export function CluesPhase({ round }: { round: RoundView }) {
   return (
     <>
       <section
-        className={`grid justify-items-center gap-3 rounded-2xl p-5 text-center ${myTurn ? "bg-[var(--accent)] text-[var(--on-accent)]" : "bg-[var(--surface)]"}`}
+        className={`uc-panel grid grid-cols-1 justify-items-center gap-3 text-center ${myTurn ? "uc-panel-mine" : ""}`}
         data-id="undercover-speaker"
       >
-        {speaker && <Avatar avatar={speaker.avatar} color={speaker.color} size="5rem" />}
-        <h2 className="text-2xl font-extrabold" role="status">
+        <h2 className="uc-plate" role="status">
           {myTurn ? t("yourTurn") : t("turnOf", { name: nameOf(round.activePlayerId) })}
         </h2>
-        <span className={myTurn ? "[&_*]:!text-[var(--on-accent)]" : ""}>
-          <Countdown key={round.endsAt} endsAt={round.endsAt} offset={offset} />
-        </span>
+        {speaker && <Avatar avatar={speaker.avatar} color={speaker.color} size="6rem" />}
+        <Countdown key={round.endsAt} endsAt={round.endsAt} offset={offset} />
         {myTurn && !written && (
-          <button type="button" className="uc-btn w-full max-w-sm bg-[var(--bg)]" disabled={busy} onClick={next} data-id="undercover-done-button">
+          <button type="button" className="uc-btn uc-btn-primary w-full max-w-sm" disabled={busy} onClick={next} data-id="undercover-done-button">
             {t("saidIt")}
           </button>
         )}
       </section>
       {myTurn && written && <ClueForm key={`${round.id}-${round.turn}`} round={round} />}
       {view.me.isHost && !myTurn && (
-        <button type="button" className="uc-btn uc-btn-quiet" disabled={busy} onClick={next} data-id="undercover-skip-button">
+        <button type="button" className="uc-btn" disabled={busy} onClick={next} data-id="undercover-skip-button">
           {t(written ? "skipPlayer" : "saidIt")}
         </button>
       )}
@@ -58,7 +56,7 @@ function ClueForm({ round }: { round: RoundView }) {
   return (
     <form className="grid gap-3" onSubmit={submit} data-id="undercover-clue-form">
       <input
-        className="uc-field uc-type text-xl"
+        className="uc-field"
         value={text}
         onChange={(event) => setText(event.target.value)}
         placeholder={t("cluePlaceholder")}
@@ -79,8 +77,8 @@ function SpeakingOrder({ round }: { round: RoundView }) {
   const t = useT();
   const at = round.order.indexOf(round.activePlayerId ?? "");
   return (
-    <section className="grid gap-2" data-id="undercover-speaking-order">
-      <h3 className="font-bold">{t("speakingOrder")}</h3>
+    <section className="uc-panel grid grid-cols-1 gap-3" data-id="undercover-speaking-order">
+      <h3 className="uc-title">{t("speakingOrder")}</h3>
       <ol className="flex flex-wrap gap-2">
         {round.order.map((id, i) => {
           const seat = round.seats.find((s) => s.id === id);
@@ -88,7 +86,7 @@ function SpeakingOrder({ round }: { round: RoundView }) {
           return (
             <li
               key={id}
-              className={`flex items-center gap-2 rounded-full py-1 pl-1 pr-3 text-sm font-semibold ${i === at ? "bg-[var(--ink)] text-[var(--bg)]" : "bg-[var(--surface)]"}`}
+              className={`flex items-center gap-2 rounded-full py-1 pl-1 pr-3 text-sm ${i === at ? "bg-[#1b68c4] text-white" : "bg-[var(--raised)]"}`}
               style={{ opacity: i < at ? 0.5 : 1 }}
               aria-current={i === at ? "step" : undefined}
               data-id={`undercover-order-${id}`}

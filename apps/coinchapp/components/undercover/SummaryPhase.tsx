@@ -1,27 +1,23 @@
 "use client";
 
-import { Trophy } from "lucide-react";
 import { useT } from "@/lib/client/undercover/prefs";
 import { MIN_PLAYERS } from "@/lib/undercover/types";
 import type { RoundView, SeatView } from "@/lib/undercover/view";
-import { Avatar, RoleBadge } from "./bits";
+import { Avatar, Crown, RoleBadge, Star } from "./bits";
 import { useRoomContext } from "./context";
 
-const WINNER = {
-  civilians: { key: "winCivilians", color: "var(--good)" },
-  impostors: { key: "winImpostors", color: "var(--accent)" },
-  mr_white: { key: "winMrWhite", color: "var(--warn)" },
-} as const;
+const WINNER = { civilians: "winCivilians", impostors: "winImpostors", mr_white: "winMrWhite" } as const;
 
 export function SummaryPhase({ round }: { round: RoundView }) {
   const t = useT();
   const { summary } = round;
   if (!summary) return null;
-  const { key, color } = WINNER[summary.winner];
   return (
     <>
-      <h2 className="uc-stamp text-center text-4xl font-extrabold" style={{ color }} role="status" data-id="undercover-winner">
-        {t(key)}
+      <h2 className="uc-sky uc-stamp flex items-center justify-center gap-2 text-center text-4xl" role="status" data-id="undercover-winner">
+        <Star className="size-12 flex-none" />
+        {t(WINNER[summary.winner])}
+        <Star className="size-12 flex-none" />
       </h2>
       <dl className={`grid gap-3 ${summary.undercoverWord ? "sm:grid-cols-2" : ""}`} data-id="undercover-words">
         <Word label={t("civilWord")} word={summary.civilWord} id="undercover-civil-word" />
@@ -35,9 +31,9 @@ export function SummaryPhase({ round }: { round: RoundView }) {
 
 function Word({ label, word, id }: { label: string; word: string; id: string }) {
   return (
-    <div className="uc-paper rounded-xl p-4 text-center" data-id={id}>
+    <div className="uc-panel py-3 text-center" data-id={id}>
       <dt className="text-sm">{label}</dt>
-      <dd className="uc-type text-2xl [overflow-wrap:anywhere]">{word}</dd>
+      <dd className="uc-display text-3xl [overflow-wrap:anywhere]">{word}</dd>
     </div>
   );
 }
@@ -48,7 +44,7 @@ function NextStep() {
   const missing = MIN_PLAYERS - view.players.length;
   if (!view.me.isHost) {
     const host = view.players.find((p) => p.isHost);
-    return <p className="text-center" role="status">{t("waitingNext", { name: host?.name ?? "" })}</p>;
+    return <p className="uc-note" role="status">{t("waitingNext", { name: host?.name ?? "" })}</p>;
   }
   return (
     <div className="grid gap-3 sm:grid-cols-2">
@@ -75,13 +71,14 @@ function Results({ seats, winnerIds }: { seats: SeatView[]; winnerIds: string[] 
   const ranked = scoring ? [...seats].sort((a, b) => b.score - a.score) : seats;
   return (
     <ul className="uc-panel grid grid-cols-1 gap-4" data-id="undercover-results">
-      {ranked.map((seat) => (
+      {ranked.map((seat, rank) => (
         <li key={seat.id} className="flex items-center gap-3" data-id={`undercover-result-${seat.id}`}>
           <Avatar avatar={seat.avatar} color={seat.color} />
           <span className="min-w-0 flex-1">
-            <span className="flex items-center gap-1.5 font-bold">
+            <span className="uc-title flex items-center gap-1.5">
               <span className="truncate">{seat.name}</span>
-              {winnerIds.includes(seat.id) && <Trophy className="size-4 flex-none text-[var(--warn)]" aria-hidden />}
+              {winnerIds.includes(seat.id) && <Star className="size-6 flex-none" />}
+              {scoring && rank === 0 && seat.score > 0 && <Crown className="size-6 flex-none" />}
             </span>
             <span className="flex flex-wrap items-center gap-x-3">
               {seat.role && <RoleBadge role={seat.role} />}
@@ -92,8 +89,8 @@ function Results({ seats, winnerIds }: { seats: SeatView[]; winnerIds: string[] 
           </span>
           {scoring && (
             <span className="text-right tabular-nums">
-              <span className="block font-bold">{t("points", { n: seat.score })}</span>
-              {seat.points > 0 && <span className="block text-sm font-bold text-[var(--good)]">+{seat.points}</span>}
+              <span className="uc-title block">{t("points", { n: seat.score })}</span>
+              {seat.points > 0 && <span className="block text-sm text-[var(--good)]">+{seat.points}</span>}
             </span>
           )}
         </li>

@@ -15,11 +15,9 @@ export function RevealPhase({ round }: { round: RoundView }) {
   return (
     <>
       {me?.alive && (
-        <div className="grid justify-items-center gap-4 text-center">
-          <div>
-            <h2 className="text-2xl font-extrabold">{t("revealTitle")}</h2>
-            <p className="text-[var(--muted)]">{t("revealHint")}</p>
-          </div>
+        <div className="uc-panel grid grid-cols-1 justify-items-center gap-4 text-center">
+          <h2 className="uc-plate">{t("revealTitle")}</h2>
+          <p>{t("revealHint")}</p>
           {/* A redraw deals a new card: start it closed. */}
           <SecretCard key={round.id} card={me.card} />
           <button
@@ -34,8 +32,8 @@ export function RevealPhase({ round }: { round: RoundView }) {
           </button>
         </div>
       )}
-      <section className="grid gap-3" data-id="undercover-ready-progress">
-        <p className="text-center font-bold" role="status">
+      <section className="uc-panel grid grid-cols-1 gap-3" data-id="undercover-ready-progress">
+        <p className="uc-title text-center" role="status">
           {t("readyCount", { n: ready, total: alive.length })}
         </p>
         <ul className="flex flex-wrap justify-center gap-3">
@@ -50,7 +48,7 @@ export function RevealPhase({ round }: { round: RoundView }) {
       {view.me.isHost && (
         <button
           type="button"
-          className="uc-btn uc-btn-quiet"
+          className="uc-btn"
           disabled={busy}
           onClick={() => run("host-action", { type: "force-next", expect: expectOf(round) })}
           data-id="undercover-force-start-button"

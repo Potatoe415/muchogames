@@ -15,12 +15,12 @@ export function TopBar({ onBack, onLeave }: { onBack: () => void; onLeave?: () =
   const [panel, setPanel] = useState<"options" | "rules" | null>(null);
   const close = () => setPanel(null);
   return (
-    <header className="flex items-center justify-between gap-1" data-id="undercover-top-bar">
-      <button type="button" className="uc-icon -ml-2" onClick={onBack} aria-label={t("back")} data-id="game-back-button">
+    <header className="uc-pill -mx-1 flex items-center justify-between" data-id="undercover-top-bar">
+      <button type="button" className="uc-icon" onClick={onBack} aria-label={t("back")} data-id="game-back-button">
         <ArrowLeft aria-hidden />
       </button>
       <LanguageChoice id="undercover-language" compact />
-      <div className="-mr-2 flex">
+      <div className="flex">
         <button
           type="button"
           className="uc-icon"
@@ -69,14 +69,14 @@ function LanguageChoice({ id, compact }: { id: string; compact?: boolean }) {
   const t = useT();
   const { lang } = usePrefs();
   return (
-    <div className="flex" role="radiogroup" aria-label={t("language")} data-id={id}>
+    <div className={`flex ${compact ? "" : "gap-1.5"}`} role="radiogroup" aria-label={t("language")} data-id={id}>
       {LANGUAGES.map((code) => (
         <button
           key={code}
           type="button"
           role="radio"
           aria-checked={lang === code}
-          className={`uc-choice uppercase ${compact ? "px-2 text-sm shadow-none" : ""}`}
+          className={`uc-choice uppercase ${compact ? "min-h-9 border-0 px-2 text-base" : "px-3"}`}
           onClick={() => setPrefs({ lang: code })}
           data-id={`${id}-${code}`}
         >
@@ -93,13 +93,13 @@ function OptionsPanel({ onClose, onLeave }: { onClose: () => void; onLeave?: () 
   const row = "flex items-center justify-between gap-3";
   return (
     <Dialog id="game-options-panel" title={t("options")} onClose={onClose}>
-      <div className="grid gap-4">
+      <div className="grid grid-cols-1 gap-4">
         <div className={row}>
-          <span className="font-bold">{t("language")}</span>
+          <span className="uc-title">{t("language")}</span>
           <LanguageChoice id="game-options-language" />
         </div>
         <div className={row}>
-          <span className="font-bold">{t("theme")}</span>
+          <span className="uc-title">{t("theme")}</span>
           <button
             type="button"
             className="uc-btn"
@@ -110,7 +110,7 @@ function OptionsPanel({ onClose, onLeave }: { onClose: () => void; onLeave?: () 
           </button>
         </div>
         <div className={row}>
-          <span className="font-bold">{t("sound")}</span>
+          <span className="uc-title">{t("sound")}</span>
           <button
             type="button"
             className="uc-btn"
@@ -123,7 +123,7 @@ function OptionsPanel({ onClose, onLeave }: { onClose: () => void; onLeave?: () 
         {onLeave && (
           <button
             type="button"
-            className="uc-btn"
+            className="uc-btn uc-orange"
             onClick={() => {
               onClose();
               onLeave();
@@ -134,12 +134,12 @@ function OptionsPanel({ onClose, onLeave }: { onClose: () => void; onLeave?: () 
           </button>
         )}
         <details data-id="game-options-rules">
-          <summary className="cursor-pointer py-2 font-bold">{t("howToPlay")}</summary>
+          <summary className="cursor-pointer uc-title py-2">{t("howToPlay")}</summary>
           <FullRules />
         </details>
         <a
           href={hubFeedbackUrl("undercover")}
-          className="py-2 font-bold underline underline-offset-4"
+          className="py-2 underline underline-offset-4"
           data-id="undercover-report-link"
         >
           {t("report")}

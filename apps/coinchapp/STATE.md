@@ -36,5 +36,5 @@ Open_Questions:
 Blockers: none.
 
 Recent_Changes:
-- 2026-12-29 Undercover (0082): `undercover_*` tables and 414 word pairs applied to `multigames-db`. Played through the real API and in the browser (320 px to 1920 px, light and dark).
+- 2026-12-29 Undercover (0082): `undercover_*` tables and 753 word pairs applied to `multigames-db` (113 of them the same in FR / EN / ES). Look taken from the owner's pool-xmas app (`app/undercover/undercover.css`); a dark theme stays in Options. Played through the real API and in the browser (320 px to 1920 px, light and dark).
 - 2026-11-21 Desktop Coinche centred + bot avatars x3 (lg); bot search scores card points as a tiebreak, engine bot keeps the master trump (tests show the old search played it); mascots on every seat (0081). `npm test` 406/406, `tsc` clean, lint: only pre-existing findings, `next build --webpack` OK (turbopack build still hits the local env error). Local Coinche checked in the browser (desktop + phone).

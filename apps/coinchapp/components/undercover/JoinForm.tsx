@@ -43,10 +43,10 @@ export function JoinForm({ mode, inviteCode = "", name, onName }: JoinFormProps)
   return (
     <form className="grid gap-4" onSubmit={submit} data-id={`undercover-${mode}-form`}>
       {!creating && (
-        <label className="grid gap-1.5 font-bold">
+        <label className="uc-title grid gap-1.5">
           {t("roomCode")}
           <input
-            className="uc-field uc-type text-center text-3xl uppercase tracking-[0.3em]"
+            className="uc-field text-center text-3xl uppercase tracking-[0.3em]"
             value={code}
             onChange={(event) => setCode(event.target.value.toUpperCase().replace(/[^A-Z]/g, "").slice(0, 4))}
             autoComplete="off"
@@ -58,7 +58,7 @@ export function JoinForm({ mode, inviteCode = "", name, onName }: JoinFormProps)
           />
         </label>
       )}
-      <label className="grid gap-1.5 font-bold">
+      <label className="uc-title grid gap-1.5">
         {t("nickname")}
         <input
           className="uc-field"
@@ -73,7 +73,7 @@ export function JoinForm({ mode, inviteCode = "", name, onName }: JoinFormProps)
         />
       </label>
       {error && (
-        <p role="alert" className="font-bold text-[var(--accent)]" data-id="undercover-form-error">
+        <p role="alert" className="text-[var(--accent)]" data-id="undercover-form-error">
           {t(errorKey(error))}
         </p>
       )}

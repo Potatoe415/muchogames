@@ -5,7 +5,7 @@ import { usePrefs } from "@/lib/client/undercover/prefs";
 import { unlockSound } from "@/lib/client/undercover/sound";
 
 /** Theme scope of every Undercover page. */
-export function Shell({ fonts, children }: { fonts: string; children: React.ReactNode }) {
+export function Shell({ font, children }: { font: string; children: React.ReactNode }) {
   const { theme, lang } = usePrefs();
 
   useEffect(() => {
@@ -22,7 +22,7 @@ export function Shell({ fonts, children }: { fonts: string; children: React.Reac
   }, [lang]);
 
   return (
-    <div className={`uc ${fonts} flex-1`} data-theme={theme} data-id="undercover-app">
+    <div className={`uc ${font} flex-1`} data-theme={theme} data-id="undercover-app">
       {children}
     </div>
   );

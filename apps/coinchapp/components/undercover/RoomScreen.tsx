@@ -39,7 +39,7 @@ function Gone({ message }: { message: "removedFromRoom" | "err_room_not_found" }
   const router = useRouter();
   return (
     <main className="uc-page items-center justify-center text-center" data-id="undercover-room-gone">
-      <p className="text-xl font-bold">{t(message)}</p>
+      <p className="uc-sky text-3xl">{t(message)}</p>
       <button type="button" className="uc-btn uc-btn-primary" onClick={() => router.replace(HOME)} data-id="undercover-go-home-button">
         {t("goHome")}
       </button>
@@ -51,7 +51,7 @@ function Waiting({ error, onRetry }: { error: string | null; onRetry: () => void
   const t = useT();
   return (
     <main className="uc-page items-center justify-center text-center" data-id="undercover-room-loading">
-      <p className="text-lg" role="status">{t(error ? errorKey(error) : "loading")}</p>
+      <p className="uc-sky text-2xl" role="status">{t(error ? errorKey(error) : "loading")}</p>
       {error && (
         <button type="button" className="uc-btn" onClick={onRetry} data-id="undercover-retry-button">
           {t("retry")}

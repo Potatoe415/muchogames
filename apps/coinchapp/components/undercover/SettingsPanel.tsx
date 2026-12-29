@@ -65,7 +65,7 @@ export function SettingsPanel() {
 
   return (
     <section className="uc-panel grid grid-cols-1 gap-5" data-id="undercover-settings">
-      <h2 className="uc-title">{t("settings")}</h2>
+      <h2 className="uc-plate">{t("settings")}</h2>
       <Choice
         id="undercover-word-language"
         label={t("wordLanguage")}
@@ -107,7 +107,7 @@ export function SettingsPanel() {
         {t("customPairs")}
       </button>
       <details data-id="undercover-timer-settings">
-        <summary className="cursor-pointer py-1 font-bold">{t("timers")}</summary>
+        <summary className="cursor-pointer uc-title py-1">{t("timers")}</summary>
         <div className="grid gap-4 pt-3">
           <Choice id="undercover-clue-timer" label={t("clueTimer")} value={current.clueSeconds} options={onOff(CLUE_SECONDS)} onChange={(v) => change({ clueSeconds: v as Settings["clueSeconds"] })} />
           <Choice id="undercover-debate-timer" label={t("debateTimer")} value={current.debateSeconds} options={onOff(DEBATE_SECONDS)} onChange={(v) => change({ debateSeconds: v as Settings["debateSeconds"] })} />
@@ -117,7 +117,7 @@ export function SettingsPanel() {
       <Toggle id="undercover-not-first" label={t("notFirst")} hint={t("notFirstHint")} on={current.mrWhiteNotFirst} onChange={(mrWhiteNotFirst) => change({ mrWhiteNotFirst })} />
       <Toggle id="undercover-scoring" label={t("scoring")} on={current.scoring} onChange={(scoring) => change({ scoring })} />
       {view.players.some((p) => p.score > 0) && (
-        <button type="button" className="uc-btn uc-btn-quiet" onClick={() => setOpen("scores")} data-id="undercover-reset-scores-button">
+        <button type="button" className="uc-btn" onClick={() => setOpen("scores")} data-id="undercover-reset-scores-button">
           {t("resetScores")}
         </button>
       )}
@@ -193,7 +193,7 @@ function Stepper({ id, label, value, allowed, onChange }: StepperProps) {
         <button type="button" className="uc-btn w-11 px-0" disabled={!allowed(value - 1)} onClick={() => onChange(value - 1)} aria-label={t("less", { what: label })} data-id={`${id}-less`}>
           <Minus className="size-5" aria-hidden />
         </button>
-        <span className="w-6 text-center text-lg font-bold tabular-nums">{value}</span>
+        <span className="w-6 text-center uc-display text-2xl tabular-nums">{value}</span>
         <button type="button" className="uc-btn w-11 px-0" disabled={!allowed(value + 1)} onClick={() => onChange(value + 1)} aria-label={t("more", { what: label })} data-id={`${id}-more`}>
           <Plus className="size-5" aria-hidden />
         </button>
@@ -210,7 +210,7 @@ function Categories({ value, onChange }: { value: Category[]; onChange: (value: 
   };
   return (
     <div className="grid gap-2" role="group" aria-label={t("categories")} data-id="undercover-categories">
-      <span className="font-bold">{t("categories")}</span>
+      <span className="uc-title">{t("categories")}</span>
       <div className="flex flex-wrap gap-2">
         {CATEGORIES.map((category) => (
           <button
@@ -250,7 +250,7 @@ export function SettingsSummary() {
   ];
   return (
     <section className="uc-panel" data-id="undercover-settings-summary">
-      <h2 className="uc-title mb-3">{t("settings")}</h2>
+      <h2 className="uc-plate mb-3">{t("settings")}</h2>
       <dl className="grid gap-2">
         {rows.map(([label, text]) => (
           <div key={label} className="grid grid-cols-[2fr_3fr] gap-3">

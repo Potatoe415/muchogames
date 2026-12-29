@@ -36,16 +36,16 @@ export function EventOverlay({ round }: { round: RoundView }) {
   const seat = round.seats.find((s) => s.id === event.playerId);
   return (
     <div
-      className="fixed inset-0 z-30 grid place-items-center overflow-y-auto bg-[rgb(6_8_14/0.8)] p-6"
+      className="fixed inset-0 z-30 grid place-items-center overflow-y-auto bg-[rgb(67_35_90/0.8)] p-6"
       onClick={() => setSeen(event.id)}
       data-id="undercover-event-overlay"
     >
-      <div key={event.id} className="uc-stamp grid w-full max-w-md justify-items-center gap-4 rounded-2xl bg-[var(--surface)] p-6 text-center" role="alert">
-        {seat && <Avatar avatar={seat.avatar} color={seat.color} size="5rem" />}
-        <p className="text-2xl font-extrabold">{t(TITLES[event.kind], { name: nameOf(event.playerId) })}</p>
+      <div key={event.id} className="uc-stamp grid w-full max-w-md justify-items-center gap-4 uc-panel p-5 text-center" role="alert">
+        {seat && <Avatar avatar={seat.avatar} color={seat.color} size="6rem" />}
+        <p className="uc-display text-3xl">{t(TITLES[event.kind], { name: nameOf(event.playerId) })}</p>
         {seat?.role && <RoleBadge role={seat.role} />}
         {round.lastVote && <VoteBreakdown vote={round.lastVote} />}
-        <button type="button" className="uc-btn w-full" onClick={() => setSeen(event.id)} data-id="undercover-event-close-button">
+        <button type="button" className="uc-btn uc-green w-full" onClick={() => setSeen(event.id)} data-id="undercover-event-close-button">
           {t("continue")}
         </button>
       </div>

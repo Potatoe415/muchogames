@@ -17,7 +17,7 @@ export function Toast({ text }: { text: string }) {
   return (
     <p
       role="status"
-      className="uc-paper pointer-events-none fixed inset-x-6 top-16 z-40 mx-auto max-w-md rounded-xl px-4 py-3 text-center font-bold shadow-xl"
+      className="uc-pill pointer-events-none fixed inset-x-6 top-16 z-40 mx-auto max-w-md px-4 py-3 text-center"
       data-id="undercover-toast"
     >
       {text}

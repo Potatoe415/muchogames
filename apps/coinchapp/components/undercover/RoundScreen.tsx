@@ -66,16 +66,16 @@ function RoundHeader({ round }: { round: RoundView }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { total } = round.impostors;
   return (
-    <div className="flex items-center justify-between gap-3" data-id="undercover-round-header">
+    <div className="uc-pill mx-auto flex w-full max-w-2xl items-center justify-between gap-2 py-1 pl-4 pr-1.5" data-id="undercover-round-header">
       <div className="min-w-0">
-        <p className="uc-type text-xl" data-id="undercover-round-code">{code}</p>
-        <p className="whitespace-nowrap text-sm text-[var(--muted)]">
+        <p className="uc-display text-xl leading-tight tracking-wider" data-id="undercover-round-code">{code}</p>
+        <p className="whitespace-nowrap text-xs text-[var(--muted)] min-[350px]:text-sm">
           {t("round", { n: round.number })}, {t("turn", { n: round.turn }).toLowerCase()}
         </p>
       </div>
       <div className="flex items-center gap-2">
         {round.phase !== "summary" && (
-          <span className="whitespace-nowrap rounded-lg bg-[var(--raised)] px-3 py-2 text-sm font-bold" data-id="undercover-impostors-left">
+          <span className="whitespace-nowrap rounded-full bg-[var(--raised)] px-2.5 py-1.5 text-xs min-[350px]:text-sm" data-id="undercover-impostors-left">
             {total === 1 ? t("impostorLeft") : t("impostorsLeft", { n: total })}
           </span>
         )}
@@ -99,7 +99,7 @@ function Standing({ round }: { round: RoundView }) {
   if (mine) return null;
   const text = round.me ? t("eliminatedYou") : `${t("spectating")} ${t("lateJoin")}`;
   return (
-    <p className="text-center text-[var(--muted)]" role="status" data-id="undercover-standing">
+    <p className="uc-note mx-auto w-full max-w-2xl" role="status" data-id="undercover-standing">
       {text}
     </p>
   );

@@ -11,8 +11,8 @@ export function ClueLog({ round }: { round: RoundView }) {
   const turns = [...new Set(round.clues.map((c) => c.turn))].sort((a, b) => b - a);
   if (turns.length === 0) return null;
   return (
-    <section className="grid gap-3" data-id="undercover-clue-log">
-      <h3 className="font-bold">{t("clueLog")}</h3>
+    <section className="uc-panel grid grid-cols-1 gap-3" data-id="undercover-clue-log">
+      <h3 className="uc-title">{t("clueLog")}</h3>
       {turns.map((turn) => (
         <div key={turn} className="grid gap-1">
           <h4 className="text-sm text-[var(--muted)]">{t("turn", { n: turn })}</h4>
@@ -22,7 +22,7 @@ export function ClueLog({ round }: { round: RoundView }) {
               .map((clue) => (
                 <li key={clue.playerId} className="flex items-baseline justify-between gap-3">
                   <span className="truncate text-[var(--muted)]">{nameOf(clue.playerId)}</span>
-                  <span className="uc-type text-right text-lg [overflow-wrap:anywhere]">{clue.text}</span>
+                  <span className="uc-display text-right text-xl [overflow-wrap:anywhere]">{clue.text}</span>
                 </li>
               ))}
           </ul>

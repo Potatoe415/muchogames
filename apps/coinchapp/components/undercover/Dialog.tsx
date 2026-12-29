@@ -30,13 +30,13 @@ export function Dialog({ id, title, onClose, children }: DialogProps) {
       onClose={onClose}
       onClick={(event) => event.target === ref.current && onClose()}
     >
-      <div className="mb-3 flex items-start justify-between gap-3">
-        <h2 className="uc-title pt-2">{title}</h2>
-        <button type="button" className="uc-icon" onClick={onClose} aria-label={t("close")} data-id={`${id}-close-button`}>
-          <X aria-hidden />
+      <div className="uc-panel relative px-4 pb-5">
+        <h2 className="uc-plate mb-4">{title}</h2>
+        <button type="button" className="uc-gloss uc-orange uc-close" onClick={onClose} aria-label={t("close")} data-id={`${id}-close-button`}>
+          <X strokeWidth={3} aria-hidden />
         </button>
+        {children}
       </div>
-      {children}
     </dialog>
   );
 }
@@ -55,14 +55,14 @@ export function Confirm({ id, title, hint, confirm, cancel, onConfirm, onClose }
   const t = useT();
   return (
     <Dialog id={id} title={title} onClose={onClose}>
-      {hint && <p className="mb-5 text-[var(--muted)]">{hint}</p>}
+      {hint && <p className="mb-5 text-center">{hint}</p>}
       <div className="grid grid-cols-2 gap-3">
         <button type="button" className="uc-btn" onClick={onClose} data-id={`${id}-cancel`}>
           {cancel ?? t("cancel")}
         </button>
         <button
           type="button"
-          className="uc-btn bg-[var(--accent)] text-[var(--on-accent)]"
+          className="uc-btn uc-orange"
           onClick={() => {
             onClose();
             onConfirm();

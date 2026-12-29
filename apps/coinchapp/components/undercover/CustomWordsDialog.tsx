@@ -56,7 +56,7 @@ export function CustomWordsDialog({ mode, onMode, onClose }: Props) {
   return (
     <Dialog id="undercover-custom-words" title={t("customPairs")} onClose={onClose}>
       <div className="grid grid-cols-1 gap-4">
-        <p className="text-[var(--muted)]">{t("customPairsHint")}</p>
+        <p>{t("customPairsHint")}</p>
         <Choice
           id="undercover-custom-mode"
           label={t("customPairs")}
@@ -81,12 +81,12 @@ export function CustomWordsDialog({ mode, onMode, onClose }: Props) {
               data-id={field === "wordA" ? "undercover-custom-word-a" : "undercover-custom-word-b"}
             />
           ))}
-          <button type="submit" className="uc-btn sm:col-span-2" data-id="undercover-custom-word-save">
+          <button type="submit" className="uc-btn uc-green sm:col-span-2" data-id="undercover-custom-word-save">
             {t(form.id ? "save" : "add")}
           </button>
         </form>
         {error && (
-          <p role="alert" className="font-bold text-[var(--accent)]" data-id="undercover-custom-words-error">
+          <p role="alert" className="text-[var(--accent)]" data-id="undercover-custom-words-error">
             {t(errorKey(error))}
           </p>
         )}

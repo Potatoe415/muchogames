@@ -322,4 +322,4 @@ Change: `supabase/migrations/0002_undercover.sql` + `supabase/seed_undercover.sq
 Functions (service role only): `undercover_load` returns a whole room, `undercover_commit` saves it if `version` has not moved, `undercover_cleanup` deletes rooms idle for 24 h (hourly cron job).
 Access: RLS on, no policy, no grant to `anon` / `authenticated`. The browser goes through `/api/undercover/*`; the Realtime channel `room:<id>` only carries "something changed" and presence.
 Reason: Owner request (decision 0082).
-Impact: Additive. Browser key `undercover-prefs` (language, theme, sound, nickname).
+Impact: Additive. Browser key `undercover-prefs-2` (language, theme, sound, nickname).

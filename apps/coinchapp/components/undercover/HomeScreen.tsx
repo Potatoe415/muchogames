@@ -24,20 +24,20 @@ export function HomeScreen({ inviteCode }: { inviteCode?: string }) {
       <TopBar onBack={() => window.location.assign(HUB_URL)} />
       <div className="grid flex-1 grid-cols-1 content-start gap-6 lg:grid-cols-2 lg:gap-12 lg:pt-8">
         <div className="grid grid-cols-1 content-start gap-5">
-          <div>
-            <h1 className="text-5xl font-extrabold tracking-tight sm:text-6xl">{t("title")}</h1>
-            <p className="mt-2 text-lg text-[var(--muted)]">{t("tagline")}</p>
+          <div className="uc-sky text-center">
+            <h1 className="text-6xl sm:text-7xl">{t("title")}</h1>
+            <p className="mt-2 text-xl">{t("tagline")}</p>
           </div>
           {myRoom && (
             <button
               type="button"
-              className="uc-btn uc-paper justify-between text-left"
+              className="uc-btn uc-orange justify-between px-5 text-left"
               onClick={() => router.push(`/undercover/room/${myRoom}`)}
               data-id="undercover-resume-button"
             >
               <span>
                 <span className="block text-lg">{t("rejoin", { code: myRoom })}</span>
-                <span className="block text-sm font-normal">{t("rejoinHint")}</span>
+                <span className="block text-base">{t("rejoinHint")}</span>
               </span>
               <ArrowRight className="flex-none" aria-hidden />
             </button>
@@ -45,8 +45,11 @@ export function HomeScreen({ inviteCode }: { inviteCode?: string }) {
           <StartForms inviteCode={inviteCode} />
         </div>
         <section className="grid content-start gap-4" data-id="undercover-home-rules">
-          <RulesOverview />
-          <div className="flex flex-wrap gap-3">
+          <div className="uc-panel grid grid-cols-1 gap-4">
+            <h2 className="uc-plate">{t("howToPlay")}</h2>
+            <RulesOverview />
+          </div>
+          <div className="grid grid-cols-2 gap-3">
             <button type="button" className="uc-btn" onClick={() => setRulesOpen(true)} data-id="undercover-how-to-play-button">
               <CircleHelp className="size-5" aria-hidden />
               {t("howToPlay")}

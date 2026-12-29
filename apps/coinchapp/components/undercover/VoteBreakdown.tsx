@@ -12,7 +12,7 @@ export function VoteBreakdown({ vote }: { vote: VoteResultView }) {
     <ul className="grid w-full gap-2 text-left" data-id="undercover-vote-breakdown">
       {vote.totals.map(({ playerId, count }) => (
         <li key={playerId} className="flex flex-wrap items-baseline justify-between gap-x-3" data-id={`undercover-vote-total-${playerId}`}>
-          <span className="font-bold">{nameOf(playerId)}</span>
+          <span className="uc-title">{nameOf(playerId)}</span>
           <span>{count === 1 ? t("voteFor") : t("votesFor", { n: count })}</span>
           {vote.ballots && (
             <span className="w-full text-sm text-[var(--muted)]">

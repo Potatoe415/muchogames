@@ -20,7 +20,7 @@ export function Lobby({ onLeave }: { onLeave: () => void }) {
         <HostGone />
         <Roster />
         <StartBar />
-        <button type="button" className="uc-btn uc-btn-quiet" onClick={onLeave} data-id="undercover-leave-button">
+        <button type="button" className="uc-btn" onClick={onLeave} data-id="undercover-leave-button">
           {t("leaveRoom")}
         </button>
       </div>
@@ -47,10 +47,10 @@ function Invite() {
   }
 
   return (
-    <section className="grid grid-cols-1 gap-3" data-id="undercover-invite">
+    <section className="grid grid-cols-1 gap-4" data-id="undercover-invite">
       <button
         type="button"
-        className="uc-paper uc-type flex items-center justify-center gap-4 rounded-2xl py-4 text-6xl tracking-[0.15em]"
+        className="uc-panel uc-display flex items-center justify-center gap-4 py-3 text-6xl tracking-[0.12em]"
         onClick={() => copy("code")}
         aria-label={`${code}. ${t("copyCode")}`}
         data-id="undercover-room-code"
@@ -69,8 +69,9 @@ function Invite() {
         </button>
       </div>
       {qrOpen && (
-        <Dialog id="undercover-qr" title={t("qrHint", { code })} onClose={() => setQrOpen(false)}>
-          <div className="grid justify-items-center gap-3">
+        <Dialog id="undercover-qr" title={t("showQr")} onClose={() => setQrOpen(false)}>
+          <div className="grid grid-cols-1 justify-items-center gap-3">
+            <p className="text-center">{t("qrHint", { code })}</p>
             <div className="w-full max-w-xs rounded-xl bg-white p-4" data-id="undercover-qr-code">
               <QRCodeSVG value={link} size={512} level="M" bgColor="#ffffff" fgColor="#000000" className="h-auto w-full" />
             </div>
@@ -89,7 +90,7 @@ function StartBar() {
   const host = view.players.find((p) => p.isHost);
   if (!view.me.isHost) {
     return (
-      <p className="py-2 text-center text-lg" role="status" data-id="undercover-waiting-host">
+      <p className="uc-note text-lg" role="status" data-id="undercover-waiting-host">
         {missing > 0 ? t("needPlayers", { n: missing }) : t("waitingHost", { name: host?.name ?? "" })}
       </p>
     );

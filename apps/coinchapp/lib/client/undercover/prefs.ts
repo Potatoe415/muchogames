@@ -15,8 +15,8 @@ export interface Prefs {
   name: string;
 }
 
-const KEY = "undercover-prefs";
-const DEFAULTS: Prefs = { lang: "en", theme: "dark", muted: false, name: "" };
+const KEY = "undercover-prefs-2";
+const DEFAULTS: Prefs = { lang: "en", theme: "light", muted: false, name: "" };
 const COPY = { en, fr, es };
 const listeners = new Set<() => void>();
 let current: Prefs | null = null;
@@ -38,7 +38,7 @@ export function getPrefs(): Prefs {
   const fromHub = new URLSearchParams(window.location.search).get("lang");
   current = {
     lang: isLang(fromHub) ? fromHub : isLang(stored.lang) ? stored.lang : DEFAULTS.lang,
-    theme: stored.theme === "light" ? "light" : "dark",
+    theme: stored.theme === "dark" ? "dark" : "light",
     muted: stored.muted === true,
     name: typeof stored.name === "string" ? stored.name.slice(0, 16) : "",
   };

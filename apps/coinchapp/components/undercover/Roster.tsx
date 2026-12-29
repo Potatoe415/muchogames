@@ -1,10 +1,10 @@
 "use client";
 
-import { Crown, EllipsisVertical } from "lucide-react";
+import { EllipsisVertical } from "lucide-react";
 import { useState } from "react";
 import { useT } from "@/lib/client/undercover/prefs";
 import type { PlayerView } from "@/lib/undercover/view";
-import { Avatar } from "./bits";
+import { Avatar, Crown } from "./bits";
 import { useRoomContext } from "./context";
 import { Confirm, Dialog } from "./Dialog";
 
@@ -21,7 +21,7 @@ export function Roster() {
   const spectators = view.players.filter((p) => p.isSpectator);
   return (
     <section className="uc-panel grid grid-cols-1 gap-3" data-id="undercover-roster">
-      <h2 className="uc-title">
+      <h2 className="uc-plate">
         {t("players")} {seated.length}/8
       </h2>
       <ul className="grid grid-cols-1 gap-3">
@@ -31,7 +31,7 @@ export function Roster() {
       </ul>
       {spectators.length > 0 && (
         <>
-          <h3 className="font-bold text-[var(--muted)]">{t("spectators")}</h3>
+          <h3 className="uc-title">{t("spectators")}</h3>
           <ul className="grid grid-cols-1 gap-2" data-id="undercover-spectators">
             {spectators.map((player) => (
               <PlayerRow key={player.id} player={player} small />
@@ -53,18 +53,18 @@ function PlayerRow({ player, small }: { player: PlayerView; small?: boolean }) {
     <li className="flex items-center gap-3" data-id={`undercover-player-${player.id}`}>
       <Avatar avatar={player.avatar} color={player.color} size={small ? "2rem" : undefined} />
       <span className="min-w-0 flex-1">
-        <span className="flex items-center gap-1.5 font-bold">
+        <span className="uc-title flex items-center gap-1.5">
           <span className="truncate">{player.name}</span>
-          {isMe && <span className="flex-none font-normal text-[var(--muted)]">({t("you")})</span>}
-          {player.isHost && <Crown className="size-4 flex-none text-[var(--warn)]" aria-label={t("host")} />}
+          {player.isHost && <Crown className="size-6 flex-none" label={t("host")} />}
         </span>
         <span className="flex items-center gap-1.5 text-sm text-[var(--muted)]">
           <span className="size-2 rounded-full" style={{ background: online ? "var(--good)" : "var(--line)" }} aria-hidden />
           {t(online ? "online" : "away")}
+          {isMe && ` (${t("you")})`}
         </span>
       </span>
       {view.room.settings.scoring && !small && (
-        <span className="font-bold tabular-nums">{t("points", { n: player.score })}</span>
+        <span className="uc-title tabular-nums">{t("points", { n: player.score })}</span>
       )}
       {view.me.isHost && (isMe ? <span className="w-10" /> : <ManageButton player={player} />)}
     </li>
@@ -101,10 +101,10 @@ export function ManageButton({ player }: { player: { id: string; name: string } 
               }}
               data-id="undercover-make-host-button"
             >
-              <Crown className="size-5" aria-hidden />
+              <Crown className="size-6" />
               {t("makeHost")}
             </button>
-            <button type="button" className="uc-btn" onClick={() => setStep("kick")} data-id="undercover-kick-button">
+            <button type="button" className="uc-btn uc-orange" onClick={() => setStep("kick")} data-id="undercover-kick-button">
               {t("kick")}
             </button>
           </div>
@@ -142,7 +142,7 @@ export function HostGone() {
         onClick={() => run("host-action", { type: "claim" })}
         data-id="undercover-claim-host-button"
       >
-        <Crown className="size-5" aria-hidden />
+        <Crown className="size-6" />
         {t("claimHost")}
       </button>
     </div>

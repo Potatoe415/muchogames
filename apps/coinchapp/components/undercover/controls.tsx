@@ -13,7 +13,7 @@ interface ChoiceProps<T extends string | number> {
 export function Choice<T extends string | number>({ id, label, value, options, onChange }: ChoiceProps<T>) {
   return (
     <div className="grid gap-2" role="radiogroup" aria-label={label} data-id={id}>
-      <span className="font-bold">{label}</span>
+      <span className="uc-title">{label}</span>
       <div className="flex flex-wrap gap-2">
         {options.map((option) => (
           <button
@@ -54,11 +54,11 @@ export function Toggle({ id, label, hint, on, onChange }: ToggleProps) {
       data-id={id}
     >
       <span>
-        <span className="block font-bold">{label}</span>
+        <span className="uc-title block">{label}</span>
         {hint && <span className="block text-sm text-[var(--muted)]">{hint}</span>}
       </span>
       <span
-        className={`w-14 flex-none rounded-lg py-1.5 text-center text-sm font-bold ${on ? "bg-[var(--good)] text-[var(--bg)]" : "bg-[var(--raised)] text-[var(--muted)]"}`}
+        className={`uc-gloss w-16 flex-none rounded-2xl py-1.5 text-center ${on ? "uc-green" : "uc-grey"}`}
       >
         {t(on ? "on" : "off")}
       </span>

@@ -47,7 +47,7 @@ export function FullRules() {
     <div className="grid gap-5">
       <RulesOverview />
       <div className="grid gap-2">
-        <h3 className="font-bold">{t("rulesMoreTitle")}</h3>
+        <h3 className="uc-title">{t("rulesMoreTitle")}</h3>
         <p>{t("rulesGuess")}</p>
         <p>{t("rulesTie")}</p>
         <p>{t("rulesPoints")}</p>
