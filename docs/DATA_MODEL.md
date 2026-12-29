@@ -345,3 +345,9 @@ Impact: Browser only, no server data.
 Change: `HubGameEntry.category` removed; `tags` (types), `players` and `duration` now required on every entry and checked by `npm run check`. The hub reads its view and filters from the URL (`?view=all&type=&time=&players=&fav=1&q=`); no new storage key.
 Reason: Owner request: too many games for tabs; Home rows + filtered library (decision 0058).
 Impact: Browser only. `players` / `duration` of games that lacked them are estimates, to adjust in `public/hub-config.json`.
+
+## 2026-12-29 - Undercover (`undercover_*` tables)
+
+Change: eight `undercover_*` tables in `multigames-db`, created by `apps/coinchapp/supabase/migrations/0002_undercover.sql`, plus an hourly cron job that deletes rooms idle for 24 h. New hub entry `undercover`.
+Reason: Owner request: a new party game, playable at once (decision 0069).
+Impact: Additive, no existing table touched. Described in `apps/coinchapp/docs/DATA_MODEL.md`. One coin per room, `started` only on the profile (no won / lost).

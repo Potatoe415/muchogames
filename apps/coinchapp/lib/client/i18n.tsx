@@ -530,6 +530,8 @@ export function I18nProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     window.localStorage.setItem(STORAGE_KEY, locale);
+    // Undercover names itself and has a third language.
+    if (window.location.pathname.startsWith("/undercover")) return;
     document.documentElement.lang = locale;
     document.title = TRANSLATIONS[locale].appTitle;
     document

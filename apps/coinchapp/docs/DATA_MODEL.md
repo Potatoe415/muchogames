@@ -311,3 +311,15 @@ Impact: Existing Coinche rows have no `variant` and behave as before.
 Change: No SQL change. New `localStorage` keys `coinchapp-card-back:<game>` (one per `CoinchappGame`), value `classic` | `hogwarts` | `casino` | `stars` | `garden`; anything else reads as `classic`.
 Reason: Decision 0079.
 Impact: Never sent to the server or to other players.
+
+## 2026-12-29 - Undercover (`undercover_*`, 8 tables)
+
+Change: `supabase/migrations/0002_undercover.sql` + `supabase/seed_undercover.sql`. Separate from `games` / `game_players`.
+- `undercover_rooms`: code, host, status, word language, `settings` (jsonb, `Settings` in `lib/undercover/types.ts`), `version` (one more per saved change), `notice`.
+- `undercover_room_players`: a person in a room, score, spectator flag. Leaving sets `left_at`; the row stays for the round's recap.
+- `undercover_rounds`, `undercover_round_players` (role, word), `undercover_clues`, `undercover_votes`.
+- `undercover_word_pairs`: built-in (`room_id` null) and custom pairs. `undercover_room_used_pairs`: already played in that room.
+Functions (service role only): `undercover_load` returns a whole room, `undercover_commit` saves it if `version` has not moved, `undercover_cleanup` deletes rooms idle for 24 h (hourly cron job).
+Access: RLS on, no policy, no grant to `anon` / `authenticated`. The browser goes through `/api/undercover/*`; the Realtime channel `room:<id>` only carries "something changed" and presence.
+Reason: Owner request (decision 0082).
+Impact: Additive. Browser key `undercover-prefs` (language, theme, sound, nickname).

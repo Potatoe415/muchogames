@@ -7,7 +7,7 @@ import { SOLITAIRE_RULES } from "./solitaireRules";
 
 interface Props {
   onClose: () => void;
-  game?: CoinchappGame;
+  game?: Exclude<CoinchappGame, "undercover">;
 }
 
 const BOUILLA_RULES = {

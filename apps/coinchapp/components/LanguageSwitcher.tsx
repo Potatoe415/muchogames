@@ -19,6 +19,8 @@ export function LanguageSwitcher() {
     pathname === "/bataillecorse" ||
     pathname === "/solitaire";
 
+  // Undercover has its own bar, in three languages.
+  if (pathname.startsWith("/undercover")) return null;
   if (isInStartedGame || hasOwnLanguageSwitch) return null;
 
   return (

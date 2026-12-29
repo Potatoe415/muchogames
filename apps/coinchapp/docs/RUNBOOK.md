@@ -15,12 +15,15 @@ Prerequisites: Node 20+ and npm. A Supabase project. A Vercel account (for deplo
 2. Create a Supabase project, then in the SQL editor run the single setup script:
    - `supabase/migrations/0001_init.sql` (full reset + schema + 48h TTL cron;
      re-runnable to start from scratch)
+   - `supabase/migrations/0002_undercover.sql` then `supabase/seed_undercover.sql`
+     (Undercover: tables, hourly cleanup, word pairs; the seed can be run again)
 3. In Supabase dashboard: Authentication -> Providers -> enable **Anonymous sign-ins**.
 4. Copy `.env.example` to `.env.local` and fill in:
    - `NEXT_PUBLIC_SUPABASE_URL`
    - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
    - `SUPABASE_SERVICE_ROLE_KEY` (server-only authority key)
    - `GIPHY_API_KEY` (server-only; GIF search in the reaction picker)
+   - `CRON_SECRET` (server-only, optional; opens `/api/undercover/cron/cleanup`)
 
 ## Development
 

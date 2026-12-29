@@ -1,0 +1,212 @@
+/* Undercover: ink-navy evening, one paper card that must stay secret.
+   In Tailwind's `components` layer so utilities can still adjust a piece. */
+@layer theme, base, components, utilities;
+
+body:has(.uc) {
+  background: #10141f;
+}
+body:has(.uc[data-theme="light"]) {
+  background: #f1eee5;
+}
+
+.uc {
+  --bg: #10141f;
+  --surface: #1a2033;
+  --raised: #28314b;
+  --line: #3a4565;
+  --ink: #f4f0e6;
+  --muted: #aab3ca;
+  --accent: #ff5a3c;
+  --on-accent: #210a04;
+  --good: #57d9a3;
+  --warn: #ffc24b;
+  --paper: #f4ead5;
+  --paper-ink: #221d16;
+  /* globals.css colours every input with this one. */
+  --card-face: var(--ink);
+  color: var(--ink);
+  background: var(--bg);
+  font-family: var(--font-uc), system-ui, sans-serif;
+}
+.uc[data-theme="light"] {
+  --bg: #f1eee5;
+  --surface: #fffdf8;
+  --raised: #e6e1d3;
+  --line: #bfb8a5;
+  --ink: #1a2033;
+  --muted: #545d75;
+  --accent: #c93416;
+  --on-accent: #ffffff;
+  --good: #0f7048;
+  --warn: #855400;
+}
+
+/* Not layered: it has to beat the same rule in globals.css. */
+.uc input::placeholder {
+  color: var(--muted);
+}
+
+@layer components {
+  .uc-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100dvh;
+    margin-inline: auto;
+    width: 100%;
+    max-width: 68rem;
+    gap: 1.25rem;
+    padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+    padding-bottom: max(40px, calc(env(safe-area-inset-bottom, 0px) + 24px));
+    padding-left: max(24px, env(safe-area-inset-left, 0px));
+    padding-right: max(24px, env(safe-area-inset-right, 0px));
+  }
+
+  .uc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+    background: var(--raised);
+    transition: transform 120ms ease-out, opacity 120ms;
+  }
+  .uc-btn:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+  .uc-btn:disabled {
+    opacity: 0.45;
+  }
+  .uc-btn-primary {
+    min-height: 3.5rem;
+    font-size: 1.125rem;
+    color: var(--on-accent);
+    background: var(--accent);
+  }
+  .uc-btn-primary:disabled {
+    opacity: 1;
+    color: var(--muted);
+    background: var(--raised);
+  }
+  .uc-btn-quiet {
+    background: transparent;
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+
+  .uc-icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.6rem;
+    color: var(--ink);
+  }
+  .uc-icon:hover {
+    background: var(--raised);
+  }
+
+  .uc-panel {
+    border-radius: 1rem;
+    background: var(--surface);
+    padding: 1rem;
+  }
+
+  .uc-field {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.5rem 0.85rem;
+    border-radius: 0.6rem;
+    font-size: 1.0625rem;
+    background: var(--bg);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .uc-title {
+    font-weight: 800;
+    font-size: 1.125rem;
+    line-height: 1.25;
+  }
+
+  /* One of several choices, or an on/off chip. */
+  .uc-choice {
+    min-height: 2.5rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 0.6rem;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--muted);
+    box-shadow: inset 0 0 0 1px var(--line);
+  }
+  .uc-choice[aria-checked="true"],
+  .uc-choice[aria-pressed="true"] {
+    color: var(--bg);
+    background: var(--ink);
+    box-shadow: none;
+  }
+
+  .uc-paper {
+    color: var(--paper-ink);
+    background: var(--paper);
+  }
+  .uc-type {
+    font-family: var(--font-uc-type), "Courier New", monospace;
+    font-weight: 700;
+  }
+
+  .uc-dialog {
+    margin: auto;
+    width: min(30rem, calc(100vw - 48px));
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-radius: 1rem;
+    padding: 1.25rem;
+    color: var(--ink);
+    background: var(--surface);
+  }
+  .uc-dialog::backdrop {
+    background: rgb(6 8 14 / 0.72);
+  }
+}
+
+/* The secret card: a closed file until held. */
+.uc-secret {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 24rem);
+  aspect-ratio: 8 / 5;
+  max-height: 50dvh;
+  border-radius: 0.9rem;
+  padding: 1.25rem;
+  text-align: center;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  background: repeating-linear-gradient(-45deg, var(--raised) 0 0.9rem, var(--surface) 0.9rem 1.8rem);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+.uc-secret[data-open="true"] {
+  background: var(--paper);
+  color: var(--paper-ink);
+  box-shadow: 0 0.75rem 2rem rgb(0 0 0 / 0.35);
+}
+
+.uc-stamp {
+  animation: uc-stamp 260ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+@keyframes uc-stamp {
+  from {
+    transform: scale(1.2);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .uc-stamp {
+    animation: none;
+  }
+}

@@ -24,7 +24,7 @@ import type { CoinchappGame } from "@/lib/profileGames";
  *  specific game (opens `RulesModal`) - the single access point for rules,
  *  not a separate button elsewhere on the page. Omitted on the game-picker
  *  home screen (`/`), which isn't about one specific game. */
-export function HomeTopBar({ game }: { game?: CoinchappGame }) {
+export function HomeTopBar({ game }: { game?: Exclude<CoinchappGame, "undercover"> }) {
   const { locale, setLocale, t } = useI18n();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [rulesOpen, setRulesOpen] = useState(false);

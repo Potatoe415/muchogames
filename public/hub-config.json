@@ -506,5 +506,19 @@
     "thumbnail": "/games/connectfour/assets/thumbnail.svg",
     "players": [1, 2],
     "duration": 5
+  },
+  {
+    "id": "undercover",
+    "title": "Undercover",
+    "description": "Undercover et Mr. White en ligne : un mot secret chacun, un imposteur à table. Jeu de soirée gratuit de 3 à 8 joueurs, un téléphone chacun.",
+    "kind": "external",
+    "tags": ["soiree", "mots"],
+    "added": "2026-12-29",
+    "launch": "https://coinchapp.vercel.app/undercover",
+    "thumbnail": "/games/coinchapp/assets/thumbnail-undercover.svg",
+    "sameTab": true,
+    "players": [3, 8],
+    "duration": 15,
+    "source": "apps/coinchapp"
   }
 ]
