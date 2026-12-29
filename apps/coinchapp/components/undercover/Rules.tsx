@@ -11,6 +11,8 @@ const ROLES = [
 
 const STEPS = ["step1", "step2", "step3", "step4"] as const;
 
+const PICTURE_STEPS = ["pic1", "pic2", "pic3", "pic4", "pic5"] as const;
+
 const WINS = ["rulesWinCivil", "rulesWinImpostors", "rulesWinMrWhite"] as const;
 
 export function RulesOverview() {
@@ -54,11 +56,19 @@ export function FullRules() {
   return (
     <div className="grid gap-5">
       <RulesOverview />
+      <section className="grid gap-2" data-id="undercover-rules-pictures">
+        <h3 className="uc-title">{t("picTitle")}</h3>
+        <ol className="grid list-decimal gap-2 pl-6">
+          {PICTURE_STEPS.map((key) => (
+            <li key={key}>{t(key)}</li>
+          ))}
+        </ol>
+        <p>{t("picPoints")}</p>
+      </section>
       <section className="grid gap-2" data-id="undercover-rules-more">
         <h3 className="uc-title">{t("rulesMoreTitle")}</h3>
         <p>{t("rulesTie")}</p>
         <p>{t("rulesPoints")}</p>
-        <p>{t("rulesPictures")}</p>
         <p>{t("rulesNever")}</p>
       </section>
     </div>

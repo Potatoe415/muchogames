@@ -2,44 +2,40 @@
 
 import { useT } from "@/lib/client/undercover/prefs";
 import { MIN_PLAYERS } from "@/lib/undercover/types";
-import type { RoundView, SeatView } from "@/lib/undercover/view";
-import { Avatar, Crown, Picture, RoleBadge, Star } from "./bits";
+import type { RoundView } from "@/lib/undercover/view";
+import { Avatar, Crown, RoleBadge, Star } from "./bits";
 import { useRoomContext } from "./context";
+import { PlayedCards } from "./pictures";
 
 const WINNER = { civilians: "winCivilians", impostors: "winImpostors", mr_white: "winMrWhite" } as const;
 
 export function SummaryPhase({ round }: { round: RoundView }) {
   const t = useT();
-  const { summary, pictures } = round;
+  const { summary } = round;
   if (!summary) return null;
   return (
     <>
       <h2 className="uc-sky uc-stamp flex items-center justify-center gap-2 text-center text-4xl" role="status" data-id="undercover-winner">
         <Star className="size-12 flex-none" />
-        {t(WINNER[summary.winner])}
+        {t(round.pictures && summary.winner === "impostors" ? "winMrWhite" : WINNER[summary.winner])}
         <Star className="size-12 flex-none" />
       </h2>
-      <dl className={`grid gap-3 ${summary.undercoverWord ? (pictures ? "grid-cols-2" : "sm:grid-cols-2") : ""}`} data-id="undercover-words">
-        <Word label={t(pictures ? "civilPicture" : "civilWord")} word={summary.civilWord} pictures={pictures} id="undercover-civil-word" />
-        {summary.undercoverWord && <Word label={t(pictures ? "undercoverPicture" : "undercoverWord")} word={summary.undercoverWord} pictures={pictures} id="undercover-impostor-word" />}
+      <dl className={`grid gap-3 ${summary.undercoverWord ? "sm:grid-cols-2" : ""}`} data-id="undercover-words">
+        <Word label={t(round.pictures ? "theWord" : "civilWord")} word={summary.civilWord} id="undercover-civil-word" />
+        {summary.undercoverWord && <Word label={t("undercoverWord")} word={summary.undercoverWord} id="undercover-impostor-word" />}
       </dl>
       <NextStep />
-      <Results seats={round.seats} winnerIds={summary.winnerIds} />
+      <Results round={round} winnerIds={summary.winnerIds} />
+      {round.pictures && <PlayedCards round={round} />}
     </>
   );
 }
 
-function Word({ label, word, pictures, id }: { label: string; word: string; pictures: boolean; id: string }) {
+function Word({ label, word, id }: { label: string; word: string; id: string }) {
   return (
     <div className="uc-panel py-3 text-center" data-id={id}>
       <dt className="text-sm">{label}</dt>
-      {pictures ? (
-        <dd className="mt-2 grid justify-items-center">
-          <Picture id={word} alt={label} className="w-full max-w-64 rounded-2xl" />
-        </dd>
-      ) : (
-        <dd className="uc-display text-3xl [overflow-wrap:anywhere]">{word}</dd>
-      )}
+      <dd className="uc-display text-3xl [overflow-wrap:anywhere]">{word}</dd>
     </div>
   );
 }
@@ -70,7 +66,8 @@ function NextStep() {
   );
 }
 
-function Results({ seats, winnerIds }: { seats: SeatView[]; winnerIds: string[] }) {
+function Results({ round, winnerIds }: { round: RoundView; winnerIds: string[] }) {
+  const { seats, pictures } = round;
   const t = useT();
   const { view } = useRoomContext();
   const { scoring } = view.room.settings;
@@ -88,9 +85,11 @@ function Results({ seats, winnerIds }: { seats: SeatView[]; winnerIds: string[] 
             </span>
             <span className="flex flex-wrap items-center gap-x-3">
               {seat.role && <RoleBadge role={seat.role} />}
-              <span className="text-sm text-[var(--muted)]">
-                {seat.eliminatedTurn ? t("outAtTurn", { n: seat.eliminatedTurn }) : t("survived")}
-              </span>
+              {!pictures && (
+                <span className="text-sm text-[var(--muted)]">
+                  {seat.eliminatedTurn ? t("outAtTurn", { n: seat.eliminatedTurn }) : t("survived")}
+                </span>
+              )}
             </span>
           </span>
           {scoring && (

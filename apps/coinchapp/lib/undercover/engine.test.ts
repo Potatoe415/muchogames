@@ -199,8 +199,8 @@ describe("victory and scores", () => {
     const { s, ctx } = play([C, C, U, C, W]);
     vote(s, ctx, [4, 4, 4, 4, 0]);
     expect(s.round!.phase).toBe("mr_white_guess");
-    expect(() => submitGuess(s, user(0), "café", ctx)).toThrow("not_your_turn");
-    submitGuess(s, user(4), " CAFES ", ctx);
+    expect(() => submitGuess(s, user(0), "café")).toThrow("not_your_turn");
+    submitGuess(s, user(4), " CAFES ");
     expect(s.round).toMatchObject({ winner_team: "mr_white", winner_player_ids: [idOf(s, 4)] });
     expect(s.players.map((p) => p.score)).toEqual([0, 0, 0, 0, 8]);
   });
@@ -208,7 +208,7 @@ describe("victory and scores", () => {
   it("asks the host about any other guess, and each Mr. White gets his own", () => {
     const { s, ctx } = play([C, C, C, C, W, W]);
     vote(s, ctx, [4, 4, 4, 4, 0, 4]);
-    submitGuess(s, user(4), "expresso", ctx);
+    submitGuess(s, user(4), "expresso");
     expect(s.round!.mr_white_needs_host_review).toBe(true);
     expect(() => reviewGuess(s, user(1), true, ctx)).toThrow("host_only");
     reviewGuess(s, user(0), false, ctx);
@@ -216,7 +216,7 @@ describe("victory and scores", () => {
     toVoting(s, ctx);
     vote(s, ctx, [5, 5, 5, 5, null, 0]);
     expect(s.round!.mr_white_pending_player_id).toBe(idOf(s, 5));
-    submitGuess(s, user(5), "petit noir", ctx);
+    submitGuess(s, user(5), "petit noir");
     reviewGuess(s, user(0), true, ctx);
     expect(s.round!.winner_player_ids).toEqual([idOf(s, 5)]);
   });

@@ -88,6 +88,7 @@ Template: `docs/_templates/DECISION.md`.
 | 0080 | 2026-11-19 | Bot profiles per seat (normal, aggressive, conservative, defensive); bots coinche | Accepted |
 | 0081 | 2026-11-21 | Player mascots on every seat (settings.playerMascots online); bots play for points and keep the last-trick winner | Accepted |
 | 0082 | 2026-12-29 | Undercover: pure engine, whole-room snapshot saved with a version check, route handlers instead of Server Actions | Accepted |
+| 0083 | 2026-12-29 | Undercover: the picture variant is a round of its own (a player writes the word, two pictures each, one vote) | Accepted |
 
 ## When to log a decision
 Any of:

@@ -7,6 +7,7 @@ import type { RoundView, SeatView } from "@/lib/undercover/view";
 import { Avatar, Star } from "./bits";
 import { ClueLog } from "./ClueLog";
 import { expectOf, useRoomContext } from "./context";
+import { PublicWord } from "./pictures";
 
 /** The vote and, after a tie, the runoff between the tied players. */
 export function VotePhase({ round }: { round: RoundView }) {
@@ -24,6 +25,7 @@ export function VotePhase({ round }: { round: RoundView }) {
       <section className="uc-panel grid grid-cols-1 gap-3 text-center" data-id="undercover-ballot">
         <h2 className="uc-plate">{t(runoff ? "tiebreakTitle" : "voteTitle")}</h2>
         {runoff && <p>{t("tiebreakHint")}</p>}
+        {round.publicWord && <PublicWord word={round.publicWord} />}
         <p role="status" data-id="undercover-vote-count">
           {t("voteCount", { n: voted, total: alive.length })}
         </p>

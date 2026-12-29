@@ -3,9 +3,14 @@
 import { useT } from "@/lib/client/undercover/prefs";
 import type { RoundView } from "@/lib/undercover/view";
 import { useRoomContext } from "./context";
+import { PlayedCards } from "./pictures";
 
-/** Written clues, latest turn first. */
+/** Written clues, latest turn first, or the cards played. */
 export function ClueLog({ round }: { round: RoundView }) {
+  return round.pictures ? <PlayedCards round={round} /> : <WrittenClues round={round} />;
+}
+
+function WrittenClues({ round }: { round: RoundView }) {
   const t = useT();
   const { nameOf } = useRoomContext();
   const turns = [...new Set(round.clues.map((c) => c.turn))].sort((a, b) => b - a);

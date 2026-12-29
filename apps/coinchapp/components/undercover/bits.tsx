@@ -147,47 +147,27 @@ function useHold() {
   };
 }
 
-/** A card of the picture deck (lib/undercover/pictures.ts), 3:4. */
-export function Picture({ id, alt, className = "" }: { id: string; alt: string; className?: string }) {
-  return (
-    // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src={`/undercover/${id}.webp`}
-      alt={alt}
-      width={568}
-      height={760}
-      draggable={false}
-      className={`pointer-events-none select-none object-cover ${className}`}
-      data-id={`undercover-picture-${id}`}
-    />
-  );
-}
-
 type Card = NonNullable<RoundView["me"]>["card"];
 
 /** Nothing on screen tells a Civilian from an Undercover, not even here. */
-export function SecretCard({ card, pictures }: { card: Card; pictures: boolean }) {
+export function SecretCard({ card, hint }: { card: Card; hint: string }) {
   const t = useT();
   const { open, handlers } = useHold();
   return (
-    <button type="button" className="uc-secret" data-open={open} data-pictures={pictures} data-id="undercover-secret-card" {...handlers}>
+    <button type="button" className="uc-secret" data-open={open} data-id="undercover-secret-card" {...handlers}>
       {!open && (
         <span className="flex items-center gap-2 uc-display rounded-2xl bg-white px-4 py-3 text-xl text-[var(--plum)]">
           <EyeOff className="flex-none" aria-hidden />
-          {t(pictures ? "holdRevealPicture" : "holdReveal")}
+          {t("holdReveal")}
         </span>
       )}
       {open && card.isMrWhite && (
         <span className="grid gap-2" data-id="undercover-secret-mr-white">
           <span className="uc-display text-3xl">{t("mrWhiteCard")}</span>
-          <span>{t(pictures ? "mrWhiteCardHintPicture" : "mrWhiteCardHint")}</span>
+          <span>{hint}</span>
         </span>
       )}
-      {/* Loaded while still face down, so that holding shows it at once. */}
-      {pictures && card.word && (
-        <Picture id={card.word} alt={t("yourPicture")} className={open ? "absolute inset-0 size-full" : "hidden"} />
-      )}
-      {open && !pictures && !card.isMrWhite && (
+      {open && !card.isMrWhite && (
         <span className="grid gap-1" data-id="undercover-secret-word">
           <span className="text-sm">{t("yourWord")}</span>
           <span className="uc-display text-4xl [overflow-wrap:anywhere]">{card.word}</span>
@@ -197,7 +177,7 @@ export function SecretCard({ card, pictures }: { card: Card; pictures: boolean }
   );
 }
 
-export function PeekButton({ card, pictures }: { card: Card; pictures: boolean }) {
+export function PeekButton({ card }: { card: Card }) {
   const t = useT();
   const { open, handlers } = useHold();
   return (
@@ -208,13 +188,7 @@ export function PeekButton({ card, pictures }: { card: Card; pictures: boolean }
       {...handlers}
     >
       {!open && <EyeOff className="size-4" aria-hidden />}
-      {!open && t(pictures ? "peekPicture" : "peek")}
-      {open && (pictures && card.word ? t("yourPicture") : (card.word ?? t("mrWhiteCard")))}
-      {open && pictures && card.word && (
-        <span className="pointer-events-none fixed inset-0 z-50 grid place-items-center bg-[#2a1440b3] p-4">
-          <Picture id={card.word} alt="" className="max-h-[80dvh] w-[min(100%,22rem,60dvh)] rounded-3xl border-[5px] border-white" />
-        </span>
-      )}
+      {open ? (card.word ?? t("mrWhiteCard")) : t("peek")}
     </button>
   );
 }

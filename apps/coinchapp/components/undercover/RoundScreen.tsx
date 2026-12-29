@@ -8,12 +8,14 @@ import { PeekButton } from "./bits";
 import { useRoomContext } from "./context";
 import { CluesPhase } from "./CluesPhase";
 import { DebatePhase } from "./DebatePhase";
+import { ExplainPhase } from "./ExplainPhase";
 import { GuessPhase } from "./GuessPhase";
 import { HostMenu } from "./HostMenu";
 import { RevealPhase } from "./RevealPhase";
 import { HostGone } from "./Roster";
 import { SummaryPhase } from "./SummaryPhase";
 import { VotePhase } from "./VotePhase";
+import { WritingPhase } from "./WritingPhase";
 
 export function RoundScreen({ round }: { round: RoundView }) {
   const over = round.phase === "summary";
@@ -23,7 +25,7 @@ export function RoundScreen({ round }: { round: RoundView }) {
     window.scrollTo(0, 0);
   }, [round.id, round.phase]);
 
-  const mayPeek = round.me?.alive && round.phase !== "reveal" && !over;
+  const mayPeek = round.me?.alive && !["writing", "reveal"].includes(round.phase) && !over && !round.publicWord;
   return (
     <>
       <RoundHeader round={round} />
@@ -34,7 +36,7 @@ export function RoundScreen({ round }: { round: RoundView }) {
       </div>
       {mayPeek && round.me && (
         <div className="mx-auto w-full max-w-md">
-          <PeekButton card={round.me.card} pictures={round.pictures} />
+          <PeekButton card={round.me.card} />
         </div>
       )}
     </>
@@ -43,10 +45,14 @@ export function RoundScreen({ round }: { round: RoundView }) {
 
 function PhaseView({ round }: { round: RoundView }) {
   switch (round.phase) {
+    case "writing":
+      return <WritingPhase round={round} />;
     case "reveal":
       return <RevealPhase round={round} />;
     case "clues":
       return <CluesPhase round={round} />;
+    case "explain":
+      return <ExplainPhase round={round} />;
     case "debate":
       return <DebatePhase round={round} />;
     case "voting":

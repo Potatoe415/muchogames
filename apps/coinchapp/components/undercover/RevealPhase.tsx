@@ -5,6 +5,7 @@ import { useT } from "@/lib/client/undercover/prefs";
 import type { RoundView } from "@/lib/undercover/view";
 import { Avatar, SecretCard } from "./bits";
 import { expectOf, useRoomContext } from "./context";
+import { Hand } from "./pictures";
 
 export function RevealPhase({ round }: { round: RoundView }) {
   const t = useT();
@@ -19,7 +20,7 @@ export function RevealPhase({ round }: { round: RoundView }) {
           <h2 className="uc-plate">{t("revealTitle")}</h2>
           <p>{t("revealHint")}</p>
           {/* A redraw deals a new card: start it closed. */}
-          <SecretCard key={round.id} card={me.card} pictures={round.pictures} />
+          <SecretCard key={round.id} card={me.card} hint={t(round.pictures ? "mrWhiteHintPictures" : "mrWhiteCardHint")} />
           <button
             type="button"
             className="uc-btn uc-btn-primary w-full max-w-sm"
@@ -32,6 +33,7 @@ export function RevealPhase({ round }: { round: RoundView }) {
           </button>
         </div>
       )}
+      {round.pictures && me?.alive && <Hand cards={me.hand} />}
       <section className="uc-panel grid grid-cols-1 gap-3" data-id="undercover-ready-progress">
         <p className="uc-title text-center" role="status">
           {t("readyCount", { n: ready, total: alive.length })}

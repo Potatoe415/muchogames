@@ -319,7 +319,7 @@ Change: `supabase/migrations/0002_undercover.sql` + `supabase/seed_undercover.sq
 - `undercover_room_players`: a person in a room, score, spectator flag. Leaving sets `left_at`; the row stays for the round's recap.
 - `undercover_rounds`, `undercover_round_players` (role, word), `undercover_clues`, `undercover_votes`.
 - `undercover_word_pairs`: built-in (`room_id` null) and custom pairs. `undercover_room_used_pairs`: already played in that room.
-- Picture rounds (`settings.cards = "pictures"`): same table, category `pictures`, `word_a` / `word_b` hold picture ids (`img-000` = `public/undercover/img-000.webp`), and so do the words of the round. Seed: `supabase/seed_undercover_pictures.sql`, same list as `lib/undercover/pictures.ts` (a test compares them). `language` and `difficulty` mean nothing there.
+- Picture rounds (`settings.cards = "pictures"`, `supabase/migrations/0003_undercover_pictures.sql`): phases `writing` and `explain`; `undercover_round_players.hand` holds the ids dealt (`img-000` = `public/undercover/img-000.webp`), null in a word round; `undercover_clues.clue_text` is the id of a card played. `civil_word`, `role` and `assigned_word` are set once the word is written. The 54 built-in pairs of category `pictures` come from a first version and are no longer read.
 Functions (service role only): `undercover_load` returns a whole room, `undercover_commit` saves it if `version` has not moved, `undercover_cleanup` deletes rooms idle for 24 h (hourly cron job).
 Access: RLS on, no policy, no grant to `anon` / `authenticated`. The browser goes through `/api/undercover/*`; the Realtime channel `room:<id>` only carries "something changed" and presence.
 Reason: Owner request (decision 0082).

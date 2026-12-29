@@ -343,13 +343,6 @@ body:has(.uc[data-theme="dark"]) {
     0 5px 0 #97305f,
     0 8px 10px rgb(67 35 90 / 0.3);
 }
-.uc-secret[data-pictures="true"] {
-  /* Same shape for everyone: a flat card would give Mr. White away. */
-  width: min(100%, 19rem, 42dvh);
-  max-height: none;
-  aspect-ratio: 3 / 4;
-  overflow: hidden;
-}
 .uc-secret[data-open="true"] {
   color: #43235a;
   background: #ffffff;

@@ -1,4 +1,4 @@
-import { guessOptions, isPicture } from "./pictures";
+import { handLeft, isPictureRound } from "./pictures";
 import { isHostAway, members } from "./room";
 import { countAlive, tallyVotes } from "./rules";
 import type {
@@ -7,7 +7,6 @@ import type {
   Phase,
   Role,
   RoundEvent,
-  RoundPlayerRow,
   Settings,
   Snapshot,
   VoteRow,
@@ -49,8 +48,10 @@ export interface RoundView {
   id: string;
   number: number;
   phase: Phase;
-  /** The "words" of this round are picture ids. */
+  /** Picture round: the clues are ids of cards played. */
   pictures: boolean;
+  /** The word of a picture round, once it is told to the whole table. */
+  publicWord: string | null;
   turn: number;
   endsAt: string | null;
   activePlayerId: string | null;
@@ -62,10 +63,12 @@ export interface RoundView {
   clues: { turn: number; playerId: string; text: string }[];
   event: RoundEvent | null;
   lastVote: VoteResultView | null;
-  guess: { playerId: string; text: string | null; needsReview: boolean; options: string[] | null } | null;
+  guess: { playerId: string; text: string | null; needsReview: boolean } | null;
   me: {
     /** All an alive player may ever learn about their own card. */
     card: { word: string | null; isMrWhite: boolean };
+    /** Picture round: the cards not played yet. */
+    hand: string[];
     alive: boolean;
     ready: boolean;
     votedFor: string | null;
@@ -138,6 +141,8 @@ function votesOf(s: Snapshot, turn: number, tiebreak: boolean): VoteRow[] {
   return s.votes.filter((v) => v.turn_number === turn && v.is_tiebreak === tiebreak);
 }
 
+const WORD_IS_OUT: Phase[] = ["explain", "voting", "tiebreak", "summary"];
+
 function roundView(s: Snapshot, myId: string): RoundView | null {
   const round = s.round;
   if (!round) return null;
@@ -149,7 +154,8 @@ function roundView(s: Snapshot, myId: string): RoundView | null {
     id: round.id,
     number: round.round_number,
     phase: round.phase,
-    pictures: isPicture(round.civil_word),
+    pictures: isPictureRound(s),
+    publicWord: isPictureRound(s) && WORD_IS_OUT.includes(round.phase) ? round.civil_word : null,
     turn: round.turn_number,
     endsAt: round.phase_ends_at,
     activePlayerId: round.active_player_id,
@@ -160,10 +166,11 @@ function roundView(s: Snapshot, myId: string): RoundView | null {
     clues: s.clues.map((c) => ({ turn: c.turn_number, playerId: c.room_player_id, text: c.clue_text })),
     event: round.last_event,
     lastVote: lastVoteView(s),
-    guess: guessView(s, mine),
+    guess: guessView(s),
     me: mine
       ? {
           card: { word: mine.assigned_word, isMrWhite: mine.role === "mr_white" },
+          hand: handLeft(s, mine),
           alive: mine.is_alive,
           ready: mine.is_ready,
           votedFor: open.find((v) => v.voter_player_id === myId)?.target_player_id ?? null,
@@ -182,6 +189,8 @@ function roundView(s: Snapshot, myId: string): RoundView | null {
 }
 
 function impostorsLeft(s: Snapshot): RoundView["impostors"] {
+  // Always one, even while the word is being written and nobody has a role yet.
+  if (isPictureRound(s)) return { total: 1, undercover: 0, mrWhite: 1 };
   const { undercover, mr_white: mrWhite } = countAlive(s.round_players);
   const hidden = s.room.settings.mystery && s.round?.phase !== "summary";
   return {
@@ -230,17 +239,12 @@ function lastVoteView(s: Snapshot): VoteResultView | null {
   };
 }
 
-/** The pictures to pick from are for Mr. White alone. */
-function guessView(s: Snapshot, mine?: RoundPlayerRow): RoundView["guess"] {
+function guessView(s: Snapshot): RoundView["guess"] {
   const round = s.round;
   if (!round?.mr_white_pending_player_id) return null;
   return {
     playerId: round.mr_white_pending_player_id,
     text: round.mr_white_guess_text,
     needsReview: round.mr_white_needs_host_review,
-    options:
-      mine && isPicture(round.civil_word) && mine.room_player_id === round.mr_white_pending_player_id
-        ? guessOptions(round, mine.id)
-        : null,
   };
 }

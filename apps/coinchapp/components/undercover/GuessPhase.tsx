@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useT } from "@/lib/client/undercover/prefs";
 import type { RoundView } from "@/lib/undercover/view";
-import { Avatar, Countdown, Picture } from "./bits";
+import { Avatar, Countdown } from "./bits";
 import { ClueLog } from "./ClueLog";
 import { expectOf, useRoomContext } from "./context";
 
@@ -25,7 +25,7 @@ export function GuessPhase({ round }: { round: RoundView }) {
           {seat && <Avatar avatar={seat.avatar} color={seat.color} size="6rem" />}
           <Countdown key={round.endsAt} endsAt={round.endsAt} offset={offset} />
         </div>
-        {mine && !guess.needsReview && (guess.options ? <PictureGuess round={round} options={guess.options} /> : <GuessForm round={round} />)}
+        {mine && !guess.needsReview && <GuessForm round={round} />}
         {guess.needsReview && <Review round={round} name={name} text={guess.text ?? ""} />}
       </section>
       <ClueLog round={round} />
@@ -60,42 +60,6 @@ function GuessForm({ round }: { round: RoundView }) {
         {t("sendGuess")}
       </button>
     </form>
-  );
-}
-
-function PictureGuess({ round, options }: { round: RoundView; options: string[] }) {
-  const t = useT();
-  const { busy, run } = useRoomContext();
-  const [picked, setPicked] = useState<string | null>(null);
-  return (
-    <div className="grid gap-4" data-id="undercover-picture-guess">
-      <p className="uc-title text-center">{t("guessHintYouPicture")}</p>
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3" role="radiogroup" aria-label={t("guessHintYouPicture")}>
-        {options.map((id, i) => (
-          <button
-            key={id}
-            type="button"
-            role="radio"
-            aria-checked={picked === id}
-            className={`overflow-hidden rounded-2xl border-[5px] ${picked === id ? "border-[#ee8a1d]" : "border-white"}`}
-            style={{ opacity: picked && picked !== id ? 0.6 : 1 }}
-            onClick={() => setPicked(id)}
-            data-id={`undercover-guess-option-${i + 1}`}
-          >
-            <Picture id={id} alt={t("pictureN", { n: i + 1 })} className="w-full" />
-          </button>
-        ))}
-      </div>
-      <button
-        type="button"
-        className="uc-btn uc-btn-primary sticky bottom-10 z-10"
-        disabled={busy || !picked}
-        onClick={() => run("mr-white-guess", { expect: expectOf(round), text: picked })}
-        data-id="undercover-send-guess-button"
-      >
-        {t("sendGuess")}
-      </button>
-    </div>
   );
 }
 

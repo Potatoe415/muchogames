@@ -6,12 +6,16 @@ import type { RoundView } from "@/lib/undercover/view";
 import { Avatar, Countdown } from "./bits";
 import { ClueLog } from "./ClueLog";
 import { expectOf, useRoomContext } from "./context";
+import { Hand } from "./pictures";
+import { CARDS_TO_PLAY } from "@/lib/undercover/types";
 
 export function CluesPhase({ round }: { round: RoundView }) {
   const t = useT();
   const { view, offset, nameOf, busy, run } = useRoomContext();
-  const { clueMode, cluesPerVote } = view.room.settings;
-  const written = clueMode === "written";
+  const { pictures, me } = round;
+  const { clueMode } = view.room.settings;
+  const written = !pictures && clueMode === "written";
+  const laps = pictures ? CARDS_TO_PLAY : view.room.settings.cluesPerVote;
   const speaker = round.seats.find((s) => s.id === round.activePlayerId);
   const myTurn = round.activePlayerId === view.me.playerId;
   const next = () => run("advance", { expect: expectOf(round) });
@@ -23,16 +27,18 @@ export function CluesPhase({ round }: { round: RoundView }) {
         data-id="undercover-speaker"
       >
         <h2 className="uc-plate" role="status">
-          {myTurn ? t("yourTurn") : t("turnOf", { name: nameOf(round.activePlayerId) })}
+          {myTurn
+            ? t(pictures ? "yourTurnCard" : "yourTurn")
+            : t(pictures ? "turnOfCard" : "turnOf", { name: nameOf(round.activePlayerId) })}
         </h2>
-        {cluesPerVote > 1 && (
+        {laps > 1 && (
           <p className="rounded-full bg-[var(--raised)] px-4 py-1 text-sm" data-id="undercover-clue-count">
-            {t("clueOf", { n: ((round.turn - 1) % cluesPerVote) + 1, total: cluesPerVote })}
+            {t(pictures ? "cardOfTotal" : "clueOf", { n: ((round.turn - 1) % laps) + 1, total: laps })}
           </p>
         )}
         {speaker && <Avatar avatar={speaker.avatar} color={speaker.color} size="6rem" />}
         <Countdown key={round.endsAt} endsAt={round.endsAt} offset={offset} />
-        {myTurn && !written && (
+        {myTurn && !written && !pictures && (
           <button type="button" className="uc-btn uc-btn-primary w-full max-w-sm" disabled={busy} onClick={next} data-id="undercover-done-button">
             {t("saidIt")}
           </button>
@@ -41,10 +47,15 @@ export function CluesPhase({ round }: { round: RoundView }) {
       {myTurn && written && <ClueForm key={`${round.id}-${round.turn}`} round={round} />}
       {view.me.isHost && !myTurn && (
         <button type="button" className="uc-btn" disabled={busy} onClick={next} data-id="undercover-skip-button">
-          {t(written ? "skipPlayer" : "saidIt")}
+          {t(written || pictures ? "skipPlayer" : "saidIt")}
         </button>
       )}
+      {pictures && myTurn && me && (
+        <Hand key={round.turn} cards={me.hand} onPlay={(text) => run("clue", { expect: expectOf(round), text })} />
+      )}
+      {pictures && <ClueLog round={round} />}
       <SpeakingOrder round={round} />
+      {pictures && !myTurn && me?.alive && <Hand cards={me.hand} />}
       {written && <ClueLog round={round} />}
     </>
   );

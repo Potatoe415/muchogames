@@ -21,10 +21,11 @@ import {
   transferHost,
   updateSettings,
 } from "@/lib/undercover/room";
+import { submitWord } from "@/lib/undercover/pictures";
 import { actionSchemas, type ActionName, type Expect } from "@/lib/undercover/schemas";
 import type { Ctx, Snapshot } from "@/lib/undercover/types";
 
-/** POST /api/undercover/rooms/[code]/<settings|start|ready|clue|advance|vote|
+/** POST /api/undercover/rooms/[code]/<settings|start|ready|word|clue|advance|vote|
  *  mr-white-guess|mr-white-review|host-action|leave> */
 
 type Body<A extends ActionName> = z.infer<(typeof actionSchemas)[A]>;
@@ -67,6 +68,8 @@ const actions: { [A in ActionName]: Run<A> } = {
     ),
   ready: (code, userId, { expect }) =>
     act(code, userId, current(expect, (s, ctx) => markReady(s, userId, ctx))),
+  word: (code, userId, { expect, text }) =>
+    act(code, userId, current(expect, (s, ctx) => submitWord(s, userId, text, ctx))),
   clue: (code, userId, { expect, text }) =>
     act(code, userId, current(expect, (s, ctx) => submitClue(s, userId, text, ctx))),
   advance: (code, userId, { expect }) =>
@@ -74,7 +77,7 @@ const actions: { [A in ActionName]: Run<A> } = {
   vote: (code, userId, { expect, targetId }) =>
     act(code, userId, current(expect, (s, ctx) => castVote(s, userId, targetId, ctx))),
   "mr-white-guess": (code, userId, { expect, text }) =>
-    act(code, userId, current(expect, (s, ctx) => submitGuess(s, userId, text, ctx))),
+    act(code, userId, current(expect, (s) => submitGuess(s, userId, text))),
   "mr-white-review": (code, userId, { expect, accept }) =>
     act(code, userId, current(expect, (s, ctx) => reviewGuess(s, userId, accept, ctx))),
   "host-action": hostAction,

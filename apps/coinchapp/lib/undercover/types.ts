@@ -22,6 +22,8 @@ export const PRESETS = ["classic", "mr_white", "undercover", "custom"] as const;
 export type Preset = (typeof PRESETS)[number];
 
 export const CLUES_PER_VOTE = [1, 2] as const;
+/** Picture round: cards each player plays, one per lap of the table. */
+export const CARDS_TO_PLAY = 2;
 export const CLUE_SECONDS = [0, 15, 30, 45] as const;
 export const DEBATE_SECONDS = [0, 60, 120, 180] as const;
 export const GUESS_SECONDS = [0, 30, 45, 60] as const;
@@ -32,8 +34,10 @@ export const MAX_PLAYERS = 8;
 export type Role = "civil" | "undercover" | "mr_white";
 export type WinnerTeam = "civilians" | "impostors" | "mr_white";
 export type Phase =
+  | "writing" // Picture rounds only.
   | "reveal"
   | "clues"
+  | "explain" // Picture rounds only.
   | "debate"
   | "voting"
   | "tiebreak"
@@ -45,7 +49,8 @@ export interface Settings {
   customUndercover: number;
   customMrWhite: number;
   mystery: boolean;
-  /** Words, or pictures from `pictures.ts` (no language, category or level). */
+  /** "pictures": another game on the same table, see `pictures.ts`. Only the
+   *  vote, timer and score settings apply to it. */
   cards: "words" | "pictures";
   clueMode: "verbal" | "written";
   /** Times the table goes round, one clue each, before a vote. */
@@ -155,6 +160,8 @@ export interface RoundPlayerRow {
   user_id: string;
   role: Role;
   assigned_word: string | null;
+  /** Pictures dealt to this player. Null in a word round. */
+  hand: string[] | null;
   is_alive: boolean;
   is_ready: boolean;
   eliminated_at_turn: number | null;
@@ -166,6 +173,7 @@ export interface ClueRow {
   round_id: string;
   turn_number: number;
   room_player_id: string;
+  /** In a picture round, the id of the card played. */
   clue_text: string;
   created_at: string;
 }

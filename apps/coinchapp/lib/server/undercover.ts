@@ -3,6 +3,7 @@ import { after } from "next/server";
 import { isMascotId, randomMascot } from "@/lib/mascots";
 import { getServiceClient } from "@/lib/supabase/server";
 import { applyTimeout, startRound } from "@/lib/undercover/engine";
+import { startPictureRound } from "@/lib/undercover/pictures";
 import { isRoundRunning, joinRoom, members } from "@/lib/undercover/room";
 import { CODE_ALPHABET, CODE_LENGTH, type Expect } from "@/lib/undercover/schemas";
 import {
@@ -29,7 +30,7 @@ interface WordUse {
   forgetPairs: string[] | null;
 }
 /** "ignore": a duplicate or late tap, nothing to save. */
-type Change = (s: Snapshot, ctx: Ctx) => void | "ignore" | WordUse | Promise<WordUse>;
+type Change = (s: Snapshot, ctx: Ctx) => void | "ignore" | WordUse | Promise<WordUse | void>;
 
 function newCtx(): Ctx {
   return { now: new Date(), random: (max) => randomInt(max), newId: () => randomUUID() };
@@ -196,23 +197,17 @@ async function drawWords(s: Snapshot, ctx: Ctx): Promise<{ draw: Draw; use: Word
   const { settings, word_language: language, id: roomId } = s.room;
   const levels = settings.difficulty === "mixed" ? ["easy", "medium", "hard"] : [settings.difficulty];
   const columns = "id, word_a, word_b";
-  const none = { data: [], error: null };
-  const pictures = settings.cards === "pictures";
   const [custom, builtIn, used] = await Promise.all([
-    pictures
-      ? none
-      : client.from("undercover_word_pairs").select(columns).eq("room_id", roomId).eq("language", language),
-    pictures
-      ? client.from("undercover_word_pairs").select(columns).is("room_id", null).eq("category", "pictures")
-      : settings.customWords === "only"
-        ? none
-        : client
-            .from("undercover_word_pairs")
-            .select(columns)
-            .is("room_id", null)
-            .eq("language", language)
-            .in("category", settings.categories)
-            .in("difficulty", levels),
+    client.from("undercover_word_pairs").select(columns).eq("room_id", roomId).eq("language", language),
+    settings.customWords === "only"
+      ? { data: [], error: null }
+      : client
+          .from("undercover_word_pairs")
+          .select(columns)
+          .is("room_id", null)
+          .eq("language", language)
+          .in("category", settings.categories)
+          .in("difficulty", levels),
     client.from("undercover_room_used_pairs").select("word_pair_id").eq("room_id", roomId).order("used_at"),
   ]);
   const error = custom.error ?? builtIn.error ?? used.error;
@@ -226,7 +221,8 @@ async function drawWords(s: Snapshot, ctx: Ctx): Promise<{ draw: Draw; use: Word
   };
 }
 
-export async function start(s: Snapshot, userId: string, ctx: Ctx, redraw = false): Promise<WordUse> {
+export async function start(s: Snapshot, userId: string, ctx: Ctx, redraw = false): Promise<WordUse | void> {
+  if (s.room.settings.cards === "pictures") return startPictureRound(s, userId, ctx, redraw);
   const { draw, use } = await drawWords(s, ctx);
   startRound(s, userId, draw, ctx, redraw);
   return use;

@@ -83,6 +83,7 @@ export const actionSchemas = {
   settings: settingsSchema,
   start: z.object({ afterRoundId: id.nullable() }),
   ready: z.object({ expect }),
+  word: z.object({ expect, text: word }),
   clue: z.object({ expect, text: text(60) }),
   advance: z.object({ expect }),
   vote: z.object({ expect, targetId: id }),

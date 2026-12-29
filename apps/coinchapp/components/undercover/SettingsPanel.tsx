@@ -78,34 +78,37 @@ export function SettingsPanel() {
         ]}
         onChange={(cards) => change({ cards })}
       />
+      {!words && <p className="text-[var(--muted)]" data-id="undercover-pictures-hint">{t("cardsPicturesHint")}</p>}
       {words && (
-        <Choice
-          id="undercover-word-language"
-          label={t("wordLanguage")}
-          value={current.wordLanguage}
-          options={LANGUAGES.map((value) => ({ value, label: WORD_LANGUAGE[value] }))}
-          onChange={(wordLanguage) => change({ wordLanguage })}
-        />
+        <>
+          <Choice
+            id="undercover-word-language"
+            label={t("wordLanguage")}
+            value={current.wordLanguage}
+            options={LANGUAGES.map((value) => ({ value, label: WORD_LANGUAGE[value] }))}
+            onChange={(wordLanguage) => change({ wordLanguage })}
+          />
+          <RoleSettings settings={current} change={change} />
+          <Toggle id="undercover-mystery" label={t("mystery")} hint={t("mysteryHint")} on={current.mystery} onChange={(mystery) => change({ mystery })} />
+          <Choice
+            id="undercover-clue-mode"
+            label={t("clueMode")}
+            value={current.clueMode}
+            options={[
+              { value: "verbal", label: t("clueVerbal") },
+              { value: "written", label: t("clueWritten") },
+            ]}
+            onChange={(clueMode) => change({ clueMode })}
+          />
+          <Choice
+            id="undercover-clues-per-vote"
+            label={t("cluesPerVote")}
+            value={current.cluesPerVote}
+            options={CLUES_PER_VOTE.map((value) => ({ value, label: String(value) }))}
+            onChange={(cluesPerVote) => change({ cluesPerVote })}
+          />
+        </>
       )}
-      <RoleSettings settings={current} change={change} />
-      <Toggle id="undercover-mystery" label={t("mystery")} hint={t("mysteryHint")} on={current.mystery} onChange={(mystery) => change({ mystery })} />
-      <Choice
-        id="undercover-clue-mode"
-        label={t("clueMode")}
-        value={current.clueMode}
-        options={[
-          { value: "verbal", label: t("clueVerbal") },
-          { value: "written", label: t("clueWritten") },
-        ]}
-        onChange={(clueMode) => change({ clueMode })}
-      />
-      <Choice
-        id="undercover-clues-per-vote"
-        label={t("cluesPerVote")}
-        value={current.cluesPerVote}
-        options={CLUES_PER_VOTE.map((value) => ({ value, label: String(value) }))}
-        onChange={(cluesPerVote) => change({ cluesPerVote })}
-      />
       <Choice
         id="undercover-vote-reveal"
         label={t("voteReveal")}
@@ -134,12 +137,16 @@ export function SettingsPanel() {
       <details data-id="undercover-timer-settings">
         <summary className="cursor-pointer uc-title py-1">{t("timers")}</summary>
         <div className="grid gap-4 pt-3">
-          <Choice id="undercover-clue-timer" label={t("clueTimer")} value={current.clueSeconds} options={onOff(CLUE_SECONDS)} onChange={(v) => change({ clueSeconds: v as Settings["clueSeconds"] })} />
-          <Choice id="undercover-debate-timer" label={t("debateTimer")} value={current.debateSeconds} options={onOff(DEBATE_SECONDS)} onChange={(v) => change({ debateSeconds: v as Settings["debateSeconds"] })} />
-          <Choice id="undercover-guess-timer" label={t("guessTimer")} value={current.guessSeconds} options={onOff(GUESS_SECONDS)} onChange={(v) => change({ guessSeconds: v as Settings["guessSeconds"] })} />
+          <Choice id="undercover-clue-timer" label={t(words ? "clueTimer" : "cardTimer")} value={current.clueSeconds} options={onOff(CLUE_SECONDS)} onChange={(v) => change({ clueSeconds: v as Settings["clueSeconds"] })} />
+          <Choice id="undercover-debate-timer" label={t(words ? "debateTimer" : "explainTimer")} value={current.debateSeconds} options={onOff(DEBATE_SECONDS)} onChange={(v) => change({ debateSeconds: v as Settings["debateSeconds"] })} />
+          {words && (
+            <Choice id="undercover-guess-timer" label={t("guessTimer")} value={current.guessSeconds} options={onOff(GUESS_SECONDS)} onChange={(v) => change({ guessSeconds: v as Settings["guessSeconds"] })} />
+          )}
         </div>
       </details>
-      <Toggle id="undercover-not-first" label={t("notFirst")} hint={t("notFirstHint")} on={current.mrWhiteNotFirst} onChange={(mrWhiteNotFirst) => change({ mrWhiteNotFirst })} />
+      {words && (
+        <Toggle id="undercover-not-first" label={t("notFirst")} hint={t("notFirstHint")} on={current.mrWhiteNotFirst} onChange={(mrWhiteNotFirst) => change({ mrWhiteNotFirst })} />
+      )}
       <Toggle id="undercover-scoring" label={t("scoring")} on={current.scoring} onChange={(scoring) => change({ scoring })} />
       {view.players.some((p) => p.score > 0) && (
         <button type="button" className="uc-btn" onClick={() => setOpen("scores")} data-id="undercover-reset-scores-button">
@@ -267,16 +274,19 @@ export function SettingsSummary() {
     [t("wordLanguage"), WORD_LANGUAGE[wordLanguage]],
     [t("categories"), s.customWords === "only" ? t("customPairs") : s.categories.map((c) => t(`cat_${c}`)).join(", ")],
     [t("difficulty"), t(`diff_${s.difficulty}`)],
-  ];
-  const rows: [string, string][] = [
-    [t("cards"), t(words ? "cardsWords" : "cardsPictures")],
-    ...(words ? wordRows : []),
     [t("roles"), hidden ? `${t("presetCustom")} (?)` : `${t(PRESET_KEY[s.preset])}. ${t("splitSummary", { ...split })}`],
     [t("mystery"), t(s.mystery ? "on" : "off")],
     [t("clueMode"), t(s.clueMode === "verbal" ? "clueVerbal" : "clueWritten")],
     [t("cluesPerVote"), String(s.cluesPerVote)],
+  ];
+  const timers = words
+    ? `${t("clueTimer")} ${timer(s.clueSeconds)}, ${t("debateTimer")} ${timer(s.debateSeconds)}, ${t("guessTimer")} ${timer(s.guessSeconds)}`
+    : `${t("cardTimer")} ${timer(s.clueSeconds)}, ${t("explainTimer")} ${timer(s.debateSeconds)}`;
+  const rows: [string, string][] = [
+    [t("cards"), t(words ? "cardsWords" : "cardsPictures")],
+    ...(words ? wordRows : []),
     [t("voteReveal"), t(s.voteReveal === "transparent" ? "voteTransparent" : "voteAnonymous")],
-    [t("timers"), `${t("clueTimer")} ${timer(s.clueSeconds)}, ${t("debateTimer")} ${timer(s.debateSeconds)}, ${t("guessTimer")} ${timer(s.guessSeconds)}`],
+    [t("timers"), timers],
     [t("scoring"), t(s.scoring ? "on" : "off")],
   ];
   return (

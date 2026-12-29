@@ -3,17 +3,17 @@
 Replace on every update. Max 40 lines. History lives in git and `docs/decisions/`.
 
 Status: Six card games, plus the party game Undercover / Mr. White (`/undercover`, 0082): 3 to 8 phones, FR / EN / ES, rules engine in `lib/undercover/`. Every human seat shows the player's mascot (hub `?mascot=`, else random; 0081). Desktop Coinche keeps the trick and seats near the centre, bot avatars x3 on desktop. Bots play for points (dix de der). Card-back picker per game (0079). Big screens use the remote (0078).
-Focus: Owner plays Undercover with real phones (new settings: 1 or 2 clues each before a vote, `cluesPerVote`; words or pictures, `cards`: 99 pictures in 54 look-alike pairs, `lib/undercover/pictures.ts`). Then Owner play-test: mascots on seats (local, online, ad-hoc), desktop Coinche layout, bots keeping their master trump for the last trick.
+Focus: Owner plays Undercover with real phones (new settings: 1 or 2 clues each before a vote, `cluesPerVote`; words or pictures, `cards`: a word written by a player, two pictures played each, 0083, `lib/undercover/pictures.ts`). Then Owner play-test: mascots on seats (local, online, ad-hoc), desktop Coinche layout, bots keeping their master trump for the last trick.
 Level: L2 (new game, new tables, Zod / lucide-react / qrcode.react added)
 
 Context:
 - Working_On: n/a
 - Relevant_Files: `lib/mascots.ts`, `lib/client/hubName.ts` (`readMyMascot`), `components/gameTableHelpers.ts` (`seatAvatar`/`seatMascot`), `lib/client/botSim.ts` (`POINTS_TIEBREAK_WEIGHT`), `lib/coinche/bot.ts` (`keepMasterTrumpForLast`), `components/TrickStage.tsx`, `components/GameTableScene.tsx`
 - Do_Not_Touch: `run.bat` (local Windows launcher, left untracked). Table action bars stay on `TableShell`'s safe-area spacer.
-- Relevant_Decisions: 0082, 0081, 0080, 0079, 0078, root 0067
+- Relevant_Decisions: 0083, 0082, 0081, 0080, 0079, 0078, root 0067
 
 Next:
-- Owner: play Undercover (tile on the hub) and proof-read the EN and ES word pairs (`supabase/seed_undercover.sql`). In picture mode, tell which pairs are too easy or too far apart. PRODUCT / ARCHITECTURE / SECURITY now cover it (owner OK 2026-12-29).
+- Owner: play Undercover (tile on the hub) and proof-read the EN and ES word pairs (`supabase/seed_undercover.sql`). PRODUCT / ARCHITECTURE / SECURITY now cover it (owner OK 2026-12-29).
 - Owner: on desktop, a Coinche deal vs bots: trick grouped in the centre, big bot avatars, your mascot above your hand; late in a deal, bots keep a master trump for the last trick. Then an online and an ad-hoc game on two devices: each player sees the other's mascot. Mascots ride in `games.settings.playerMascots` because the coinchapp Supabase project was not reachable here; a `game_players.mascot` column is cleaner if wanted.
 - Owner: play the whole tutorial on a phone (6 parts, ~10 min). Is the length right, and is the copy clear for a beginner? The scoring chapter teaches the local defaults (contract value only, defense 0 when made).
 - Owner: local Coinche, pick a different profile per bot, check the dropdown, avatars on badges, and that bots coinche. Same in an online lobby (host picks after "fill with bots").
