@@ -9,15 +9,15 @@ Merged from the retired `docs/TECH.md` on 2026-09-22 (bootstrap v10.1 upgrade, s
 | Layer | Choice |
 |---|---|
 | Frontend | Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4 |
-| Backend | Next.js Server Actions (authoritative game logic) |
+| Backend | Next.js Server Actions (authoritative game logic); route handlers under `app/api/undercover/` for Undercover (decision 0082) |
 | Database | Supabase Postgres |
 | Runtime | Node.js (Vercel serverless) |
 | Package manager | npm |
 | Hosting | Vercel (project `coinchapp`, team `remiinsf-3156s-projects`) |
 | Authentication | Supabase anonymous sign-in (cookie session via `@supabase/ssr`) |
-| Validation library | None dedicated — Server Actions throw `Error` with stable string codes |
+| Validation library | Zod for Undercover's API (`lib/undercover/schemas.ts`); none for the card games, whose Server Actions throw `Error` with stable string codes |
 | Logger | None custom yet |
-| Testing | Vitest (pure rules engines in `lib/coinche`, `lib/bouilla`, `lib/president`, `lib/bataillecorse`) |
+| Testing | Vitest (pure rules engines in `lib/coinche`, `lib/bouilla`, `lib/president`, `lib/bataillecorse`, `lib/undercover`) |
 
 Authorization: RLS denies direct client access to `games`/`game_players`; only the `service_role` (Server Actions) reads/writes authoritative state.
 Security model: Human hands stay redacted per seat. Bots run in the host client, which receives the bot seats' hands (trusted-runner model). The server stays authoritative: it validates every submitted move (human or bot) with the rules engine. La Bataille Corse's slap race extends this same trust model: `attemptSlap`'s `reactionMs` is self-reported by the caller's own client, and the server only compares the two seats' reported values against each other.
@@ -35,10 +35,13 @@ This app predates the `src/modules/<name>/` convention from the v10.1 template. 
 | `lib/president` | Président rules engine: cards, deal, combos, play, exchange, scoring, engine, bot, redact, types | `games.state`/`settings` (game_type='president') | none (pure) |
 | `lib/bataillecorse` | La Bataille Corse rules engine (2-player reflex game): cards, deal, pattern, tribute, engine, bot, redact, types | `games.state`/`settings` (game_type='bataillecorse') | none (pure) |
 | `lib/server` | `repo` (data access), `view` (redaction + host botViews), `actions-lobby`, `actions-game`, `slap-timer`, `idle-timer`, `round-gate`, `game-dispatch` | `games`, `game_players`, `game_events` tables | `lib/coinche`, `lib/bouilla`, `lib/president`, `lib/bataillecorse`, `lib/supabase` |
+| `lib/undercover` | Undercover rules engine: roles, words, rules, engine, room, view (redaction), schemas (Zod), i18n (FR / EN / ES) | none (works on a whole-room snapshot) | none (pure) |
+| `lib/server/undercover*` | Loads and saves a room, custom pairs, cleanup; request handling for `app/api/undercover/` | `undercover_*` tables | `lib/undercover`, `lib/supabase` |
 | `lib/supabase` | `client` (browser), `server` (user + service clients), `types` (row shapes) | none | none |
 | `lib/client` | `auth`, `useGameView`, `bot`, `useBotRunner`, per-game bot runners, `useLocalGame`, optimistic-play hooks, P2P host/client | none (browser-side) | `lib/*` engines, `lib/supabase/client` |
 | `components/` | UI: `TableShell`, `HomeTopBar`, `GameHud`, `TrickStage`, `PlayingCard`, per-game tables, shared reaction/seat helpers | none | `lib/client`, `lib/*` engines |
 | `supabase/migrations/` | SQL source of truth for `games`/`game_players`/`game_events` | schema | none |
+| `lib/client/undercover`, `components/undercover`, `app/undercover` | Undercover's browser side: room hook, API calls, preferences, sounds, screens, its own CSS | none | `lib/undercover`, `lib/client`, `lib/supabase/client` |
 
 Rules:
 - Other modules import a game engine's public entry (`lib/<game>/index.ts` where present), not deep internals.
@@ -63,6 +66,16 @@ The base today (do not reinvent any of these per game):
 Rules access: exactly one entry point per game — inside its paramètres panel. Never a separate floating "Règles" button alongside an already-existing settings button.
 
 Before writing new per-game animation/interaction/chrome code: check whether the base above already covers it, or is a small, obviously-generalizable extension of something it already does.
+
+## Undercover — not a card game
+
+It shares the app, the hub links, the mascots and the coin spending (`useMatchCoin`), not the card table base: no `TableShell`, no bots, no `games` table.
+
+- One change = `undercover_load` (whole room), pure engine, `undercover_commit`, which saves only if `rooms.version` has not moved; otherwise the change is replayed on fresh data. Everything goes through `mutate()` in `lib/server/undercover.ts`.
+- A tap carries the round, phase, turn and speaker it was made for (`expect`). If the round has moved on, it is ignored: double taps are harmless.
+- Timers are deadlines in the database, applied by the first request after them. No background job.
+- Realtime channel `room:<id>` carries "something changed" and presence. The client refetches its own view, also when the page comes back to the front, and every 8 s as a net.
+- Look: `app/undercover/undercover.css` (owner's pool-xmas style), scoped to `.uc`; it does not touch the card games.
 
 ## Card games — simulate instant/local feel online
 

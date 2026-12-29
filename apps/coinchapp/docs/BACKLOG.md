@@ -7,6 +7,7 @@ Status: Living document. Always reflects current state.
 
 ## Now
 - [ ] **User**: play Undercover with 3 to 8 phones: spoken and written clues, tie, Mr. White's guess, a phone locked mid-round, a late joiner, host leaving. Proof-read `supabase/seed_undercover.sql` (EN and ES above all).
+- [ ] No rate limit on `app/api/undercover/` nor on the Server Actions: an account can create rooms in a loop. Add one if abuse shows up.
 - [ ] Optional: set `CRON_SECRET` on the `coinchapp` Vercel project to open `/api/undercover/cron/cleanup`. The database already cleans itself every hour.
 - [ ] Provision Supabase project, run `supabase/migrations/0001_init.sql`, enable anonymous sign-ins. (Skip if already done in this environment — verify via `docs/RUNBOOK.md` Troubleshooting first.)
 - [ ] Push to GitHub and deploy on Vercel with the 4 env vars; verify a full game in prod. (Already deployed per `STATE.md` — re-verify only if this item looks stale.)

@@ -13,7 +13,7 @@ Context:
 - Relevant_Decisions: 0082, 0081, 0080, 0079, 0078, root 0067
 
 Next:
-- Owner: play Undercover (tile on the hub), proof-read the EN and ES word pairs (`supabase/seed_undercover.sql`), and confirm the `docs/PRODUCT.md` / `docs/ARCHITECTURE.md` / `docs/SECURITY.md` additions for it; not applied yet.
+- Owner: play Undercover (tile on the hub) and proof-read the EN and ES word pairs (`supabase/seed_undercover.sql`). PRODUCT / ARCHITECTURE / SECURITY now cover it (owner OK 2026-12-29).
 - Owner: on desktop, a Coinche deal vs bots: trick grouped in the centre, big bot avatars, your mascot above your hand; late in a deal, bots keep a master trump for the last trick. Then an online and an ad-hoc game on two devices: each player sees the other's mascot. Mascots ride in `games.settings.playerMascots` because the coinchapp Supabase project was not reachable here; a `game_players.mascot` column is cleaner if wanted.
 - Owner: play the whole tutorial on a phone (6 parts, ~10 min). Is the length right, and is the copy clear for a beginner? The scoring chapter teaches the local defaults (contract value only, defense 0 when made).
 - Owner: local Coinche, pick a different profile per bot, check the dropdown, avatars on badges, and that bots coinche. Same in an online lobby (host picks after "fill with bots").
