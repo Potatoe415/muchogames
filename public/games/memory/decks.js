@@ -8,7 +8,8 @@ export const THEMES = [
   { id: "cuba", count: 36 },
   { id: "nature", count: 18 },
   { id: "harry-potter", count: 36 },
-  { id: "camions", count: 35 }
+  { id: "camions", count: 35 },
+  { id: "schtroumpfs", count: 27 }
 ];
 
 export const BACKS = ["01", "02", "03", "04", "05", "06", "07", "08"];

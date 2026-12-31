@@ -7,6 +7,8 @@ Writes:
     <out>/cards/<theme>/card_NN.webp
     <out>/backs/back_NN.webp
     <out>/decks.js  (manifest imported by the game)
+
+A set with none of its sheets in --src keeps its already sliced cards.
 """
 
 import argparse
@@ -44,6 +46,14 @@ THEMES = [
             "gemini-camion2.jpg",
             "gemini-camion3.jpg",
             "gemini-camion4.jpg",
+        ],
+    ),
+    (
+        "schtroumpfs",
+        [
+            "gemini-schtroumpf1.jpg",
+            "gemini-schtroumpf2.jpg",
+            "gemini-schtroumpf3.jpg",
         ],
     ),
 ]
@@ -191,6 +201,17 @@ def export(tiles, folder, prefix):
     return len(tiles)
 
 
+def build(src, sheets, n, folder, prefix):
+    """Slice the sheets, or keep the existing tiles when no sheet is there."""
+    if not any((src / sheet).exists() for sheet in sheets):
+        kept = len(list(folder.glob(f"{prefix}_*.webp")))
+        if not kept:
+            raise SystemExit(f"{folder}: no sheet in {src} and no existing tile")
+        return kept
+    tiles = [t for sheet in sheets for t in slice_sheet(src / sheet, n)]
+    return export(tiles, folder, prefix)
+
+
 def write_manifest(path, counts, back_count):
     themes = "\n".join(
         f'  {{ id: "{theme}", count: {count} }},' for theme, count in counts
@@ -213,12 +234,11 @@ def main():
 
     counts = []
     for theme, sheets in THEMES:
-        tiles = [t for sheet in sheets for t in slice_sheet(args.src / sheet, CARD_GRID)]
-        counts.append((theme, export(tiles, args.out / "cards" / theme, "card")))
+        folder = args.out / "cards" / theme
+        counts.append((theme, build(args.src, sheets, CARD_GRID, folder, "card")))
         print(f"{theme}: {counts[-1][1]} cards")
 
-    backs = [t for sheet in BACK_SHEETS for t in slice_sheet(args.src / sheet, BACK_GRID)]
-    back_count = export(backs, args.out / "backs", "back")
+    back_count = build(args.src, BACK_SHEETS, BACK_GRID, args.out / "backs", "back")
     print(f"backs: {back_count}")
 
     write_manifest(args.out / "decks.js", counts, back_count)
