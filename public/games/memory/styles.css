@@ -206,17 +206,21 @@ body {
 
 .memory-theme-list {
   --theme-rows: 3;
+  --theme-row-min: 1.5rem;
+  --theme-gap: 0.5rem;
   flex: 0 1 auto;
   height: calc(
-    (100cqw - 1rem) / 4.5 * var(--theme-rows) + (var(--theme-rows) - 1) * 0.5rem
+    (100cqw - 1rem) / 4.5 * var(--theme-rows) + (var(--theme-rows) - 1) *
+      var(--theme-gap)
   );
   min-height: calc(
-    var(--theme-rows) * 1.5rem + (var(--theme-rows) - 1) * 0.5rem
+    var(--theme-rows) * var(--theme-row-min) + (var(--theme-rows) - 1) *
+      var(--theme-gap)
   );
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   grid-auto-rows: minmax(0, 1fr);
-  gap: 0.5rem;
+  gap: var(--theme-gap) 0.5rem;
 }
 
 .memory-back-list {
@@ -354,6 +358,11 @@ body {
 
   .memory-panel {
     padding: 0.625rem 0.875rem;
+  }
+
+  .memory-theme-list {
+    --theme-row-min: 1.375rem;
+    --theme-gap: 0.25rem;
   }
 
   .memory-back {
